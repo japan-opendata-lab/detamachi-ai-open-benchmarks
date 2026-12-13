@@ -1,0 +1,8 @@
+﻿model_name,license_spdx,is_self_quantized,run1_acc_pct,run2_acc_pct,run3_acc_pct,mean_acc_pct,sd_acc_pct,min_acc_pct,max_acc_pct,range_pp,exact_3of3_correct_match_pct,exact_3of3_pred_match_pct,exact_3of3_tools_match_pct,flip_tasks_count,majority_vote_acc_pct
+gemma4:12b,Apache-2.0,False,95.0,95.0,95.0,95.0,0.0,95.0,95.0,0.0,100.0,100.0,100.0,0,95.0
+qwen3:8b,Apache-2.0,False,88.0,89.5,89.5,89.0,0.866,88.0,89.5,1.5,97.5,95.0,96.5,5,89.5
+hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf,Apache-2.0,True,72.0,72.0,72.0,72.0,0.0,72.0,72.0,0.0,100.0,100.0,100.0,0,72.0
+qwen3:14b,Apache-2.0,False,64.5,63.0,63.0,63.5,0.866,63.0,64.5,1.5,97.5,97.0,98.0,5,63.0
+qwen2.5:7b,Apache-2.0,False,62.5,62.0,62.0,62.17,0.289,62.0,62.5,0.5,95.5,92.0,94.0,9,62.0
+qwen3:32b,Apache-2.0,False,59.0,59.0,59.0,59.0,0.0,59.0,59.0,0.0,98.0,98.0,98.0,4,59.0
+qwen3:1.7b,Apache-2.0,False,47.5,47.5,47.5,47.5,0.0,47.5,47.5,0.0,94.0,85.0,88.5,12,47.5

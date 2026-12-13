@@ -1,0 +1,10 @@
+﻿model_name,license_spdx,is_self_quantized,model_size_gb,n_questions,overall_acc_pct,cat1_jis_acc_pct,cat2_table_acc_pct,cat3_null_abstention_acc_pct,cat4_scale_acc_pct,zero_fill_hallucinations,json_valid_pct,timeouts
+gemma4:12b,Apache-2.0,False,8.02,100,74.0,36.0,88.0,100.0,72.0,0,100.0,0
+hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf,Apache-2.0,True,6.72,100,69.0,40.0,72.0,100.0,64.0,0,100.0,0
+qwen3:14b,Apache-2.0,False,9.28,100,67.0,32.0,72.0,100.0,64.0,0,100.0,0
+qwen3:32b,Apache-2.0,False,20.2,100,61.0,32.0,60.0,100.0,52.0,0,100.0,0
+phi4:latest,MIT,False,9.05,100,57.0,44.0,56.0,96.0,32.0,0,100.0,0
+qwen3:8b,Apache-2.0,False,5.23,100,51.0,24.0,52.0,84.0,44.0,0,95.0,0
+qwen2.5:7b,Apache-2.0,False,4.68,100,32.0,8.0,36.0,84.0,0.0,0,100.0,0
+qwen3:1.7b,Apache-2.0,False,1.36,100,25.0,0.0,20.0,80.0,0.0,1,84.0,0
+qwen2.5-coder:1.5b,Apache-2.0,False,0.99,100,10.0,0.0,12.0,28.0,0.0,5,75.0,2

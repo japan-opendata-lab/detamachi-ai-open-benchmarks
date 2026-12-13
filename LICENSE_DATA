@@ -1,0 +1,38 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0) — Dataset & Results License
+Copyright 2026 Japan Open Data Lab (https://jpopendata.jp/)
+
+本ディレクトリ配下の検証問題セット・加工済み評価メトリクス・公開レポート（`datasets/`, `results/`, `publish/`）は、
+**Japan Open Data Lab（デタマチ）による編集・一次計測著作物として CC BY 4.0 で公開**します。
+（ソースコード `scripts/` については `LICENSE_CODE` の Apache License 2.0 を適用します。）
+
+======================================================================
+重要：原典（日本国政府・各府省庁・独立行政法人等）の利用条件優先と独立性表記
+======================================================================
+
+1. 原典利用条件の優先（Upstream Source Terms Priority）
+   本ベンチマーク問題セットの一部には、日本の公的機関が公開しているオープンデータを
+   加工・再構成した情報が含まれます。原典データの利用条件（政府標準利用規約 第2.0版 /
+   CC BY 4.0 等）が本データセットのライセンスと異なる場合、原典に由来する部分については
+   **各原典機関の定める利用規約・ライセンスが優先**されます。
+
+2. 主な一次出典・調査基準年
+   - 総務省統計局・独立行政法人統計センター（NSTAC）「社会・人口統計体系（SSDSE-A）」
+     https://www.nstac.go.jp/use/literacy/ssdse/
+   - 総務省「市町村税課税状況等の調」（2021年度・2022年度）
+     https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/ichiran09_18.html
+   - デジタル庁「アドレス・ベース・レジストリ」
+     https://catalog.registries.digital.go.jp/
+   - 国税庁「法人番号公表サイト」／経済産業省「gBizINFO」
+     https://info.gbiz.go.jp/
+   - 国土交通省 土地鑑定委員会「地価公示（令和8年／2026年1月1日時点）」
+     https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-v3_1.html
+
+3. 独立プロジェクトの明示（Non-Affiliation Disclaimer）
+   Japan Open Data Lab（デタマチ）は独立したオープンデータ研究プロジェクトであり、
+   日本政府・各府省庁・地方自治体の公式サービスではありません。
+   本ベンチマークの計測結果および見解は、いかなる政府機関の公式見解・推奨・保証を示すものではありません。
+
+4. AIモデルのライセンス区分について
+   V01・V02・V04 の実測評価は、ローカル環境の manifest 検品により
+   OSI承認オープンソースライセンス（Apache License 2.0 または MIT License）であることを
+   確認したオープンモデルのみを対象として実施しています。

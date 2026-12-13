@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_id": "V05",
+  "environment": "Google Colab dedicated GPU runtime",
+  "hardware": {
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "vram_used_mib": 0.0,
+    "vram_total_mib": 97887.0,
+    "gpu_util_pct": 0.0,
+    "gpu_temp_c": 51.0
+  },
+  "ollama_version": "0.40.22",
+  "mcp_server": "japan-opendata-lab/municipality-screener (municipality-screener-mcp via stdio)",
+  "finalized_at_utc": "2026-12-12T16:43:52.339108+00:00",
+  "eligible_count": 9,
+  "total_eval_rows": 3600,
+  "eligible_models": [
+    {
+      "ollama_name": "qwen2.5-coder:1.5b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 986062089,
+      "model_size_gb": 0.99,
+      "model_digest_sha256": "sha256:d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "parameter_size": "1.5B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen2",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "insert"
+      ],
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "verified_at_utc": "2026-12-12T16:04:14.031387+00:00",
+      "pull_wall_sec": 3.1
+    },
+    {
+      "ollama_name": "qwen3:1.7b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 1359293444,
+      "model_size_gb": 1.36,
+      "model_digest_sha256": "sha256:8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "parameter_size": "2.0B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen3",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "verified_at_utc": "2026-12-12T16:04:43.191833+00:00",
+      "pull_wall_sec": 3.69
+    },
+    {
+      "ollama_name": "qwen2.5:7b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 4683087332,
+      "model_size_gb": 4.68,
+      "model_digest_sha256": "sha256:845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen2",
+      "declared_capabilities": [
+        "completion",
+        "tools"
+      ],
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "verified_at_utc": "2026-12-12T16:06:13.198088+00:00",
+      "pull_wall_sec": 0.35
+    },
+    {
+      "ollama_name": "qwen3:8b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 5225388164,
+      "model_size_gb": 5.23,
+      "model_digest_sha256": "sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen3",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "verified_at_utc": "2026-12-12T16:09:36.256150+00:00",
+      "pull_wall_sec": 11.07
+    },
+    {
+      "ollama_name": "hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 6716356254,
+      "model_size_gb": 6.72,
+      "model_digest_sha256": "sha256:a5306191356c2f34ccf3acfe2228f579cfba83debcc9693d0ca6386f2136cc3f",
+      "parameter_size": "11.9B",
+      "quantization_level": "IQ4_NL",
+      "family": "gemma4",
+      "declared_capabilities": [
+        "tools",
+        "completion"
+      ],
+      "license_excerpt": "HF API verified license: ['apache-2.0', 'apache-2.0'] (repo=japan-opendata/gemma-4-12b-it-iq4_nl-gguf)",
+      "is_self_quantized": true,
+      "base_model": "google/gemma-4-12B",
+      "conflict_of_interest_disclosure": "Self-published Japanese-oriented IQ4_NL quantization by Japan Open Data Lab; evaluated identically alongside official baseline with both wins and failures disclosed.",
+      "verified_at_utc": "2026-12-12T16:14:53.225092+00:00",
+      "pull_wall_sec": 30.69
+    },
+    {
+      "ollama_name": "gemma4:12b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 8021618941,
+      "model_size_gb": 8.02,
+      "model_digest_sha256": "sha256:6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+      "parameter_size": "11.9B",
+      "quantization_level": "Q4_K_M",
+      "family": "gemma4",
+      "declared_capabilities": [
+        "completion",
+        "vision",
+        "audio",
+        "tools",
+        "thinking"
+      ],
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "verified_at_utc": "2026-12-12T16:22:19.213269+00:00",
+      "pull_wall_sec": 23.94
+    },
+    {
+      "ollama_name": "phi4:latest",
+      "license_spdx": "MIT",
+      "model_size_bytes": 9053116391,
+      "model_size_gb": 9.05,
+      "model_digest_sha256": "sha256:ac896e5b8b34a1f4efa7b14d7520725140d5512484457fab45d2a4ea14c69dba",
+      "parameter_size": "14.7B",
+      "quantization_level": "Q4_K_M",
+      "family": "phi3",
+      "declared_capabilities": [
+        "completion"
+      ],
+      "license_excerpt": "Microsoft. Copyright (c) Microsoft Corporation. MIT License Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentati",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "verified_at_utc": "2026-12-12T16:27:04.012387+00:00",
+      "pull_wall_sec": 25.44
+    },
+    {
+      "ollama_name": "qwen3:14b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 9276198565,
+      "model_size_gb": 9.28,
+      "model_digest_sha256": "sha256:bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "parameter_size": "14.8B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen3",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "verified_at_utc": "2026-12-12T16:32:22.184313+00:00",
+      "pull_wall_sec": 25.2
+    },
+    {
+      "ollama_name": "qwen3:32b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 20201253829,
+      "model_size_gb": 20.2,
+      "model_digest_sha256": "sha256:030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "parameter_size": "32.8B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen3",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "verified_at_utc": "2026-12-12T16:37:28.598134+00:00",
+      "pull_wall_sec": 77.49
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "benchmark_id": "V05_REPEATABILITY",
+  "runs_executed": [
+    2,
+    3
+  ],
+  "mode": "after",
+  "conditions": {
+    "temperature": 0.0,
+    "seed": 42,
+    "think": false,
+    "num_predict": 512,
+    "num_ctx": 16384
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "vram_total_mib": 97887.0,
+    "gpu_temp_c": 56.0
+  },
+  "ollama_version": "0.40.22",
+  "mcp_server": "japan-opendata-lab/municipality-screener (municipality-screener-mcp via stdio)",
+  "completed_at_utc": "2026-12-13T00:28:28.924056+00:00"
+}

@@ -1,0 +1,10 @@
+﻿model_name,license_spdx,is_self_quantized,model_size_gb,think_param_mode,n_inferences,call_success_rate_pct,strict_raw_json_pct,json_valid_pct,latency_mean_sec,latency_p50_sec,latency_p95_sec,tokens_per_sec_mean,vram_peak_mib,gpu_offload_pct,avg_eval_tokens,timeouts
+qwen2.5-coder:1.5b,Apache-2.0,False,0.99,think_false,200,99.0,26.0,87.5,1.257,0.201,0.442,194.27,1352.0,100.0,33.5,2
+qwen3:1.7b,Apache-2.0,False,1.36,think_false,200,100.0,92.0,92.0,0.961,0.202,0.433,164.91,1880.0,100.0,25.6,0
+qwen2.5:7b,Apache-2.0,False,4.68,think_false,200,100.0,100.0,100.0,0.61,0.558,1.335,55.44,4776.0,100.0,26.1,0
+qwen3:8b,Apache-2.0,False,5.23,think_false,200,100.0,97.5,97.5,1.015,0.643,1.378,49.07,5582.0,100.0,26.3,0
+hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf,Apache-2.0,True,6.72,think_false,200,100.0,99.0,100.0,1.338,1.171,2.745,34.38,7312.0,100.0,28.8,0
+gemma4:12b,Apache-2.0,False,8.02,think_false,200,100.0,0.0,100.0,1.508,0.827,1.426,78.97,8798.0,100.0,36.4,0
+phi4:latest,MIT,False,9.05,think_false,200,100.0,0.0,100.0,1.614,1.401,2.748,28.0,9544.0,100.0,31.8,0
+qwen3:14b,Apache-2.0,False,9.28,think_false,200,100.0,100.0,100.0,1.202,1.12,2.405,28.11,9466.0,100.0,26.0,0
+qwen3:32b,Apache-2.0,False,20.2,think_false,200,100.0,3.5,100.0,2.998,2.788,6.16,12.69,20340.0,100.0,30.8,0
