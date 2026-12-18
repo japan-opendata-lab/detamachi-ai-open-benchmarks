@@ -11,7 +11,7 @@
   "mcp_bin": "/usr/local/bin/municipality-screener-mcp",
   "mcp_pkg_version": "installed",
   "setup_at_utc": "2026-12-15T01:31:44.039261+00:00",
-  "analyzed_at_utc": "2026-12-18T05:16:48.121459+00:00",
+  "analyzed_at_utc": "2026-12-18T13:35:23.342946+00:00",
   "pending_or_skipped": {
     "deferred_models": []
   },
@@ -67,5 +67,36 @@
       "hf.co/tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2-AWQ-INT4"
     ],
     "total_wall_log": "OK total_sec=11125.0"
+  },
+  "elyza_vllm_env": {
+    "phase": "elyza_v42",
+    "executed_at_utc": "2026-12-18T13:33:24.753784+00:00",
+    "hardware_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB",
+    "inference_backend": "vllm",
+    "inference_engine": "vllm 0.30.0",
+    "torch_version": "2.13.0+cu130",
+    "transformers_version": "5.27.1",
+    "flashinfer_jit_cache_version": "0.6.18.post1+cu130",
+    "vllm_flags": [
+      "--dtype auto",
+      "--max-model-len 24576",
+      "--gpu-memory-utilization 0.92",
+      "--no-enable-prefix-caching",
+      "--trust-remote-code",
+      "ELYZA-Thinking-1.0-llm-jp-4-32b-a3b (BF16, --concurrency 8): --moe-backend triton --reasoning-parser-plugin vllm_plugins/multi_parser_loader.py --reasoning-parser llmjp4 --tool-parser-plugin vllm_plugins/llmjp_harmony_tool_parser.py --tool-call-parser llmjp_harmony --enable-auto-tool-choice",
+      "ELYZA-Thinking-1.0-llm-jp-4-33b (BF16, --concurrency 4): --reasoning-parser-plugin vllm_plugins/multi_parser_loader.py --reasoning-parser llmjp4 --tool-parser-plugin vllm_plugins/llmjp_harmony_tool_parser.py --tool-call-parser llmjp_harmony --enable-auto-tool-choice",
+      "ELYZA-Thinking-1.0-Qwen-32B (BF16, --concurrency 4): --reasoning-parser deepseek_r1 (tool-calling disabled per upstream template/docs; V05 After records supports_tools=False; V05 Rep2/3 and V06 skipped)"
+    ],
+    "precision_disclosure": "Evaluated with official ELYZA BF16 weights on Colab G4 (96GB), alongside existing official Q4_K_M GGUF (NII LLM-jp-4.1 on A100-80GB llama.cpp) and AWQ-INT4/MXFP4 (Tokyo Tech Swallow on A100-80GB vLLM 0.29.0); precision differences are explicitly disclosed without applying unofficial third-party quantizations or custom rescue parsers.",
+    "excluded_non_osi_models": [
+      "elyza/Llama-3-ELYZA-JP-8B (-GGUF/-AWQ) [Meta Llama 3 Community License, non-OSI]",
+      "elyza/ELYZA-japanese-Llama-2-* / CodeLlama-7b [Llama 2 License, non-OSI]"
+    ],
+    "models": [
+      "hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b",
+      "hf.co/elyza/ELYZA-Thinking-1.0-Qwen-32B",
+      "hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b"
+    ],
+    "total_wall_log": "m1: STARTED 2026-12-18T06:47:17Z -> FINISHED 2026-12-18T08:46:33Z rc=0 | m2: STARTED 2026-12-18T08:57:19Z -> FINISHED 2026-12-18T12:31:40Z rc=0 | m3: STARTED 2026-12-18T12:42:44Z -> FINISHED 2026-12-18T13:24:25Z rc=0"
   }
 }

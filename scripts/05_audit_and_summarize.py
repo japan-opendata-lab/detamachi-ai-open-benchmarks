@@ -1,14 +1,14 @@
 """
-V01〜V09 統合監査・統計検定（Wilson 95%CI / McNemar検定）・SHA256算出・デタマチ公開用統合JSON生成スクリプト (v4.1)
-(V01 900件 + V02 900件 + V03 45行 + V04 1,800推論 + V05 21モデル8,400件 + 反復16モデル9,600件 + V07因果アブレーション1,800件
- + Phase 2B: V06 Dual-MCP 16モデル6,400件 + V08 神Excel構造化 21モデル3,360件 + V09 e-Gov法令長文 21モデル2,520件 = 計35,725監査行 / 29,680固有推論 [NII LLM-jp-4.1＋Tokyo Tech Swallow含む全21モデル完全版])
+V01〜V09 統合監査・統計検定（Wilson 95%CI / McNemar検定）・SHA256算出・デタマチ公開用統合JSON生成スクリプト (v4.2)
+(V01 900件 + V02 900件 + V03 45行 + V04 1,800推論 + V05 24モデル9,600件 + 反復18モデル10,800件 + V07因果アブレーション1,800件
+ + Phase 2B: V06 Dual-MCP 18モデル7,200件 + V08 神Excel構造化 24モデル3,840件 + V09 e-Gov法令長文 24モデル2,880件 = 計39,765監査行 / 33,320固有推論 [NII LLM-jp-4.1・Tokyo Tech Swallow・ELYZA-Thinking-1.0含む全24モデル完全版])
 
 監査項目:
-  1. 基礎V01〜V04が9モデル、拡張V05が21モデル、Phase 2B (V06 16種 / V08 21種 / V09 21種) の全モデルが Apache-2.0 / MIT のみであること
-  2. V01〜V07 および V06 (16モデル×400), V08 (21モデル×160), V09 (21モデル×120) の完全件数一致・重複0・GPU 100%オフロード
+  1. 基礎V01〜V04が9モデル、拡張V05が24モデル、Phase 2B (V06 18種 / V08 24種 / V09 24種) の全モデルが Apache-2.0 / MIT のみであること
+  2. V01〜V07 および V06 (18モデル×400), V08 (24モデル×160), V09 (24モデル×120) の完全件数一致・重複0・GPU 100%オフロード
   3. タイムアウト・構文/コンテキスト超過・JSON破綻・ツール非対応を隠蔽・補完せず実測率を算出していること（件数も明示記録・0埋め禁止）
   4. 有料マスター本体・個人情報・非公開リポジトリURL・個人端末パスが混入していないこと
-  5. Wilson 95%信頼区間および McNemar 精密検定 p値の算出と publish/detamachi_summary_v1.json (v4.1.0) 出力
+  5. Wilson 95%信頼区間および McNemar 精密検定 p値の算出と publish/detamachi_summary_v1.json (v4.2.0) 出力
 """
 
 import hashlib
@@ -30,6 +30,7 @@ V05_REP_ENV = BENCH_DIR / "protocol" / "v05_repeatability_env.json"
 V05_EXT6_ENV = BENCH_DIR / "protocol" / "v05_ext6_env.json"
 V05_LLMJP41_ENV = BENCH_DIR / "protocol" / "v05_llmjp41_env.json"
 V05_SWALLOW_ENV = BENCH_DIR / "protocol" / "v05_swallow_env.json"
+V05_ELYZA_ENV = BENCH_DIR / "protocol" / "v05_elyza_env.json"
 PHASE2B_ENV_PATH = BENCH_DIR / "protocol" / "phase2b_env.json"
 PHASE2B_REG_PATH = BENCH_DIR / "protocol" / "v06_v08_v09_model_registry.json"
 V01_TEST = BENCH_DIR / "datasets" / "v01_jp_public_factuality" / "test_questions.jsonl"
@@ -70,19 +71,19 @@ EXPECTED_MODELS = 9
 V01_PER_MODEL = 100
 V02_PER_MODEL = 100
 V05_PER_MODEL_MODE = 200
-V05_EXPECTED_MODELS = 21
-V05_EXPECTED_RUNS = 42
-V05_EXPECTED_ROWS = 8400
-V05_REP_EXPECTED_MODELS = 16
-V05_REP_EXPECTED_RUNS = 48
-V05_REP_EXPECTED_ROWS = 9600
+V05_EXPECTED_MODELS = 24
+V05_EXPECTED_RUNS = 48
+V05_EXPECTED_ROWS = 9600
+V05_REP_EXPECTED_MODELS = 18
+V05_REP_EXPECTED_RUNS = 54
+V05_REP_EXPECTED_ROWS = 10800
 V07_THINK_EXPECTED_ROWS = 1200
 V07_IQ4NL_EXPECTED_ROWS = 600
-V06_ALLOWED_MODEL_COUNTS = {16}
+V06_ALLOWED_MODEL_COUNTS = {18}
 V06_PER_MODEL_MODE = 200
-V08_ALLOWED_MODEL_COUNTS = {21}
+V08_ALLOWED_MODEL_COUNTS = {24}
 V08_PER_MODEL = 160
-V09_ALLOWED_MODEL_COUNTS = {21}
+V09_ALLOWED_MODEL_COUNTS = {24}
 V09_PER_MODEL = 120
 
 
@@ -403,6 +404,7 @@ def main() -> None:
     v05_ext6_env = json.loads(V05_EXT6_ENV.read_text(encoding="utf-8"))
     v05_llmjp41_env = json.loads(V05_LLMJP41_ENV.read_text(encoding="utf-8"))
     v05_swallow_env = json.loads(V05_SWALLOW_ENV.read_text(encoding="utf-8"))
+    v05_elyza_env = json.loads(V05_ELYZA_ENV.read_text(encoding="utf-8"))
     v07_think_sum = sanitize_records(pd.read_csv(RES_V07_THINK_SUM, encoding="utf-8-sig").to_dict(orient="records"))
     v07_iq4nl_sum = sanitize_records(pd.read_csv(RES_V07_IQ4_SUM, encoding="utf-8-sig").to_dict(orient="records"))
     v07_diff_raw = json.loads(RES_V07_DIFF.read_text(encoding="utf-8"))
@@ -522,6 +524,9 @@ def main() -> None:
     sw_q32 = "hf.co/tokyotech-llm/Qwen3-Swallow-32B-RL-v0.2-AWQ-INT4"
     sw_q8 = "hf.co/tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2-AWQ-INT4"
     sw_g20 = "hf.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4"
+    el_33b = "hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b"
+    el_32b = "hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b"
+    el_q32 = "hf.co/elyza/ELYZA-Thinking-1.0-Qwen-32B"
 
     mcnemar_tests: Dict[str, Any] = {
         "gemma4_official_vs_self_iq4nl": {
@@ -667,6 +672,56 @@ def main() -> None:
             "v08": mcnemar_exact(*pair_series(df_v08, "is_correct", sw_q32, jp41_33b, id_col="task_id")),
             "v09": mcnemar_exact(*pair_series(df_v09, "is_correct", sw_q32, jp41_33b, id_col="task_id")),
         },
+        "elyza_llmjp4_33b_vs_llmjp41_33b": {
+            "model_a": el_33b,
+            "model_b": jp41_33b,
+            "v05_before": mcnemar_exact(*pair_series(df_v05_bef, "is_correct", el_33b, jp41_33b, id_col="task_id")),
+            "v05_after": mcnemar_exact(*pair_series(df_v05_aft, "is_correct", el_33b, jp41_33b, id_col="task_id")),
+            "v06_after": mcnemar_exact(*pair_series(df_v06_aft, "is_correct", el_33b, jp41_33b, id_col="task_id")),
+            "v08": mcnemar_exact(*pair_series(df_v08, "is_correct", el_33b, jp41_33b, id_col="task_id")),
+            "v09": mcnemar_exact(*pair_series(df_v09, "is_correct", el_33b, jp41_33b, id_col="task_id")),
+        },
+        "elyza_llmjp4_32b_a3b_vs_llmjp41_32b_a3b": {
+            "model_a": el_32b,
+            "model_b": jp41_32b,
+            "v05_before": mcnemar_exact(*pair_series(df_v05_bef, "is_correct", el_32b, jp41_32b, id_col="task_id")),
+            "v05_after": mcnemar_exact(*pair_series(df_v05_aft, "is_correct", el_32b, jp41_32b, id_col="task_id")),
+            "v06_after": mcnemar_exact(*pair_series(df_v06_aft, "is_correct", el_32b, jp41_32b, id_col="task_id")),
+            "v08": mcnemar_exact(*pair_series(df_v08, "is_correct", el_32b, jp41_32b, id_col="task_id")),
+            "v09": mcnemar_exact(*pair_series(df_v09, "is_correct", el_32b, jp41_32b, id_col="task_id")),
+        },
+        "elyza_llmjp4_33b_vs_swallow_qwen3_32b": {
+            "model_a": el_33b,
+            "model_b": sw_q32,
+            "v05_before": mcnemar_exact(*pair_series(df_v05_bef, "is_correct", el_33b, sw_q32, id_col="task_id")),
+            "v05_after": mcnemar_exact(*pair_series(df_v05_aft, "is_correct", el_33b, sw_q32, id_col="task_id")),
+            "v06_after": mcnemar_exact(*pair_series(df_v06_aft, "is_correct", el_33b, sw_q32, id_col="task_id")),
+            "v08": mcnemar_exact(*pair_series(df_v08, "is_correct", el_33b, sw_q32, id_col="task_id")),
+            "v09": mcnemar_exact(*pair_series(df_v09, "is_correct", el_33b, sw_q32, id_col="task_id")),
+        },
+        "elyza_llmjp4_33b_vs_elyza_llmjp4_32b_a3b": {
+            "model_a": el_33b,
+            "model_b": el_32b,
+            "v05_before": mcnemar_exact(*pair_series(df_v05_bef, "is_correct", el_33b, el_32b, id_col="task_id")),
+            "v05_after": mcnemar_exact(*pair_series(df_v05_aft, "is_correct", el_33b, el_32b, id_col="task_id")),
+            "v06_after": mcnemar_exact(*pair_series(df_v06_aft, "is_correct", el_33b, el_32b, id_col="task_id")),
+            "v08": mcnemar_exact(*pair_series(df_v08, "is_correct", el_33b, el_32b, id_col="task_id")),
+            "v09": mcnemar_exact(*pair_series(df_v09, "is_correct", el_33b, el_32b, id_col="task_id")),
+        },
+        "elyza_llmjp4_33b_vs_elyza_qwen_32b": {
+            "model_a": el_33b,
+            "model_b": el_q32,
+            "v05_before": mcnemar_exact(*pair_series(df_v05_bef, "is_correct", el_33b, el_q32, id_col="task_id")),
+            "v08": mcnemar_exact(*pair_series(df_v08, "is_correct", el_33b, el_q32, id_col="task_id")),
+            "v09": mcnemar_exact(*pair_series(df_v09, "is_correct", el_33b, el_q32, id_col="task_id")),
+        },
+        "elyza_qwen_32b_vs_qwen3_32b": {
+            "model_a": el_q32,
+            "model_b": "qwen3:32b",
+            "v05_before": mcnemar_exact(*pair_series(df_v05_bef, "is_correct", el_q32, "qwen3:32b", id_col="task_id")),
+            "v08": mcnemar_exact(*pair_series(df_v08, "is_correct", el_q32, "qwen3:32b", id_col="task_id")),
+            "v09": mcnemar_exact(*pair_series(df_v09, "is_correct", el_q32, "qwen3:32b", id_col="task_id")),
+        },
         "v05_before_vs_after_by_model": v05_before_vs_after_mcnemar,
         "v06_before_vs_after_by_model": v06_before_vs_after_mcnemar,
     }
@@ -711,6 +766,7 @@ def main() -> None:
         V05_EXT6_ENV,
         V05_LLMJP41_ENV,
         V05_SWALLOW_ENV,
+        V05_ELYZA_ENV,
         PHASE2B_ENV_PATH,
         PHASE2B_REG_PATH,
         V01_TEST,
@@ -765,9 +821,9 @@ def main() -> None:
     overall_pass = all(c["pass"] for c in checks.values())
 
     summary_payload = {
-        "schema_version": "4.1.0",
+        "schema_version": "4.2.0",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "project_name": "Japan Open Data Lab (detamachi) — AI Open Benchmarks Suite v4.1 (V01–V09: Static + Live MCP + Causal Ablation + Dual-MCP + Kami-Excel + e-Gov Law Long-Context / Full 21 Models incl. NII LLM-jp-4.1 & Tokyo Tech Swallow)",
+        "project_name": "Japan Open Data Lab (detamachi) — AI Open Benchmarks Suite v4.2 (V01–V09: Static + Live MCP + Causal Ablation + Dual-MCP + Kami-Excel + e-Gov Law Long-Context / Full 24 Models incl. NII LLM-jp-4.1, Tokyo Tech Swallow & ELYZA-Thinking-1.0)",
         "independent_disclaimer": (
             "Japan Open Data Lab（デタマチ）は独立したオープンデータ研究プロジェクトであり、"
             "日本政府・各府省庁・地方自治体の公式サービスではありません。"
@@ -836,6 +892,7 @@ def main() -> None:
             "v05_ext6_env": v05_ext6_env,
             "v05_llmjp41_env": v05_llmjp41_env,
             "v05_swallow_env": v05_swallow_env,
+            "v05_elyza_env": v05_elyza_env,
             "phase2b_env": phase2b_env,
             "phase2b_models": phase2b_models,
             "eligible_models": elig,

@@ -45,15 +45,19 @@ V06_EXPECTED_MODELS = [
     "hf.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4",
     "hf.co/tokyotech-llm/Qwen3-Swallow-32B-RL-v0.2-AWQ-INT4",
     "hf.co/tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2-AWQ-INT4",
+    "hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b",
+    "hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b",
 ]
-ALL_21_MODELS = V06_EXPECTED_MODELS + [
+ALL_24_MODELS = V06_EXPECTED_MODELS + [
     "qwen2.5-coder:1.5b",
     "phi4:latest",
     "olmo2:13b",
     "hf.co/mmnga/llm-jp-3.1-13b-instruct4-gguf:Q4_K_M",
     "deepseek-r1:8b-0528-qwen3-q4_K_M",
+    "hf.co/elyza/ELYZA-Thinking-1.0-Qwen-32B",
 ]
-ALL_18_MODELS = ALL_21_MODELS  # 後方互換エイリアス
+ALL_21_MODELS = ALL_24_MODELS  # 後方互換エイリアス
+ALL_18_MODELS = ALL_24_MODELS  # 後方互換エイリアス
 
 V06_TASKS_PER_MODE = 200
 V08_TASKS_PER_MODEL = 160
@@ -201,6 +205,9 @@ def build_protocol_artifacts(
     swallow_env_p = proto_dir / "v05_swallow_env.json"
     if swallow_env_p.exists():
         env_payload["swallow_vllm_env"] = sanitize_obj(json.loads(swallow_env_p.read_text(encoding="utf-8")))
+    elyza_env_p = proto_dir / "v05_elyza_env.json"
+    if elyza_env_p.exists():
+        env_payload["elyza_vllm_env"] = sanitize_obj(json.loads(elyza_env_p.read_text(encoding="utf-8")))
     if pending_src.exists():
         env_payload["pending_or_skipped"] = sanitize_obj(json.loads(pending_src.read_text(encoding="utf-8")))
 
@@ -214,11 +221,12 @@ def build_protocol_artifacts(
         for mobj in json.loads(existing_reg.read_text(encoding="utf-8")).get("models", []):
             if mobj.get("ollama_name"):
                 meta_by_model[str(mobj["ollama_name"])] = sanitize_obj(mobj)
-    swallow_meta_p = bench_dir / "results" / "_checkpoints" / "colab_v05_swallow_meta.json"
-    if swallow_meta_p.exists():
-        for mobj in json.loads(swallow_meta_p.read_text(encoding="utf-8")):
-            if mobj.get("ollama_name"):
-                meta_by_model[str(mobj["ollama_name"])] = sanitize_obj(mobj)
+    for extra_meta_name in ("colab_v05_swallow_meta.json", "colab_v05_elyza_meta.json"):
+        extra_meta_p = bench_dir / "results" / "_checkpoints" / extra_meta_name
+        if extra_meta_p.exists():
+            for mobj in json.loads(extra_meta_p.read_text(encoding="utf-8")):
+                if mobj.get("ollama_name"):
+                    meta_by_model[str(mobj["ollama_name"])] = sanitize_obj(mobj)
     meta_dir = input_dir / "model_meta"
     if meta_dir.exists():
         for mp in sorted(meta_dir.glob("*.json")):
@@ -248,7 +256,7 @@ def build_protocol_artifacts(
 
     ordered_models = [meta_by_model[m] for m in sorted(meta_by_model.keys())]
     reg_payload = {
-        "schema_version": "2.3.0",
+        "schema_version": "2.4.0",
         "benchmarks": ["V06", "V08", "V09"],
         "approved_spdx": sorted(APPROVED_SPDX),
         "model_count": len(ordered_models),
@@ -657,6 +665,9 @@ def main() -> None:
             (ckpt_gz_dir / "colab_v06_swallow.jsonl.gz", src_v06),
             (ckpt_gz_dir / "colab_v08_swallow.jsonl.gz", src_v08),
             (ckpt_gz_dir / "colab_v09_swallow.jsonl.gz", src_v09),
+            (ckpt_gz_dir / "colab_v06_elyza.jsonl.gz", src_v06),
+            (ckpt_gz_dir / "colab_v08_elyza.jsonl.gz", src_v08),
+            (ckpt_gz_dir / "colab_v09_elyza.jsonl.gz", src_v09),
         ):
             if extra_p.exists():
                 target_list.append(extra_p)

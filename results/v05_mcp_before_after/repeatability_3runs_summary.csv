@@ -5,11 +5,13 @@ gemma4:12b,Apache-2.0,False,NVIDIA RTX PRO 6000 Blackwell Server Edition,95.0,95
 gpt-oss:20b,Apache-2.0,False,NVIDIA A100-SXM4-40GB,90.0,90.0,90.0,90.0,0.0,90.0,90.0,0.0,100.0,100.0,100.0,0,90.0
 qwen3:8b,Apache-2.0,False,NVIDIA RTX PRO 6000 Blackwell Server Edition,88.0,89.5,89.5,89.0,0.866,88.0,89.5,1.5,97.5,95.0,96.5,5,89.5
 granite4:32b-a9b-h,Apache-2.0,False,NVIDIA A100-SXM4-40GB,86.5,86.5,86.5,86.5,0.0,86.5,86.5,0.0,100.0,100.0,100.0,0,86.5
+hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b,Apache-2.0,False,NVIDIA RTX PRO 6000 Blackwell Server Edition,80.5,82.0,80.0,80.83,1.041,80.0,82.0,2.0,93.0,85.5,85.5,14,80.5
 hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf,Apache-2.0,True,NVIDIA RTX PRO 6000 Blackwell Server Edition,72.0,72.0,72.0,72.0,0.0,72.0,72.0,0.0,100.0,100.0,100.0,0,72.0
 hf.co/llm-jp/llm-jp-4.1-32b-a3b-thinking-gguf:Q4_K_M,Apache-2.0,False,NVIDIA A100-SXM4-80GB,67.5,67.5,67.5,67.5,0.0,67.5,67.5,0.0,100.0,100.0,100.0,0,67.5
 qwen3:14b,Apache-2.0,False,NVIDIA RTX PRO 6000 Blackwell Server Edition,64.5,63.0,63.0,63.5,0.866,63.0,64.5,1.5,97.5,97.0,98.0,5,63.0
 qwen2.5:7b,Apache-2.0,False,NVIDIA RTX PRO 6000 Blackwell Server Edition,62.5,62.0,62.0,62.17,0.289,62.0,62.5,0.5,95.5,92.0,94.0,9,62.0
 qwen3:32b,Apache-2.0,False,NVIDIA RTX PRO 6000 Blackwell Server Edition,59.0,59.0,59.0,59.0,0.0,59.0,59.0,0.0,98.0,98.0,98.0,4,59.0
+hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b,Apache-2.0,False,NVIDIA RTX PRO 6000 Blackwell Server Edition,54.5,55.0,60.0,56.5,3.041,54.5,60.0,5.5,64.0,51.0,38.5,72,56.5
 qwen3:1.7b,Apache-2.0,False,NVIDIA RTX PRO 6000 Blackwell Server Edition,47.5,47.5,47.5,47.5,0.0,47.5,47.5,0.0,94.0,85.0,88.5,12,47.5
 mistral-small3.2:24b,Apache-2.0,False,NVIDIA A100-SXM4-40GB,42.5,45.5,45.5,44.5,1.732,42.5,45.5,3.0,93.0,86.0,87.0,14,45.5
 hf.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4,Apache-2.0,False,NVIDIA A100-SXM4-80GB,11.5,14.0,15.5,13.67,2.021,11.5,15.5,4.0,85.5,67.5,100.0,29,14.5

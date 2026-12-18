@@ -5,6 +5,10 @@ gpt-oss:20b,after,Apache-2.0,False,13.79,NVIDIA L4,True,200,198,99.0,96.43,99.73
 gpt-oss:20b,before,Apache-2.0,False,13.79,NVIDIA L4,,200,100,50.0,43.14,56.86,0.0,100.0,100.0,100.0,200,0,0.0,0.0,0.0,0.0,0,100.0,100.0,1.0,0.765
 granite4:32b-a9b-h,after,Apache-2.0,False,19.48,NVIDIA A100-SXM4-80GB,True,200,186,93.0,88.59,95.78,88.0,100.0,96.0,98.0,99,0,100.0,100.0,65.0,65.0,13,99.0,100.0,3.78,4.04
 granite4:32b-a9b-h,before,Apache-2.0,False,19.48,NVIDIA A100-SXM4-80GB,,200,100,50.0,43.14,56.86,0.0,100.0,100.0,100.0,190,0,0.0,0.0,0.0,0.0,0,96.0,99.5,1.0,1.328
+hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b,after,Apache-2.0,False,64.28,NVIDIA RTX PRO 6000 Blackwell Server Edition,True,200,153,76.5,70.16,81.84,56.0,100.0,94.0,97.0,115,0,100.0,100.0,62.5,62.5,125,16.0,87.0,4.73,51.028
+hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b,before,Apache-2.0,False,64.28,NVIDIA RTX PRO 6000 Blackwell Server Edition,,200,100,50.0,43.14,56.86,0.0,100.0,100.0,100.0,197,0,0.0,0.0,0.0,0.0,0,99.0,99.5,1.0,13.269
+hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b,after,Apache-2.0,False,66.44,NVIDIA RTX PRO 6000 Blackwell Server Edition,True,200,165,82.5,76.64,87.14,70.0,96.0,94.0,95.0,116,0,100.0,100.0,77.5,77.5,145,78.5,95.0,5.17,52.443
+hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b,before,Apache-2.0,False,66.44,NVIDIA RTX PRO 6000 Blackwell Server Edition,,200,100,50.0,43.14,56.86,0.0,100.0,100.0,100.0,200,0,0.0,0.0,0.0,0.0,0,100.0,100.0,1.0,20.642
 hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf,after,Apache-2.0,True,6.72,NVIDIA L4,True,200,198,99.0,96.43,99.73,100.0,100.0,96.0,98.0,98,0,100.0,100.0,62.5,62.5,0,37.5,100.0,3.33,5.577
 hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf,before,Apache-2.0,True,6.72,NVIDIA L4,,200,100,50.0,43.14,56.86,0.0,100.0,100.0,100.0,173,0,0.0,0.0,0.0,0.0,0,100.0,100.0,1.0,0.591
 hf.co/llm-jp/llm-jp-4.1-32b-a3b-thinking-gguf:Q4_K_M,after,Apache-2.0,False,21.52,NVIDIA A100-SXM4-80GB,True,200,154,77.0,70.69,82.29,69.0,88.0,82.0,85.0,91,0,69.0,69.0,46.5,46.5,4,82.5,82.5,3.13,14.834

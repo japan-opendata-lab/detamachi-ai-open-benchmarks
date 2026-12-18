@@ -93,8 +93,73 @@ KNOWN_MODEL_SPECS: Dict[str, Dict[str, Any]] = {
         "tool_parser": "hermes",
         "reasoning_parser": "qwen3",
         "reasoning_effort": "",
+        "declared_capabilities": ["completion", "tools", "thinking"],
+    },
+    "hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b": {
+        "parameter_size": "32.1B (A3B)",
+        "quantization_level": "BF16",
+        "model_size_gb": 64.28,
+        "family": "elyza_llmjp4_moe",
+        "native_context_length": 65536,
+        "tool_parser": "llmjp_harmony",
+        "tool_parser_plugin": "vllm_plugins/llmjp_harmony_tool_parser.py",
+        "reasoning_parser": "llmjp4",
+        "reasoning_parser_plugin": "vllm_plugins/multi_parser_loader.py",
+        "reasoning_effort": "",
+        "moe_backend": "triton",
+        "declared_capabilities": ["completion", "tools", "thinking"],
+    },
+    "hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b": {
+        "parameter_size": "33.2B",
+        "quantization_level": "BF16",
+        "model_size_gb": 66.44,
+        "family": "elyza_llmjp4",
+        "native_context_length": 65536,
+        "tool_parser": "llmjp_harmony",
+        "tool_parser_plugin": "vllm_plugins/llmjp_harmony_tool_parser.py",
+        "reasoning_parser": "llmjp4",
+        "reasoning_parser_plugin": "vllm_plugins/multi_parser_loader.py",
+        "reasoning_effort": "",
+        "declared_capabilities": ["completion", "tools", "thinking"],
+    },
+    "hf.co/elyza/ELYZA-Thinking-1.0-Qwen-32B": {
+        "parameter_size": "32.8B",
+        "quantization_level": "BF16",
+        "model_size_gb": 65.53,
+        "family": "elyza_qwen25",
+        "native_context_length": 131072,
+        "tool_parser": "",
+        "tool_parser_plugin": "",
+        "reasoning_parser": "deepseek_r1",
+        "reasoning_parser_plugin": "",
+        "reasoning_effort": "",
+        "declared_capabilities": ["completion", "thinking"],
     },
 }
+
+
+def ensure_hf_vllm_plugins(hf_repo: str, plugin_root: Path, rel_or_abs_path: str) -> str:
+    """HF リポジトリ同梱の vllm_plugins/* を取得し、ローカルファイルパスへ解決する。"""
+    if not rel_or_abs_path:
+        return ""
+    candidate = Path(rel_or_abs_path)
+    if candidate.is_file():
+        return str(candidate.resolve())
+    target_in_root = plugin_root / rel_or_abs_path
+    if not target_in_root.is_file():
+        from huggingface_hub import snapshot_download  # type: ignore
+
+        plugin_root.mkdir(parents=True, exist_ok=True)
+        snapshot_download(
+            repo_id=hf_repo,
+            allow_patterns=["vllm_plugins/*"],
+            local_dir=str(plugin_root),
+        )
+    if not target_in_root.is_file():
+        raise FileNotFoundError(
+            f"HF公式プラグインが見つかりません: repo={hf_repo}, path={target_in_root}"
+        )
+    return str(target_in_root.resolve())
 
 
 def query_hf_repo_metadata(hf_repo: str) -> Dict[str, Any]:
@@ -166,7 +231,7 @@ def inspect_and_verify_hf_model(
         "parameter_size": known.get("parameter_size", ""),
         "quantization_level": known.get("quantization_level", "AWQ-INT4"),
         "family": known.get("family", "swallow"),
-        "declared_capabilities": ["completion", "tools", "thinking"],
+        "declared_capabilities": list(known.get("declared_capabilities") or ["completion", "tools", "thinking"]),
         "native_context_length": known.get("native_context_length", 40960),
         "license_excerpt": lic_excerpt,
         "is_self_quantized": False,
@@ -193,6 +258,10 @@ class VllmServerManager:
         reasoning_parser: str,
         enforce_eager: bool,
         log_path: Path,
+        tool_parser_plugin: str = "",
+        reasoning_parser_plugin: str = "",
+        moe_backend: str = "",
+        startup_timeout_sec: int = 900,
     ) -> None:
         self.hf_repo = hf_repo
         self.served_model_name = served_model_name
@@ -203,7 +272,11 @@ class VllmServerManager:
         self.quantization = quantization
         self.tool_parser = tool_parser
         self.reasoning_parser = reasoning_parser
+        self.tool_parser_plugin = tool_parser_plugin
+        self.reasoning_parser_plugin = reasoning_parser_plugin
+        self.moe_backend = moe_backend
         self.enforce_eager = enforce_eager
+        self.startup_timeout_sec = max(120, int(startup_timeout_sec))
         self.log_path = log_path
         self.proc: Optional[subprocess.Popen[str]] = None
         self.log_fp: Optional[Any] = None
@@ -230,9 +303,15 @@ class VllmServerManager:
         ]
         if self.quantization:
             cmd.extend(["--quantization", self.quantization])
+        if self.moe_backend:
+            cmd.extend(["--moe-backend", self.moe_backend])
         if self.tool_parser:
+            if self.tool_parser_plugin:
+                cmd.extend(["--tool-parser-plugin", self.tool_parser_plugin])
             cmd.extend(["--enable-auto-tool-choice", "--tool-call-parser", self.tool_parser])
         if self.reasoning_parser:
+            if self.reasoning_parser_plugin:
+                cmd.extend(["--reasoning-parser-plugin", self.reasoning_parser_plugin])
             cmd.extend(["--reasoning-parser", self.reasoning_parser])
         if self.enforce_eager:
             cmd.append("--enforce-eager")
@@ -247,8 +326,8 @@ class VllmServerManager:
             start_new_session=True,
         )
 
-        # モデルダウンロード＋GPUロード＋グラフ構築のため最大 480 秒待機
-        deadline = time.monotonic() + 480.0
+        # モデルダウンロード＋GPUロード＋グラフ構築のため startup_timeout_sec 秒待機
+        deadline = time.monotonic() + float(self.startup_timeout_sec)
         ready = False
         while time.monotonic() < deadline:
             if self.proc.poll() is not None:
@@ -269,7 +348,7 @@ class VllmServerManager:
         if not ready:
             log_tail = self._read_log_tail(3000)
             self.stop()
-            raise RuntimeError(f"vLLM サーバーが 480 秒以内に起動完了しませんでした:\n{log_tail}")
+            raise RuntimeError(f"vLLM サーバーが {self.startup_timeout_sec} 秒以内に起動完了しませんでした:\n{log_tail}")
 
         self._verify_gpu_execution()
         self._warmup()
@@ -789,16 +868,27 @@ def _load_done_single(ckpt_path: Path) -> set[Tuple[str, str]]:
     return done
 
 
-def _resolve_parser_and_effort(args: argparse.Namespace) -> Tuple[str, str, str]:
+def _resolve_parser_and_effort(args: argparse.Namespace) -> Tuple[str, str, str, str, str, str]:
     known = KNOWN_MODEL_SPECS.get(args.model, {})
     tool_parser = args.tool_parser if args.tool_parser != "__AUTO__" else str(known.get("tool_parser", "hermes"))
+    tool_parser_plugin = (
+        args.tool_parser_plugin
+        if args.tool_parser_plugin != "__AUTO__"
+        else str(known.get("tool_parser_plugin", ""))
+    )
     reasoning_parser = (
         args.reasoning_parser if args.reasoning_parser != "__AUTO__" else str(known.get("reasoning_parser", ""))
+    )
+    reasoning_parser_plugin = (
+        args.reasoning_parser_plugin
+        if args.reasoning_parser_plugin != "__AUTO__"
+        else str(known.get("reasoning_parser_plugin", ""))
     )
     reasoning_effort = (
         args.reasoning_effort if args.reasoning_effort != "__AUTO__" else str(known.get("reasoning_effort", ""))
     )
-    return tool_parser, reasoning_parser, reasoning_effort
+    moe_backend = args.moe_backend if args.moe_backend != "__AUTO__" else str(known.get("moe_backend", ""))
+    return tool_parser, tool_parser_plugin, reasoning_parser, reasoning_parser_plugin, reasoning_effort, moe_backend
 
 
 async def run_all_suites_for_model(args: argparse.Namespace) -> None:
@@ -810,13 +900,30 @@ async def run_all_suites_for_model(args: argparse.Namespace) -> None:
 
     vllm_ver = detect_vllm_version()
     meta = inspect_and_verify_hf_model(args.model, args.hf_repo, vllm_ver)
-    tool_parser, reasoning_parser, reasoning_effort = _resolve_parser_and_effort(args)
+    (
+        tool_parser,
+        tool_parser_plugin_raw,
+        reasoning_parser,
+        reasoning_parser_plugin_raw,
+        reasoning_effort,
+        moe_backend,
+    ) = _resolve_parser_and_effort(args)
+
+    plugin_root = bench_root / "hf_plugins" / w07.safe_filename(args.hf_repo)
+    tool_parser_plugin = ensure_hf_vllm_plugins(args.hf_repo, plugin_root, tool_parser_plugin_raw) if tool_parser else ""
+    reasoning_parser_plugin = (
+        ensure_hf_vllm_plugins(args.hf_repo, plugin_root, reasoning_parser_plugin_raw) if reasoning_parser else ""
+    )
+
     conc = max(1, int(args.concurrency))
     meta["max_tokens"] = args.max_tokens
     meta["inference_concurrency"] = conc
     meta["tool_parser"] = tool_parser
+    meta["tool_parser_plugin"] = tool_parser_plugin_raw if tool_parser else ""
     meta["reasoning_parser"] = reasoning_parser
+    meta["reasoning_parser_plugin"] = reasoning_parser_plugin_raw if reasoning_parser else ""
     meta["reasoning_effort"] = reasoning_effort or "default"
+    meta["moe_backend"] = moe_backend or "auto"
     safe_name = w07.safe_filename(args.model)
 
     if reasoning_effort:
@@ -829,7 +936,7 @@ async def run_all_suites_for_model(args: argparse.Namespace) -> None:
 
     suites = [s.strip().lower() for s in args.suites.split(",") if s.strip()]
     if args.smoke:
-        suites = ["v05_smoke", "v06_smoke", "v08", "v09"]
+        suites = ["v05_smoke", "v06_smoke", "v08", "v09"] if tool_parser else ["v05_smoke_notool", "v08", "v09"]
 
     v05_tasks_all = _load_jsonl(bench_root / "v05_tasks.jsonl")
     v06_tasks_all = _load_jsonl(bench_root / "v06_tasks.jsonl")
@@ -860,6 +967,10 @@ async def run_all_suites_for_model(args: argparse.Namespace) -> None:
         reasoning_parser=reasoning_parser,
         enforce_eager=args.enforce_eager,
         log_path=Path(f"/tmp/vllm_server_{safe_name}.log"),
+        tool_parser_plugin=tool_parser_plugin,
+        reasoning_parser_plugin=reasoning_parser_plugin,
+        moe_backend=moe_backend,
+        startup_timeout_sec=args.startup_timeout,
     )
 
     try:
@@ -1159,6 +1270,8 @@ async def run_all_suites_for_model(args: argparse.Namespace) -> None:
         for s_name in suites:
             if s_name == "v05_smoke":
                 await _run_v05_block(1, run_before=False, run_after=True, target_ckpt=ckpt_v05_r1, ids_filter=SMOKE_V05_IDS)
+            elif s_name == "v05_smoke_notool":
+                await _run_v05_block(1, run_before=True, run_after=True, target_ckpt=ckpt_v05_r1, ids_filter=SMOKE_V05_IDS)
             elif s_name == "v06_smoke":
                 await _run_v06_block(run_before=False, run_after=True, ids_filter=SMOKE_V06_IDS)
             elif s_name == "v05_ba":
@@ -1197,8 +1310,12 @@ def main() -> None:
     parser.add_argument("--dtype", default="auto")
     parser.add_argument("--quantization", default="", help="明示量子化方式（空=config.jsonから自動検出）")
     parser.add_argument("--tool-parser", default="__AUTO__", help="ツールパーサ名（空文字列で無効、__AUTO__でKNOWN_MODEL_SPECS既定）")
+    parser.add_argument("--tool-parser-plugin", default="__AUTO__", help="ツールパーサプラグインパス（__AUTO__でKNOWN_MODEL_SPECS既定）")
     parser.add_argument("--reasoning-parser", default="__AUTO__", help="推論パーサ名（空文字列で無効、__AUTO__でKNOWN_MODEL_SPECS既定）")
+    parser.add_argument("--reasoning-parser-plugin", default="__AUTO__", help="推論パーサプラグインパス（__AUTO__でKNOWN_MODEL_SPECS既定）")
     parser.add_argument("--reasoning-effort", default="__AUTO__", help="reasoning_effort指定（__AUTO__でKNOWN_MODEL_SPECS既定）")
+    parser.add_argument("--moe-backend", default="__AUTO__", help="vLLM --moe-backend 指定（__AUTO__でKNOWN_MODEL_SPECS既定）")
+    parser.add_argument("--startup-timeout", type=int, default=900, help="vLLMサーバー起動・モデルDL待機タイムアウト秒")
     parser.add_argument("--enforce-eager", action="store_true", help="CUDA Graph を使わず起動する場合に指定")
     parser.add_argument("--concurrency", type=int, default=1, help="vLLM 連続バッチ並列リクエスト数")
     parser.add_argument("--suites", default="v05_ba,v05_rep2,v05_rep3,v06,v08,v09")
