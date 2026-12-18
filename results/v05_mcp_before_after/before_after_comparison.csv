@@ -14,12 +14,15 @@ qwen3:32b,Apache-2.0,False,20.2,NVIDIA RTX PRO 6000 Blackwell Server Edition,200
 hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b,Apache-2.0,False,64.28,NVIDIA RTX PRO 6000 Blackwell Server Edition,200,True,33.0,54.5,21.5,11.33,41.33,98.0,94.0,59,16,50,75,1e-06,100.0,122
 qwen3:1.7b,Apache-2.0,False,1.36,NVIDIA RTX PRO 6000 Blackwell Server Edition,200,True,32.5,47.5,15.0,14.67,38.67,86.0,74.0,56,26,39,79,0.00122,85.5,66
 mistral-small3.2:24b,Apache-2.0,False,15.18,NVIDIA A100-SXM4-40GB,200,True,40.0,42.5,2.5,22.67,32.0,92.0,74.0,47,42,38,73,0.671809,92.5,93
+hf.co/cyberagent/CAT-Thinking-8B,Apache-2.0,False,16.38,NVIDIA A100-SXM4-40GB,200,True,25.0,26.5,1.5,0.67,3.33,98.0,96.0,6,3,47,144,0.507812,0.0,0
 qwen2.5-coder:1.5b,Apache-2.0,False,0.99,NVIDIA RTX PRO 6000 Blackwell Server Edition,200,True,11.0,20.0,9.0,11.33,12.0,10.0,44.0,19,1,21,159,4e-05,0.0,0
 hf.co/llm-jp/llm-jp-4.1-8b-thinking-gguf:Q4_K_M,Apache-2.0,False,5.5,NVIDIA A100-SXM4-80GB,200,True,29.0,11.5,-17.5,5.33,9.33,100.0,18.0,13,48,10,129,8e-06,13.5,2
 hf.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4,Apache-2.0,False,13.76,NVIDIA A100-SXM4-80GB,200,True,34.0,11.5,-22.5,13.33,0.0,96.0,46.0,1,46,22,131,0.0,0.0,0
 deepseek-r1:8b-0528-qwen3-q4_K_M,MIT,False,5.23,NVIDIA A100-SXM4-40GB,200,True,21.5,3.0,-18.5,0.0,0.0,86.0,12.0,0,37,6,157,0.0,0.0,0
 hf.co/tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2-AWQ-INT4,Apache-2.0,False,6.1,NVIDIA A100-SXM4-80GB,200,True,31.0,0.5,-30.5,20.0,0.0,64.0,2.0,0,61,1,138,0.0,0.0,0
+hf.co/sbintuitions/sarashina2.2-3b-instruct-v0.1,MIT,False,6.71,NVIDIA A100-SXM4-40GB,200,False,17.5,0.0,-17.5,10.67,0.0,38.0,0.0,0,35,0,165,0.0,0.0,0
 phi4:latest,MIT,False,9.05,NVIDIA RTX PRO 6000 Blackwell Server Edition,200,False,28.5,0.0,-28.5,5.33,0.0,98.0,0.0,0,57,0,143,0.0,0.0,0
+hf.co/cyberagent/CAT-Paws-8B,Apache-2.0,False,16.38,NVIDIA A100-SXM4-40GB,200,True,29.0,0.0,-29.0,10.0,0.0,86.0,0.0,0,58,0,142,0.0,0.0,0
 olmo2:13b,Apache-2.0,False,8.35,NVIDIA A100-SXM4-40GB,200,False,32.5,0.0,-32.5,15.33,0.0,84.0,0.0,0,65,0,135,0.0,0.0,0
 hf.co/mmnga/llm-jp-3.1-13b-instruct4-gguf:Q4_K_M,Apache-2.0,False,8.35,NVIDIA A100-SXM4-40GB,200,False,32.5,0.0,-32.5,18.67,0.0,74.0,0.0,0,65,0,135,0.0,0.0,0
 hf.co/elyza/ELYZA-Thinking-1.0-Qwen-32B,Apache-2.0,False,65.53,NVIDIA RTX PRO 6000 Blackwell Server Edition,200,False,34.5,0.0,-34.5,22.67,0.0,70.0,0.0,0,69,0,131,0.0,0.0,0

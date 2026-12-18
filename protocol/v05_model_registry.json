@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.4.0",
+  "schema_version": "1.5.0",
   "benchmark_id": "V05",
-  "environment": "Google Colab dedicated GPU runtimes (9 base models on G4 + 6 multinational models on A100-SXM4-40GB + 3 NII LLM-jp-4.1 models on A100-SXM4-80GB via llama.cpp b13404 + 3 Tokyo Tech Swallow models on A100-SXM4-80GB via vLLM 0.29.0 conc=8 + 3 ELYZA-Thinking-1.0 models on G4 via vLLM 0.30.0 BF16)",
+  "environment": "Google Colab dedicated GPU runtimes (9 base models on G4 + 6 multinational models on A100-SXM4-40GB + 3 NII LLM-jp-4.1 models on A100-SXM4-80GB via llama.cpp b13404 + 3 Tokyo Tech Swallow models on A100-SXM4-80GB via vLLM 0.29.0 conc=8 + 3 ELYZA-Thinking-1.0 models on G4 via vLLM 0.30.0 BF16 + 3 Wave 3 lightweight domestic models [CAT-Thinking-8B / CAT-Paws-8B / sarashina2.2-3b-instruct-v0.1] on A100-SXM4-40GB via vLLM 0.29.0 BF16)",
   "hardware_environments": {
     "base_9_models": {
       "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -87,15 +87,47 @@
         "hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b"
       ],
       "total_wall_log": "m1: STARTED 2026-12-18T06:47:17Z -> FINISHED 2026-12-18T08:46:33Z rc=0 | m2: STARTED 2026-12-18T08:57:19Z -> FINISHED 2026-12-18T12:31:40Z rc=0 | m3: STARTED 2026-12-18T12:42:44Z -> FINISHED 2026-12-18T13:24:25Z rc=0"
+    },
+    "wave3_3_models": {
+      "phase": "wave3_v43",
+      "executed_at_utc": "2026-12-18T16:21:21.611829+00:00",
+      "hardware_gpu": "NVIDIA A100-SXM4-40GB, 40960 MiB",
+      "inference_backend": "vllm",
+      "inference_engine": "vllm 0.29.0",
+      "torch_version": "2.13.0+cu130",
+      "transformers_version": "5.24.1",
+      "sentencepiece_version": "0.2.1 (protobuf 6.33.6互換固定)",
+      "vllm_flags": [
+        "--dtype auto",
+        "--gpu-memory-utilization 0.90",
+        "--no-enable-prefix-caching",
+        "--trust-remote-code",
+        "--concurrency 8",
+        "CAT-Thinking-8B (BF16, --max-model-len 24576): --reasoning-parser qwen3 --tool-call-parser hermes --enable-auto-tool-choice",
+        "CAT-Paws-8B (BF16, --max-model-len 24576): --reasoning-parser qwen3 --tool-call-parser hermes --enable-auto-tool-choice",
+        "sarashina2.2-3b-instruct-v0.1 (BF16, --max-model-len 8192 [native_ctx clamp]): OpenAI標準tool-call-parser非互換のためツール呼出無効（V05 Afterはsupports_tools=False記録、V05 Rep2/3とV06は対象外・0埋めなし）、V09 8192超過32問はmodel_ctx_400計上、8192未満かつmax_tokens加算超過4問は/tokenize参照の安全max_tokensクランプ再試行で実行"
+      ],
+      "precision_disclosure": "Evaluated with official CyberAgent (CAT-Thinking-8B / CAT-Paws-8B) and SB Intuitions (sarashina2.2-3b-instruct-v0.1) BF16 weights on Colab A100-SXM4-40GB without unofficial third-party quantizations or custom rescue parsers. Note that CAT-Paws-8B upstream README documents prompt-injected JSON tool descriptions rather than OpenAI/Hermes native tool-call wrappers, resulting in tc=0 under the shared OpenAI MCP harness; sarashina2.2-3b-instruct-v0.1 uses custom <|tool_calls|>/tool_results template tokens incompatible with standard OpenAI tool parsers and has a native context limit of 8,192 tokens.",
+      "excluded_non_osi_models": [
+        "cyberagent/Llama-3.1-70B-Japanese-Instruct-2407 [Llama 3.1 Community License, non-OSI]",
+        "cyberagent/calm2-7b-chat-dpo-experimental [CC BY 4.0, non-OSI]",
+        "pfnet/plamo-3-* [proprietary 'other' license, non-OSI]"
+      ],
+      "models": [
+        "hf.co/cyberagent/CAT-Thinking-8B",
+        "hf.co/cyberagent/CAT-Paws-8B",
+        "hf.co/sbintuitions/sarashina2.2-3b-instruct-v0.1"
+      ],
+      "total_wall_log": "m1: STARTED 2026-12-18T14:47:25.589883+00:00 -> FINISHED 2026-12-18T15:27:54.478713+00:00 rc=0 | m2: STARTED 2026-12-18T15:27:54.483458+00:00 -> FINISHED 2026-12-18T16:19:37.211207+00:00 rc=0 | m3: STARTED 2026-12-18T16:19:37.216641+00:00 -> FINISHED 2026-12-18T16:21:21.607587+00:00 rc=0"
     }
   },
   "ollama_version": "0.40.22",
   "llama_cpp_version": "b13404",
-  "vllm_version": "vllm 0.29.0 (Swallow) / vllm 0.30.0 (ELYZA)",
+  "vllm_version": "vllm 0.29.0 (Swallow/Wave3) / vllm 0.30.0 (ELYZA)",
   "mcp_server": "japan-opendata-lab/municipality-screener (municipality-screener-mcp via stdio)",
-  "finalized_at_utc": "2026-12-18T13:35:21.590918+00:00",
-  "eligible_count": 24,
-  "total_eval_rows": 9600,
+  "finalized_at_utc": "2026-12-18T16:27:18.828777+00:00",
+  "eligible_count": 27,
+  "total_eval_rows": 10800,
   "eligible_models": [
     {
       "ollama_name": "qwen2.5-coder:1.5b",
@@ -263,6 +295,38 @@
       "tool_parser": "hermes",
       "reasoning_parser": "qwen3",
       "reasoning_effort": "default",
+      "inference_backend": "vllm"
+    },
+    {
+      "ollama_name": "hf.co/sbintuitions/sarashina2.2-3b-instruct-v0.1",
+      "hf_repo": "sbintuitions/sarashina2.2-3b-instruct-v0.1",
+      "inference_runtime": "vllm 0.29.0",
+      "license_spdx": "MIT",
+      "model_size_bytes": 6711252896,
+      "model_size_gb": 6.71,
+      "hf_commit_sha": "4f3626fb1b64b3e97c908e67f27b2d627ba2a999",
+      "model_digest_sha256": "hf-sha:4f3626fb1b64b3e97c908e67f27b2d627ba2a999",
+      "parameter_size": "3.4B",
+      "quantization_level": "BF16",
+      "family": "sarashina2",
+      "declared_capabilities": [
+        "completion"
+      ],
+      "native_context_length": 8192,
+      "license_excerpt": "HF API verified license: ['mit', 'mit'] (repo=sbintuitions/sarashina2.2-3b-instruct-v0.1)",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "hardware_gpu_name": "NVIDIA A100-SXM4-40GB",
+      "verified_at_utc": "2026-12-18T16:19:45.328502+00:00",
+      "max_tokens": 3072,
+      "inference_concurrency": 8,
+      "tool_parser": "",
+      "tool_parser_plugin": "",
+      "reasoning_parser": "",
+      "reasoning_parser_plugin": "",
+      "reasoning_effort": "default",
+      "moe_backend": "auto",
       "inference_backend": "vllm"
     },
     {
@@ -466,6 +530,74 @@
       "verified_at_utc": "2026-12-13T06:14:10.101835+00:00",
       "pull_wall_sec": 0.0,
       "hardware_gpu_name": "NVIDIA A100-SXM4-40GB"
+    },
+    {
+      "ollama_name": "hf.co/cyberagent/CAT-Paws-8B",
+      "hf_repo": "cyberagent/CAT-Paws-8B",
+      "inference_runtime": "vllm 0.29.0",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 16381516784,
+      "model_size_gb": 16.38,
+      "hf_commit_sha": "37034349462270dfe4553e0e75f74d60c2e8c88b",
+      "model_digest_sha256": "hf-sha:37034349462270dfe4553e0e75f74d60c2e8c88b",
+      "parameter_size": "8.2B",
+      "quantization_level": "BF16",
+      "family": "cat_qwen3_swallow",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 40960,
+      "license_excerpt": "HF API verified license: ['apache-2.0', 'apache-2.0'] (repo=cyberagent/CAT-Paws-8B)",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "hardware_gpu_name": "NVIDIA A100-SXM4-40GB",
+      "verified_at_utc": "2026-12-18T15:28:03.155841+00:00",
+      "max_tokens": 3072,
+      "inference_concurrency": 8,
+      "tool_parser": "hermes",
+      "tool_parser_plugin": "",
+      "reasoning_parser": "qwen3",
+      "reasoning_parser_plugin": "",
+      "reasoning_effort": "default",
+      "moe_backend": "auto",
+      "inference_backend": "vllm"
+    },
+    {
+      "ollama_name": "hf.co/cyberagent/CAT-Thinking-8B",
+      "hf_repo": "cyberagent/CAT-Thinking-8B",
+      "inference_runtime": "vllm 0.29.0",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 16381516824,
+      "model_size_gb": 16.38,
+      "hf_commit_sha": "0337f7bcf8d5e6dc08610e205bfe01d566e17669",
+      "model_digest_sha256": "hf-sha:0337f7bcf8d5e6dc08610e205bfe01d566e17669",
+      "parameter_size": "8.2B",
+      "quantization_level": "BF16",
+      "family": "cat_qwen3_swallow",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 40960,
+      "license_excerpt": "HF API verified license: ['apache-2.0', 'apache-2.0'] (repo=cyberagent/CAT-Thinking-8B)",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "hardware_gpu_name": "NVIDIA A100-SXM4-40GB",
+      "verified_at_utc": "2026-12-18T14:47:33.009873+00:00",
+      "max_tokens": 3072,
+      "inference_concurrency": 8,
+      "tool_parser": "hermes",
+      "tool_parser_plugin": "",
+      "reasoning_parser": "qwen3",
+      "reasoning_parser_plugin": "",
+      "reasoning_effort": "default",
+      "moe_backend": "auto",
+      "inference_backend": "vllm"
     },
     {
       "ollama_name": "hf.co/tokyotech-llm/Qwen3-Swallow-32B-RL-v0.2-AWQ-INT4",

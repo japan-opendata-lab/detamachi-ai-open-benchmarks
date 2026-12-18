@@ -23,6 +23,7 @@ import asyncio
 import importlib.util
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -61,7 +62,7 @@ DEFAULT_BENCH_ROOT = Path("/content/swallow_bench")
 SMOKE_V05_IDS = ("V05_T1_01", "V05_T4_01")
 SMOKE_V06_IDS = ("V06_C1_01", "V06_C3_01")
 SMOKE_V08_IDS = ("V08_K1_01", "V08_K2_01")
-SMOKE_V09_IDS = ("V09_L1_01_SHORT", "V09_L3_01_LONG")
+SMOKE_V09_IDS = ("V09_L1_01_SHORT", "V09_L2_01_MEDIUM", "V09_L3_01_LONG")
 
 KNOWN_MODEL_SPECS: Dict[str, Dict[str, Any]] = {
     "hf.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4": {
@@ -134,6 +135,45 @@ KNOWN_MODEL_SPECS: Dict[str, Dict[str, Any]] = {
         "reasoning_parser_plugin": "",
         "reasoning_effort": "",
         "declared_capabilities": ["completion", "thinking"],
+    },
+    "hf.co/cyberagent/CAT-Thinking-8B": {
+        "parameter_size": "8.2B",
+        "quantization_level": "BF16",
+        "model_size_gb": 16.38,
+        "family": "cat_qwen3_swallow",
+        "native_context_length": 40960,
+        "tool_parser": "hermes",
+        "tool_parser_plugin": "",
+        "reasoning_parser": "qwen3",
+        "reasoning_parser_plugin": "",
+        "reasoning_effort": "",
+        "declared_capabilities": ["completion", "tools", "thinking"],
+    },
+    "hf.co/cyberagent/CAT-Paws-8B": {
+        "parameter_size": "8.2B",
+        "quantization_level": "BF16",
+        "model_size_gb": 16.38,
+        "family": "cat_qwen3_swallow",
+        "native_context_length": 40960,
+        "tool_parser": "hermes",
+        "tool_parser_plugin": "",
+        "reasoning_parser": "qwen3",
+        "reasoning_parser_plugin": "",
+        "reasoning_effort": "",
+        "declared_capabilities": ["completion", "tools", "thinking"],
+    },
+    "hf.co/sbintuitions/sarashina2.2-3b-instruct-v0.1": {
+        "parameter_size": "3.4B",
+        "quantization_level": "BF16",
+        "model_size_gb": 6.71,
+        "family": "sarashina2",
+        "native_context_length": 8192,
+        "tool_parser": "",
+        "tool_parser_plugin": "",
+        "reasoning_parser": "",
+        "reasoning_parser_plugin": "",
+        "reasoning_effort": "",
+        "declared_capabilities": ["completion"],
     },
 }
 
@@ -413,6 +453,45 @@ class VllmServerManager:
             return ""
 
 
+def _query_vllm_prompt_tokens(
+    base_url: str,
+    model_name: str,
+    messages: List[Dict[str, Any]],
+    timeout_sec: int = 15,
+) -> Optional[int]:
+    """vLLM /tokenize エンドポイントへ chat messages の実トークン数を問い合わせる。"""
+    req = urllib.request.Request(
+        f"{base_url}/tokenize",
+        data=json.dumps({"model": model_name, "messages": messages}, ensure_ascii=False).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        cnt = data.get("count")
+        return int(cnt) if cnt is not None else None
+    except Exception:
+        return None
+
+
+def _extract_vllm_ctx_limits(err_body: str) -> Optional[Tuple[int, int]]:
+    """vLLM HTTP 400 のコンテキスト長超過本文から (max_len, input_tokens) を抽出する。"""
+    m_max = re.search(r"maximum context length is (\d+) tokens", err_body, flags=re.I)
+    if not m_max:
+        return None
+    max_len = int(m_max.group(1))
+    for pat in (
+        r"(?:your request has|you passed)\s+(\d+)\s+input tokens",
+        r"\((\d+)\s+in the messages",
+        r"input tokens\s*\((\d+)\)",
+    ):
+        m_in = re.search(pat, err_body, flags=re.I)
+        if m_in:
+            return max_len, int(m_in.group(1))
+    return None
+
+
 def post_openai_chat(
     base_url: str,
     model_name: str,
@@ -423,65 +502,90 @@ def post_openai_chat(
     timeout_sec: int = 240,
 ) -> Dict[str, Any]:
     """OpenAI互換 /v1/chat/completions エンドポイントを呼び出す。"""
-    body: Dict[str, Any] = {
-        "model": model_name,
-        "messages": messages,
-        "temperature": 0.0,
-        "top_p": 1.0,
-        "seed": 42,
-        "max_tokens": max_tokens,
-        "stream": False,
-    }
-    if tools:
-        body["tools"] = tools
-        body["tool_choice"] = "auto"
-    if reasoning_effort:
-        body["reasoning_effort"] = reasoning_effort
-
-    req = urllib.request.Request(
-        f"{base_url}/v1/chat/completions",
-        data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
     t0 = time.perf_counter()
-    try:
-        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-            parsed = json.loads(resp.read().decode("utf-8"))
-        return {
-            "ok": True,
-            "wall_sec": time.perf_counter() - t0,
-            "resp": parsed,
-            "error": "",
-            "tools_unsupported": False,
+    cur_max_tokens = max_tokens
+
+    for attempt in range(2):
+        body: Dict[str, Any] = {
+            "model": model_name,
+            "messages": messages,
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "seed": 42,
+            "max_tokens": cur_max_tokens,
+            "stream": False,
         }
-    except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="replace")
-        return {
-            "ok": False,
-            "wall_sec": time.perf_counter() - t0,
-            "resp": {},
-            "error": f"HTTP {e.code}: {err_body[:280]}",
-            "tools_unsupported": (
+        if tools:
+            body["tools"] = tools
+            body["tool_choice"] = "auto"
+        if reasoning_effort:
+            body["reasoning_effort"] = reasoning_effort
+
+        req = urllib.request.Request(
+            f"{base_url}/v1/chat/completions",
+            data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                parsed = json.loads(resp.read().decode("utf-8"))
+            return {
+                "ok": True,
+                "wall_sec": time.perf_counter() - t0,
+                "resp": parsed,
+                "error": "",
+                "tools_unsupported": False,
+            }
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="replace")
+            tools_unsup = (
                 e.code == 400
                 and ("does not support tools" in err_body.lower() or "tool-call-parser" in err_body.lower())
-            ),
-        }
-    except Exception as exc:
-        return {
-            "ok": False,
-            "wall_sec": time.perf_counter() - t0,
-            "resp": {},
-            "error": str(exc)[:280],
-            "tools_unsupported": False,
-        }
+            )
+            if attempt == 0 and e.code == 400 and not tools_unsup:
+                m_max = re.search(r"maximum context length is (\d+) tokens", err_body, flags=re.I)
+                if m_max:
+                    max_len = int(m_max.group(1))
+                    input_tokens = _query_vllm_prompt_tokens(base_url, model_name, messages)
+                    if input_tokens is None:
+                        limits = _extract_vllm_ctx_limits(err_body)
+                        input_tokens = limits[1] if limits is not None else None
+                    # プロンプト自体が max_model_len 未満の場合に限り、max_tokens のみを安全クランプして1回再試行する
+                    if input_tokens is not None and input_tokens < max_len - 64:
+                        clamped_max_tokens = min(max_tokens, max_len - input_tokens - 16)
+                        if 0 < clamped_max_tokens < cur_max_tokens:
+                            cur_max_tokens = clamped_max_tokens
+                            continue
+            return {
+                "ok": False,
+                "wall_sec": time.perf_counter() - t0,
+                "resp": {},
+                "error": f"HTTP {e.code}: {err_body[:280]}",
+                "tools_unsupported": tools_unsup,
+            }
+        except Exception as exc:
+            return {
+                "ok": False,
+                "wall_sec": time.perf_counter() - t0,
+                "resp": {},
+                "error": str(exc)[:280],
+                "tools_unsupported": False,
+            }
+
+    return {
+        "ok": False,
+        "wall_sec": time.perf_counter() - t0,
+        "resp": {},
+        "error": "Unexpected retry termination",
+        "tools_unsupported": False,
+    }
 
 
 def _strip_inline_think(text: str) -> Tuple[str, str]:
     """パーサ未分離時のフォールバックとして <think>...</think> を分離する。"""
     if not text or "<think>" not in text:
         return text, ""
-    import re
 
     thinks = re.findall(r"<think>(.*?)</think>", text, flags=re.DOTALL)
     if thinks:
@@ -955,11 +1059,14 @@ async def run_all_suites_for_model(args: argparse.Namespace) -> None:
             if fp.exists():
                 fp.unlink()
 
+    native_ctx = meta.get("native_context_length")
+    effective_max_model_len = min(args.ctx_size, int(native_ctx)) if native_ctx else args.ctx_size
+
     srv = VllmServerManager(
         hf_repo=args.hf_repo,
         served_model_name=args.model,
         port=args.port,
-        max_model_len=args.ctx_size,
+        max_model_len=effective_max_model_len,
         gpu_memory_utilization=args.gpu_memory_utilization,
         dtype=args.dtype,
         quantization=args.quantization,
@@ -980,7 +1087,7 @@ async def run_all_suites_for_model(args: argparse.Namespace) -> None:
                 json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
             )
         print(
-            f"[VLLM-SERVER READY] {args.model} | offload={srv.gpu_offload_pct}% | ctx={args.ctx_size} "
+            f"[VLLM-SERVER READY] {args.model} | offload={srv.gpu_offload_pct}% | ctx={effective_max_model_len} "
             f"| conc={conc} | native_ctx={meta['native_context_length']} | tool_parser={tool_parser} "
             f"| reason_parser={reasoning_parser} | max_tokens={args.max_tokens} | ver={vllm_ver}",
             flush=True,

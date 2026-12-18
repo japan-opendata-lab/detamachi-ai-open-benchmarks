@@ -11,7 +11,7 @@
   "mcp_bin": "/usr/local/bin/municipality-screener-mcp",
   "mcp_pkg_version": "installed",
   "setup_at_utc": "2026-12-15T01:31:44.039261+00:00",
-  "analyzed_at_utc": "2026-12-18T13:35:23.342946+00:00",
+  "analyzed_at_utc": "2026-12-18T16:27:20.459477+00:00",
   "pending_or_skipped": {
     "deferred_models": []
   },
@@ -98,5 +98,37 @@
       "hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b"
     ],
     "total_wall_log": "m1: STARTED 2026-12-18T06:47:17Z -> FINISHED 2026-12-18T08:46:33Z rc=0 | m2: STARTED 2026-12-18T08:57:19Z -> FINISHED 2026-12-18T12:31:40Z rc=0 | m3: STARTED 2026-12-18T12:42:44Z -> FINISHED 2026-12-18T13:24:25Z rc=0"
+  },
+  "wave3_vllm_env": {
+    "phase": "wave3_v43",
+    "executed_at_utc": "2026-12-18T16:21:21.611829+00:00",
+    "hardware_gpu": "NVIDIA A100-SXM4-40GB, 40960 MiB",
+    "inference_backend": "vllm",
+    "inference_engine": "vllm 0.29.0",
+    "torch_version": "2.13.0+cu130",
+    "transformers_version": "5.24.1",
+    "sentencepiece_version": "0.2.1 (protobuf 6.33.6互換固定)",
+    "vllm_flags": [
+      "--dtype auto",
+      "--gpu-memory-utilization 0.90",
+      "--no-enable-prefix-caching",
+      "--trust-remote-code",
+      "--concurrency 8",
+      "CAT-Thinking-8B (BF16, --max-model-len 24576): --reasoning-parser qwen3 --tool-call-parser hermes --enable-auto-tool-choice",
+      "CAT-Paws-8B (BF16, --max-model-len 24576): --reasoning-parser qwen3 --tool-call-parser hermes --enable-auto-tool-choice",
+      "sarashina2.2-3b-instruct-v0.1 (BF16, --max-model-len 8192 [native_ctx clamp]): OpenAI標準tool-call-parser非互換のためツール呼出無効（V05 Afterはsupports_tools=False記録、V05 Rep2/3とV06は対象外・0埋めなし）、V09 8192超過32問はmodel_ctx_400計上、8192未満かつmax_tokens加算超過4問は/tokenize参照の安全max_tokensクランプ再試行で実行"
+    ],
+    "precision_disclosure": "Evaluated with official CyberAgent (CAT-Thinking-8B / CAT-Paws-8B) and SB Intuitions (sarashina2.2-3b-instruct-v0.1) BF16 weights on Colab A100-SXM4-40GB without unofficial third-party quantizations or custom rescue parsers. Note that CAT-Paws-8B upstream README documents prompt-injected JSON tool descriptions rather than OpenAI/Hermes native tool-call wrappers, resulting in tc=0 under the shared OpenAI MCP harness; sarashina2.2-3b-instruct-v0.1 uses custom <|tool_calls|>/tool_results template tokens incompatible with standard OpenAI tool parsers and has a native context limit of 8,192 tokens.",
+    "excluded_non_osi_models": [
+      "cyberagent/Llama-3.1-70B-Japanese-Instruct-2407 [Llama 3.1 Community License, non-OSI]",
+      "cyberagent/calm2-7b-chat-dpo-experimental [CC BY 4.0, non-OSI]",
+      "pfnet/plamo-3-* [proprietary 'other' license, non-OSI]"
+    ],
+    "models": [
+      "hf.co/cyberagent/CAT-Thinking-8B",
+      "hf.co/cyberagent/CAT-Paws-8B",
+      "hf.co/sbintuitions/sarashina2.2-3b-instruct-v0.1"
+    ],
+    "total_wall_log": "m1: STARTED 2026-12-18T14:47:25.589883+00:00 -> FINISHED 2026-12-18T15:27:54.478713+00:00 rc=0 | m2: STARTED 2026-12-18T15:27:54.483458+00:00 -> FINISHED 2026-12-18T16:19:37.211207+00:00 rc=0 | m3: STARTED 2026-12-18T16:19:37.216641+00:00 -> FINISHED 2026-12-18T16:21:21.607587+00:00 rc=0"
   }
 }

@@ -47,3 +47,9 @@ hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b,before,False,Apache-2.0,False,66.44,
 hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b,after,True,Apache-2.0,False,66.44,NVIDIA RTX PRO 6000 Blackwell Server Edition,True,200,161,80.5,74.46,85.39,150,74.67,50,98.0,0,31.5,100.0,2.71,85,81.0,94.0,3.71,48.35,90879.0,100.0
 hf.co/elyza/ELYZA-Thinking-1.0-Qwen-32B,before,False,Apache-2.0,False,65.53,NVIDIA RTX PRO 6000 Blackwell Server Edition,,200,69,34.5,28.26,41.32,150,22.67,50,70.0,0,29.5,0.0,0.0,0,84.5,97.0,1.0,18.667,88787.0,100.0
 hf.co/elyza/ELYZA-Thinking-1.0-Qwen-32B,after,True,Apache-2.0,False,65.53,NVIDIA RTX PRO 6000 Blackwell Server Edition,False,200,0,0.0,0.0,1.88,150,0.0,50,0.0,0,0.0,0.0,0.0,0,0.0,0.0,1.0,0.001,88787.0,100.0
+hf.co/cyberagent/CAT-Thinking-8B,before,False,Apache-2.0,False,16.38,NVIDIA A100-SXM4-40GB,,200,50,25.0,19.51,31.43,150,0.67,50,98.0,0,91.0,0.0,0.0,0,25.0,92.0,1.0,9.278,37270.0,100.0
+hf.co/cyberagent/CAT-Thinking-8B,after,True,Apache-2.0,False,16.38,NVIDIA A100-SXM4-40GB,True,200,53,26.5,20.87,33.02,150,3.33,50,96.0,0,88.0,0.0,0.0,0,0.5,94.0,1.0,12.782,37270.0,100.0
+hf.co/cyberagent/CAT-Paws-8B,before,False,Apache-2.0,False,16.38,NVIDIA A100-SXM4-40GB,,200,58,29.0,23.15,35.64,150,10.0,50,86.0,0,56.5,0.0,0.0,0,86.5,86.5,1.0,17.022,37270.0,100.0
+hf.co/cyberagent/CAT-Paws-8B,after,True,Apache-2.0,False,16.38,NVIDIA A100-SXM4-40GB,True,200,0,0.0,0.0,1.88,150,0.0,50,0.0,0,0.0,0.0,0.0,0,25.5,89.5,1.0,12.766,37270.0,100.0
+hf.co/sbintuitions/sarashina2.2-3b-instruct-v0.1,before,False,MIT,False,6.71,NVIDIA A100-SXM4-40GB,,200,35,17.5,12.86,23.36,150,10.67,50,38.0,5,20.0,0.0,0.0,0,44.5,72.0,1.0,0.29,37128.0,100.0
+hf.co/sbintuitions/sarashina2.2-3b-instruct-v0.1,after,True,MIT,False,6.71,NVIDIA A100-SXM4-40GB,False,200,0,0.0,0.0,1.88,150,0.0,50,0.0,0,0.0,0.0,0.0,0,0.0,0.0,1.0,0.008,37128.0,100.0
