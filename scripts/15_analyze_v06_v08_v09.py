@@ -42,14 +42,18 @@ V06_EXPECTED_MODELS = [
     "hf.co/llm-jp/llm-jp-4.1-8b-thinking-gguf:Q4_K_M",
     "hf.co/llm-jp/llm-jp-4.1-32b-a3b-thinking-gguf:Q4_K_M",
     "hf.co/llm-jp/llm-jp-4.1-33b-thinking-gguf:Q4_K_M",
+    "hf.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4",
+    "hf.co/tokyotech-llm/Qwen3-Swallow-32B-RL-v0.2-AWQ-INT4",
+    "hf.co/tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2-AWQ-INT4",
 ]
-ALL_18_MODELS = V06_EXPECTED_MODELS + [
+ALL_21_MODELS = V06_EXPECTED_MODELS + [
     "qwen2.5-coder:1.5b",
     "phi4:latest",
     "olmo2:13b",
     "hf.co/mmnga/llm-jp-3.1-13b-instruct4-gguf:Q4_K_M",
     "deepseek-r1:8b-0528-qwen3-q4_K_M",
 ]
+ALL_18_MODELS = ALL_21_MODELS  # 後方互換エイリアス
 
 V06_TASKS_PER_MODE = 200
 V08_TASKS_PER_MODEL = 160
@@ -132,23 +136,24 @@ def _iter_jsonl(path: Path) -> Iterable[Dict[str, Any]]:
 
 
 def load_and_dedupe_records(
-    src_path: Path,
+    src_paths: Path | Sequence[Path],
     key_cols: Sequence[str],
     expected_benchmark: str,
 ) -> Tuple[List[Dict[str, Any]], int]:
-    """JSONL / JSONL.GZ を読み込み、重複キー除去（後勝ち）とライセンス検証を行う。"""
-    if not src_path.exists():
-        raise FileNotFoundError(f"入力チェックポイントが見つかりません: {src_path}")
-
+    """1件以上の JSONL / JSONL.GZ を読み込み、重複キー除去（後勝ち）とライセンス検証を行う。"""
+    paths = [src_paths] if isinstance(src_paths, Path) else list(src_paths)
     dedup: Dict[Tuple[str, ...], Dict[str, Any]] = {}
     raw_count = 0
-    for row in _iter_jsonl(src_path):
-        raw_count += 1
-        spdx = str(row.get("license_spdx") or "")
-        if spdx not in APPROVED_SPDX:
-            raise ValueError(f"非OSIライセンス検出 ({expected_benchmark}): model={row.get('model_name')} spdx={spdx}")
-        key = tuple(str(row[c]) for c in key_cols)
-        dedup[key] = row
+    for src_path in paths:
+        if not src_path.exists():
+            raise FileNotFoundError(f"入力チェックポイントが見つかりません: {src_path}")
+        for row in _iter_jsonl(src_path):
+            raw_count += 1
+            spdx = str(row.get("license_spdx") or "")
+            if spdx not in APPROVED_SPDX:
+                raise ValueError(f"非OSIライセンス検出 ({expected_benchmark}): model={row.get('model_name')} spdx={spdx}")
+            key = tuple(str(row[c]) for c in key_cols)
+            dedup[key] = row
 
     rows = list(dedup.values())
     dup_removed = raw_count - len(rows)
@@ -193,6 +198,9 @@ def build_protocol_artifacts(
         env_payload = sanitize_obj(json.loads(existing_env.read_text(encoding="utf-8")))
     env_payload["phase"] = "phase2b_v06_v08_v09"
     env_payload["analyzed_at_utc"] = datetime.now(timezone.utc).isoformat()
+    swallow_env_p = proto_dir / "v05_swallow_env.json"
+    if swallow_env_p.exists():
+        env_payload["swallow_vllm_env"] = sanitize_obj(json.loads(swallow_env_p.read_text(encoding="utf-8")))
     if pending_src.exists():
         env_payload["pending_or_skipped"] = sanitize_obj(json.loads(pending_src.read_text(encoding="utf-8")))
 
@@ -204,6 +212,11 @@ def build_protocol_artifacts(
     meta_by_model: Dict[str, Dict[str, Any]] = {}
     if existing_reg.exists() and not (input_dir / "model_meta").exists():
         for mobj in json.loads(existing_reg.read_text(encoding="utf-8")).get("models", []):
+            if mobj.get("ollama_name"):
+                meta_by_model[str(mobj["ollama_name"])] = sanitize_obj(mobj)
+    swallow_meta_p = bench_dir / "results" / "_checkpoints" / "colab_v05_swallow_meta.json"
+    if swallow_meta_p.exists():
+        for mobj in json.loads(swallow_meta_p.read_text(encoding="utf-8")):
             if mobj.get("ollama_name"):
                 meta_by_model[str(mobj["ollama_name"])] = sanitize_obj(mobj)
     meta_dir = input_dir / "model_meta"
@@ -235,7 +248,7 @@ def build_protocol_artifacts(
 
     ordered_models = [meta_by_model[m] for m in sorted(meta_by_model.keys())]
     reg_payload = {
-        "schema_version": "2.2.0",
+        "schema_version": "2.3.0",
         "benchmarks": ["V06", "V08", "V09"],
         "approved_spdx": sorted(APPROVED_SPDX),
         "model_count": len(ordered_models),
@@ -629,16 +642,28 @@ def main() -> None:
     parser.add_argument("--input-dir", default="", help="Colab展開済み生チェックポイントディレクトリ（ckpt_*.jsonl, model_meta/, phase2b_env.json）")
     parser.add_argument("--from-gz", action="store_true", help="results/_checkpoints/colab_phase2b_*.jsonl.gz から再集計する")
     parser.add_argument("--out-bench-dir", default=str(BENCH_DIR), help="出力先ベンチマークルート (既定: ai_open_benchmarks)")
-    parser.add_argument("--allow-partial", action="store_true", help="全18モデル未満の途中結果でも正常終了する")
+    parser.add_argument("--allow-partial", action="store_true", help="全21モデル未満の途中結果でも正常終了する")
     args = parser.parse_args()
 
     out_bench = Path(args.out_bench_dir).resolve()
     ckpt_gz_dir = out_bench / "results" / "_checkpoints"
     in_dir = Path(args.input_dir).resolve() if args.input_dir else (out_bench / "_staging" / "phase2b_final")
 
-    src_v06 = (ckpt_gz_dir / "colab_phase2b_v06.jsonl.gz") if args.from_gz else (in_dir / "ckpt_v06_multihop.jsonl")
-    src_v08 = (ckpt_gz_dir / "colab_phase2b_v08.jsonl.gz") if args.from_gz else (in_dir / "ckpt_v08_kami_excel.jsonl")
-    src_v09 = (ckpt_gz_dir / "colab_phase2b_v09.jsonl.gz") if args.from_gz else (in_dir / "ckpt_v09_egov_law.jsonl")
+    if args.from_gz:
+        src_v06: Any = [ckpt_gz_dir / "colab_phase2b_v06.jsonl.gz"]
+        src_v08: Any = [ckpt_gz_dir / "colab_phase2b_v08.jsonl.gz"]
+        src_v09: Any = [ckpt_gz_dir / "colab_phase2b_v09.jsonl.gz"]
+        for extra_p, target_list in (
+            (ckpt_gz_dir / "colab_v06_swallow.jsonl.gz", src_v06),
+            (ckpt_gz_dir / "colab_v08_swallow.jsonl.gz", src_v08),
+            (ckpt_gz_dir / "colab_v09_swallow.jsonl.gz", src_v09),
+        ):
+            if extra_p.exists():
+                target_list.append(extra_p)
+    else:
+        src_v06 = in_dir / "ckpt_v06_multihop.jsonl"
+        src_v08 = in_dir / "ckpt_v08_kami_excel.jsonl"
+        src_v09 = in_dir / "ckpt_v09_egov_law.jsonl"
 
     v06_rows, v06_dup = load_and_dedupe_records(src_v06, ("model_name", "mode", "task_id"), "V06")
     v08_rows, v08_dup = load_and_dedupe_records(src_v08, ("model_name", "task_id"), "V08")
@@ -649,12 +674,12 @@ def main() -> None:
     v08_models_found = {str(r["model_name"]) for r in v08_rows}
     v09_models_found = {str(r["model_name"]) for r in v09_rows}
     missing_v06 = [m for m in V06_EXPECTED_MODELS if m not in v06_models_found]
-    missing_v08 = [m for m in ALL_18_MODELS if m not in v08_models_found]
-    missing_v09 = [m for m in ALL_18_MODELS if m not in v09_models_found]
+    missing_v08 = [m for m in ALL_21_MODELS if m not in v08_models_found]
+    missing_v09 = [m for m in ALL_21_MODELS if m not in v09_models_found]
 
     exp_v06 = len(V06_EXPECTED_MODELS) * V06_TASKS_PER_MODE * 2
-    exp_v08 = len(ALL_18_MODELS) * V08_TASKS_PER_MODEL
-    exp_v09 = len(ALL_18_MODELS) * V09_TASKS_PER_MODEL
+    exp_v08 = len(ALL_21_MODELS) * V08_TASKS_PER_MODEL
+    exp_v09 = len(ALL_21_MODELS) * V09_TASKS_PER_MODEL
     if not args.allow_partial and (len(v06_rows) != exp_v06 or len(v08_rows) != exp_v08 or len(v09_rows) != exp_v09):
         raise SystemExit(
             f"[ERROR] 件数未達 (allow_partial=False): V06={len(v06_rows)}/{exp_v06} (欠={missing_v06}), "

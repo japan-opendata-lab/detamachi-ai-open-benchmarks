@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.2.0",
+  "schema_version": "2.3.0",
   "benchmarks": [
     "V06",
     "V08",
@@ -9,7 +9,7 @@
     "Apache-2.0",
     "MIT"
   ],
-  "model_count": 18,
+  "model_count": 21,
   "hardware_env": {
     "phase": "phase2b_v06_v08_v09",
     "gpu_smi": "NVIDIA L4, 23034 MiB, 580.82.07",
@@ -23,7 +23,7 @@
     "mcp_bin": "/usr/local/bin/municipality-screener-mcp",
     "mcp_pkg_version": "installed",
     "setup_at_utc": "2026-12-15T01:31:44.039261+00:00",
-    "analyzed_at_utc": "2026-12-17T17:16:28.525885+00:00",
+    "analyzed_at_utc": "2026-12-18T05:16:48.121459+00:00",
     "pending_or_skipped": {
       "deferred_models": []
     },
@@ -49,6 +49,36 @@
       "llama_version": "version: 1.2.0-dev (build 13404, commit 15f00d216)\nbuilt with GNU 13.3.0 for Linux x86_64",
       "mcp_bin": "/usr/local/bin/municipality-screener-mcp",
       "setup_at_utc": "2026-12-17T03:18:47.266979+00:00"
+    },
+    "swallow_vllm_env": {
+      "phase": "swallow_v41",
+      "executed_at_utc": "2026-12-18T05:15:14.095090+00:00",
+      "hardware_gpu": "NVIDIA A100-SXM4-80GB, 81920 MiB",
+      "inference_backend": "vllm",
+      "inference_engine": "vllm 0.29.0",
+      "torch_version": "2.13.0+cu130",
+      "transformers_version": "5.27.1",
+      "vllm_flags": [
+        "--dtype auto",
+        "--max-model-len 24576",
+        "--gpu-memory-utilization 0.90",
+        "--no-enable-prefix-caching",
+        "--enable-auto-tool-choice",
+        "Qwen3-Swallow: --tool-call-parser hermes --reasoning-parser qwen3",
+        "GPT-OSS-Swallow: --tool-call-parser openai --reasoning-parser openai_gptoss (reasoning_effort=medium)"
+      ],
+      "inference_concurrency": 8,
+      "concurrency_disclosure": "Evaluated under vLLM 0.29.0 continuous batching with --concurrency 8 on a single NVIDIA A100-SXM4-80GB (temperature=0.0, top_p=1.0, seed=42, max_tokens=3072, max_model_len=24576, prefix caching disabled, server restarted between repeatability runs). Eval token counts (eval_tokens) are invariant; wall_sec reflects concurrency=8 batch execution.",
+      "kernels": [
+        "Qwen3-Swallow-{8B,32B}-RL-v0.2-AWQ-INT4: MarlinLinearKernel (AutoAWQMarlinLinearMethod) + FlashAttention 2",
+        "GPT-OSS-Swallow-20B-RL-v0.1-MXFP4: MARLIN Mxfp4 MoE + TRITON_ATTN"
+      ],
+      "models": [
+        "hf.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4",
+        "hf.co/tokyotech-llm/Qwen3-Swallow-32B-RL-v0.2-AWQ-INT4",
+        "hf.co/tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2-AWQ-INT4"
+      ],
+      "total_wall_log": "OK total_sec=11125.0"
     }
   },
   "models": [
@@ -259,6 +289,99 @@
       "verified_at_utc": "2026-12-15T06:16:17.229344+00:00",
       "pull_wall_sec": 0.0,
       "hardware_gpu_name": "NVIDIA L4"
+    },
+    {
+      "ollama_name": "hf.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4",
+      "hf_repo": "tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4",
+      "inference_runtime": "vllm 0.29.0",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 13761315320,
+      "model_size_gb": 13.76,
+      "hf_commit_sha": "41133b64e441ff5cb7b7f057aa72a6e354a1ded7",
+      "model_digest_sha256": "hf-sha:41133b64e441ff5cb7b7f057aa72a6e354a1ded7",
+      "parameter_size": "21.5B",
+      "quantization_level": "MXFP4",
+      "family": "gpt_oss_swallow",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 131072,
+      "license_excerpt": "HF API verified license: ['apache-2.0', 'apache-2.0'] (repo=tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4)",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "hardware_gpu_name": "NVIDIA A100-SXM4-80GB",
+      "verified_at_utc": "2026-12-18T02:41:08.591207+00:00",
+      "max_tokens": 3072,
+      "inference_concurrency": 8,
+      "tool_parser": "openai",
+      "reasoning_parser": "openai_gptoss",
+      "reasoning_effort": "medium",
+      "inference_backend": "vllm"
+    },
+    {
+      "ollama_name": "hf.co/tokyotech-llm/Qwen3-Swallow-32B-RL-v0.2-AWQ-INT4",
+      "hf_repo": "tokyotech-llm/Qwen3-Swallow-32B-RL-v0.2-AWQ-INT4",
+      "inference_runtime": "vllm 0.29.0",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 19325481049,
+      "model_size_gb": 19.33,
+      "hf_commit_sha": "4aa45a314315c32c27fb07778c3ec2e093dbe10e",
+      "model_digest_sha256": "hf-sha:4aa45a314315c32c27fb07778c3ec2e093dbe10e",
+      "parameter_size": "32.8B",
+      "quantization_level": "AWQ-INT4",
+      "family": "qwen3_swallow",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 40960,
+      "license_excerpt": "HF API verified license: ['apache-2.0', 'apache-2.0'] (repo=tokyotech-llm/Qwen3-Swallow-32B-RL-v0.2-AWQ-INT4)",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "hardware_gpu_name": "NVIDIA A100-SXM4-80GB",
+      "verified_at_utc": "2026-12-18T03:10:43.537314+00:00",
+      "max_tokens": 3072,
+      "inference_concurrency": 8,
+      "tool_parser": "hermes",
+      "reasoning_parser": "qwen3",
+      "reasoning_effort": "default",
+      "inference_backend": "vllm"
+    },
+    {
+      "ollama_name": "hf.co/tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2-AWQ-INT4",
+      "hf_repo": "tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2-AWQ-INT4",
+      "inference_runtime": "vllm 0.29.0",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 6098581456,
+      "model_size_gb": 6.1,
+      "hf_commit_sha": "0c0538d101b77709158ace136d9bdb2a2a39d878",
+      "model_digest_sha256": "hf-sha:0c0538d101b77709158ace136d9bdb2a2a39d878",
+      "parameter_size": "8.2B",
+      "quantization_level": "AWQ-INT4",
+      "family": "qwen3_swallow",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 40960,
+      "license_excerpt": "HF API verified license: ['apache-2.0', 'apache-2.0'] (repo=tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2-AWQ-INT4)",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "hardware_gpu_name": "NVIDIA A100-SXM4-80GB",
+      "verified_at_utc": "2026-12-18T02:08:53.829174+00:00",
+      "max_tokens": 3072,
+      "inference_concurrency": 8,
+      "tool_parser": "hermes",
+      "reasoning_parser": "qwen3",
+      "reasoning_effort": "default",
+      "inference_backend": "vllm"
     },
     {
       "ollama_name": "mistral-small3.2:24b",

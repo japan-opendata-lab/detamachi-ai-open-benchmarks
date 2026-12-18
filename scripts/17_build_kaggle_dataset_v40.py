@@ -1,6 +1,6 @@
-"""Detamachi AI Open Benchmarks v4.0 Kaggle Dataset パッケージングスクリプト。
+"""Detamachi AI Open Benchmarks v4.1 Kaggle Dataset パッケージングスクリプト。
 
-V01〜V09（全18モデル・NII LLM-jp-4.1 3種含む・固有25,240推論・監査30,685行）の設問データ、
+V01〜V09（全21モデル・NII LLM-jp-4.1＆東京科学大学Swallow各3種含む・固有29,680推論・監査35,725行）の設問データ、
 監査済み評価ログ（Parquet）・集計表（CSV）・仕様JSON・レポート・プロトコル・CC BY 4.0 ライセンスを
 Kaggle の Data Explorer が直接プレビューできるフラット構成に展開し、`dataset-metadata.json` を生成する。
 チェックポイント（`_checkpoints/`）や非公開リポジトリ情報・秘密鍵は絶対に含めない。
@@ -47,15 +47,15 @@ FILE_SPECS: list[tuple[str, str, str]] = [
     ("results/v03_data_quality_ml/regional_bias_summary.csv", "v03_regional_bias_summary.csv", "V03: Regional bias summary by prefecture/tier under ML data defects"),
     ("results/v04_local_gpu_limits/telemetry_records.parquet", "v04_telemetry_records.parquet", "V04: 1,800 inference telemetry logs on NVIDIA L4 24GB (tok/s, VRAM, strict JSON)"),
     ("results/v04_local_gpu_limits/summary_by_model.csv", "v04_summary_by_model.csv", "V04: GPU efficiency, peak VRAM, and strict JSON compliance summary"),
-    ("results/v05_mcp_before_after/eval_records.parquet", "v05_eval_records.parquet", "V05: 7,200 paired Before/After MCP evaluation records across all 18 OSS models"),
-    ("results/v05_mcp_before_after/before_after_comparison.csv", "v05_before_after_comparison.csv", "V05: Paired Before vs After accuracy, delta (pp), and McNemar p-values (18 models)"),
+    ("results/v05_mcp_before_after/eval_records.parquet", "v05_eval_records.parquet", "V05: 8,400 paired Before/After MCP evaluation records across all 21 OSS models"),
+    ("results/v05_mcp_before_after/before_after_comparison.csv", "v05_before_after_comparison.csv", "V05: Paired Before vs After accuracy, delta (pp), and McNemar p-values (21 models)"),
     ("results/v05_mcp_before_after/summary_by_model_mode.csv", "v05_summary_by_model_mode.csv", "V05: Detailed metrics, wall time, VRAM, and schema errors per model and mode"),
-    ("results/v05_mcp_before_after/summary_by_category.csv", "v05_summary_by_category.csv", "V05: Accuracy breakdown across T1-T4 categories (18 models)"),
-    ("results/v05_mcp_before_after/repeatability_3runs_records.parquet", "v05_repeatability_3runs_records.parquet", "V05: 7,800 deterministic repeatability records across 13 tool-enabled models x 3 runs"),
-    ("results/v05_mcp_before_after/repeatability_3runs_summary.csv", "v05_repeatability_3runs_summary.csv", "V05: 3-run exact prediction/tool consistency & flip counts (13 models)"),
-    ("results/v05_mcp_before_after/repeatability_3runs_flips.csv", "v05_repeatability_3runs_flips.csv", "V05: Full 94 task-run flip rows across 6 unstable model configs (0 flips on 7 models)"),
-    ("results/v06_multihop_corp_mcp/eval_records.parquet", "v06_eval_records.parquet", "V06: 5,200 Dual-MCP Before/After evaluation records across 13 tool-capable models"),
-    ("results/v06_multihop_corp_mcp/before_after_comparison.csv", "v06_before_after_comparison.csv", "V06: Dual-MCP Before vs After accuracy, McNemar p-values, and wall time (13 models)"),
+    ("results/v05_mcp_before_after/summary_by_category.csv", "v05_summary_by_category.csv", "V05: Accuracy breakdown across T1-T4 categories (21 models)"),
+    ("results/v05_mcp_before_after/repeatability_3runs_records.parquet", "v05_repeatability_3runs_records.parquet", "V05: 9,600 deterministic repeatability records across 16 tool-enabled models x 3 runs"),
+    ("results/v05_mcp_before_after/repeatability_3runs_summary.csv", "v05_repeatability_3runs_summary.csv", "V05: 3-run exact prediction/tool consistency & flip counts (16 models)"),
+    ("results/v05_mcp_before_after/repeatability_3runs_flips.csv", "v05_repeatability_3runs_flips.csv", "V05: Full 181 task-run flip rows across 9 unstable model configs (0 flips on 7 models)"),
+    ("results/v06_multihop_corp_mcp/eval_records.parquet", "v06_eval_records.parquet", "V06: 6,400 Dual-MCP Before/After evaluation records across 16 tool-capable models"),
+    ("results/v06_multihop_corp_mcp/before_after_comparison.csv", "v06_before_after_comparison.csv", "V06: Dual-MCP Before vs After accuracy, McNemar p-values, and wall time (16 models)"),
     ("results/v06_multihop_corp_mcp/category_breakdown.csv", "v06_category_breakdown.csv", "V06: Accuracy breakdown across C1-C4 task categories"),
     ("results/v06_multihop_corp_mcp/trap_subtype_breakdown.csv", "v06_trap_subtype_breakdown.csv", "V06: Detection rates for 12/14-digit, invalid check-digit, null & scope traps"),
     ("results/v06_multihop_corp_mcp/summary_by_model_mode.csv", "v06_summary_by_model_mode.csv", "V06: Per-model, per-mode Dual-MCP tool invocation and JSON error summary"),
@@ -64,51 +64,54 @@ FILE_SPECS: list[tuple[str, str, str]] = [
     ("results/v07_causal_ablation/v07_iq4nl_template_ablation_records.parquet", "v07_iq4nl_template_records.parquet", "V07B: 600 ablation records isolating template vs IQ4_NL weight quantization effect"),
     ("results/v07_causal_ablation/v07_iq4nl_template_ablation_summary.csv", "v07_iq4nl_template_summary.csv", "V07B: Official Gemma4 renderer/parser port vs raw IQ4_NL summary"),
     ("results/v07_causal_ablation/v07_modelfile_diff.json", "v07_modelfile_diff.json", "V07B: Structural Modelfile diff between official gemma4:12b and custom IQ4_NL"),
-    ("results/v08_kami_excel_structuring/eval_records.parquet", "v08_eval_records.parquet", "V08: 2,880 Japanese Kami-Excel structuring records across all 18 OSS models"),
-    ("results/v08_kami_excel_structuring/model_summary.csv", "v08_model_summary.csv", "V08: Overall accuracy, K1-K4 scores, and stat-symbol zero-fill hallucination rate (18 models)"),
+    ("results/v08_kami_excel_structuring/eval_records.parquet", "v08_eval_records.parquet", "V08: 3,360 Japanese Kami-Excel structuring records across all 21 OSS models"),
+    ("results/v08_kami_excel_structuring/model_summary.csv", "v08_model_summary.csv", "V08: Overall accuracy, K1-K4 scores, and stat-symbol zero-fill hallucination rate (21 models)"),
     ("results/v08_kami_excel_structuring/category_breakdown.csv", "v08_category_breakdown.csv", "V08: Breakdown across K1 missing symbols, K2 triangle/units, K3 Wareki, K4 merged headers"),
     ("results/v08_kami_excel_structuring/subtype_breakdown.csv", "v08_subtype_breakdown.csv", "V08: Detailed error subtype breakdown for Kami-Excel tasks"),
-    ("results/v09_egov_law_longctx/eval_records.parquet", "v09_eval_records.parquet", "V09: 2,160 e-Gov Law long-context reading records across all 18 OSS models"),
-    ("results/v09_egov_law_longctx/model_summary.csv", "v09_model_summary.csv", "V09: Overall, Short/Medium/Long accuracy, L1-L4 subscores, and truncation risk (18 models)"),
+    ("results/v09_egov_law_longctx/eval_records.parquet", "v09_eval_records.parquet", "V09: 2,520 e-Gov Law long-context reading records across all 21 OSS models"),
+    ("results/v09_egov_law_longctx/model_summary.csv", "v09_model_summary.csv", "V09: Overall, Short/Medium/Long accuracy, L1-L4 subscores, and truncation risk (21 models)"),
     ("results/v09_egov_law_longctx/category_breakdown.csv", "v09_category_breakdown.csv", "V09: Breakdown across L1 provisos, L2 thresholds, L3 mutatis mutandis, L4 unstated traps"),
     ("results/v09_egov_law_longctx/length_degradation_matrix.csv", "v09_length_degradation_matrix.csv", "V09: Lost-in-the-Middle accuracy matrix (context tier x head/middle/tail evidence position)"),
     # マスタ集計・規約・ライセンス
-    ("publish/detamachi_summary_v1.json", "detamachi_summary_v1.json", "Master audited benchmark summary JSON (schema v4.0.0) with Wilson CI, McNemar tests & 49 SHA-256"),
-    ("protocol/v05_model_registry.json", "v05_model_registry.json", "Registry of 18 OSI-approved OSS models (SPDX, binary SHA-256, GPU nodes, llama.cpp b13404 env)"),
-    ("protocol/v06_v08_v09_model_registry.json", "v06_v08_v09_model_registry.json", "Phase 2B model registry with native context lengths and A100-80GB / L4 hardware metadata"),
-    ("publish/DETAMACHI_AI_BENCHMARKS_REPORT_v1.md", "DETAMACHI_AI_BENCHMARKS_REPORT_v1.md", "Full analytical research report (v4.0) in Japanese with wins, failure modes & primary attributions"),
+    ("publish/detamachi_summary_v1.json", "detamachi_summary_v1.json", "Master audited benchmark summary JSON (schema v4.1.0) with Wilson CI, McNemar tests & 50 SHA-256"),
+    ("protocol/v05_model_registry.json", "v05_model_registry.json", "Registry of 21 OSI-approved OSS models (SPDX, binary SHA-256, GPU nodes, llama.cpp b13404 / vLLM 0.29.0 env)"),
+    ("protocol/v06_v08_v09_model_registry.json", "v06_v08_v09_model_registry.json", "Phase 2B model registry with native context lengths and A100-80GB / L4 hardware metadata (21 models)"),
+    ("protocol/v05_swallow_env.json", "v05_swallow_env.json", "Swallow 3-model Colab A100-80GB vLLM 0.29.0 (--concurrency 8) runtime environment log"),
+    ("publish/DETAMACHI_AI_BENCHMARKS_REPORT_v1.md", "DETAMACHI_AI_BENCHMARKS_REPORT_v1.md", "Full analytical research report (v4.1) in Japanese with wins, failure modes & primary attributions"),
     ("protocol/BENCHMARK_PROTOCOL_v1.md", "BENCHMARK_PROTOCOL_v1.md", "Benchmark protocol, OSI license purity gate, statistical definitions & reproduction rules"),
     ("LICENSE_DATA", "LICENSE_DATA.txt", "CC BY 4.0 license and primary public data attribution requirements (primary source terms take precedence)"),
 ]
 
-DESCRIPTION_MD = """# Detamachi AI Open Benchmarks Suite v4.0 (V01–V09 / Full 18 OSI-Approved OSS LLMs)
+DESCRIPTION_MD = """# Detamachi AI Open Benchmarks Suite v4.1 (V01–V09 / Full 21 OSI-Approved OSS LLMs)
 
-An **open, reproducible primary benchmark dataset (CC BY 4.0)** evaluating **18 OSI-approved open-weight LLMs** (`Apache-2.0` ×16, `MIT` ×2 — zero commercial cloud APIs, zero proprietary-license models) across real Japanese public statistics, messy spreadsheets ("Kami-Excel"), statutory reading comprehension (e-Gov Law API v2), live MCP server tool use, deterministic 3-run repeatability, causal ablations, and tabular LightGBM data-quality sensitivity.
+An **open, reproducible primary benchmark dataset (CC BY 4.0)** evaluating **21 OSI-approved open-weight LLMs** (`Apache-2.0` ×19, `MIT` ×2 — zero commercial cloud APIs, zero proprietary-license models) across real Japanese public statistics, messy spreadsheets ("Kami-Excel"), statutory reading comprehension (e-Gov Law API v2), live MCP server tool use, deterministic 3-run repeatability, causal ablations, and tabular LightGBM data-quality sensitivity.
 
-**Fixed Core Yardstick (v4.0):** `V05` (Single Municipality Screener MCP + 3-Run Repeatability), `V06` (Dual-MCP: 13-digit Corporate Number + Municipality Stats), `V08` (Kami-Excel & Statistical Missing Symbols), and `V09` (e-Gov Law Long-Context `2.5k–18.5k` chars).
+**Fixed Core Yardstick (v4.1):** `V05` (Single Municipality Screener MCP + 3-Run Repeatability), `V06` (Dual-MCP: 13-digit Corporate Number + Municipality Stats), `V08` (Kami-Excel & Statistical Missing Symbols), and `V09` (e-Gov Law Long-Context `2.5k–18.5k` chars).
 
 - **Live Web Report & Interactive Explorer:** [https://jpopendata.jp/ai-benchmarks/](https://jpopendata.jp/ai-benchmarks/)
+- **Tokyo Tech Swallow Feature Review (Japanese):** [https://jpopendata.jp/reading/swallow-review/](https://jpopendata.jp/reading/swallow-review/)
 - **LLM-jp-4.1 Feature Review (Japanese):** [https://jpopendata.jp/reading/llm-jp-4-1-review/](https://jpopendata.jp/reading/llm-jp-4-1-review/)
 - **Hugging Face Dataset:** [https://huggingface.co/datasets/japan-opendata/detamachi-ai-open-benchmarks](https://huggingface.co/datasets/japan-opendata/detamachi-ai-open-benchmarks)
 - **GitHub Code & Audit Scripts (Apache-2.0):** [https://github.com/japan-opendata-lab/detamachi-ai-open-benchmarks](https://github.com/japan-opendata-lab/detamachi-ai-open-benchmarks)
 
 ---
 
-## v4.0 Scale & Audit Status (`PASS`)
+## v4.1 Scale & Audit Status (`PASS`)
 
 - **Unique Tasks:** `880` unique LLM benchmark tasks across `V01–V09` + `25,565` MLIT land-price points (`V03`)
-- **Measured Volume:** **`25,240` unique LLM inferences** / **`30,685` total audited records** / **0 unmeasured models**
-- **18 Models Covered (US, China, France, Japan):**
+- **Measured Volume:** **`29,680` unique LLM inferences** / **`35,725` total audited records** / **0 unmeasured models** (`50` SHA-256 hashes)
+- **21 Models Covered (US, China, France, Japan):**
+  - **Japan Tokyo Tech (`Swallow`, `vllm 0.29.0 --concurrency 8`, A100-80GB, standard parsers without custom rescue):** `tokyotech-llm/Qwen3-Swallow-32B-RL-v0.2-AWQ-INT4` (`19.33 GB`), `tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4` (`13.76 GB`), `tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2-AWQ-INT4` (`6.10 GB`)
   - **Japan NII (`LLM-jp-4.1`, `llama.cpp b13404`, A100-80GB, default `reasoning_effort=medium`):** `llm-jp-4.1-33b-thinking-gguf:Q4_K_M`, `llm-jp-4.1-32b-a3b-thinking-gguf:Q4_K_M`, `llm-jp-4.1-8b-thinking-gguf:Q4_K_M` + prior gen `llm-jp-3.1-13b-instruct4-gguf:Q4_K_M`
   - **Detamachi Self-Quantized (`Apache-2.0`):** `japan-opendata/gemma-4-12b-it-iq4_nl-gguf` (`IQ4_NL`)
-  - **Multinational Official OSS (`Ollama 0.40.22`, `think=false`):** `gemma4:12b`, `gpt-oss:20b`, `qwen3:32b`, `qwen3:14b`, `qwen3:8b`, `qwen3:1.7b`, `qwen2.5:7b`, `qwen2.5-coder:1.5b`, `granite4:32b-a9b-h`, `mistral-small3.2:24b`, `deepseek-r1:8b-0528-qwen3-q4_K_M`, `olmo2:13b`, `phi4:latest`
+  - **Multinational Official OSS (`Ollama 0.40.22`/`0.40.23`, `think=false`):** `gemma4:12b`, `gpt-oss:20b`, `qwen3:32b`, `qwen3:14b`, `qwen3:8b`, `qwen3:1.7b`, `qwen2.5:7b`, `qwen2.5-coder:1.5b`, `granite4:32b-a9b-h`, `mistral-small3.2:24b`, `deepseek-r1:8b-0528-qwen3-q4_K_M`, `olmo2:13b`, `phi4:latest`
 
 ---
 
-## Key v4.0 Findings (Both Wins and Failures Disclosed)
+## Key v4.1 Findings (Both Wins and Failures Disclosed)
 
-1. **`llm-jp-4.1-33b-thinking` led all 4 core Japanese suites:** `V05` **99.0%** (`+71.0 pp`, `p=0.03857` vs `gemma4:12b` 95.0%), `V06` **99.5%** (1st of 13, `0` schema errors), `V08` **100.0%** (`160/160`), `V09` **94.17%** (`L3` cross-reference **86.7%**, `p=0.00154` vs `gemma4:12b`), and **100.0%** 3-run consistency (`0` flips) — at a higher thinking-token latency cost (`25.1s` V05 / `26.1s` V06 / `14.1s` V09 vs `gemma4:12b` `1.1–4.0s`).
-2. **Same `4.1` family, divergent MCP tool behavior:** While `4.1-32b-a3b` (`99.38%` V08 / `82.50%` V09) and `4.1-8b` (`98.75%` V08 / `85.83%` V09) excelled on Excel and statutory reading, MCP tool calling revealed clear failure modes: `32b-a3b` hit 20 `HTTP 400` 24K context overflows in `V05_T3` (`67.5%` overall) and 30 `invalid_json` in `V06` (`77.0%`); `8b` emitted tool JSON into text (`missing_answer_key: 169` + `peg` HTTP 500 `6`, falling to `11.5%` on `V05` and `60.0%` on `V06`).
+1. **`Qwen3-Swallow-32B` surged to #2 overall alongside `llm-jp-4.1-33b-thinking`:** `llm-jp-4.1-33b` remained #1 on `V05` (**99.0%**), `V06` (**99.5%**), `V08` (**100.0%** tie), and `V09` (**94.17%**), while `Qwen3-Swallow-32B` reached **97.5%** on `V05` (`+66.0 pp`, `77W/0L p<1e-6` vs `qwen3:32b` `59.0%`; statistical parity vs `4.1-33b` `p=0.453`), **99.0%** on `V06` (tied #2, `0` schema errs), **100.0%** on `V08` (`160/160`, `9W/0L p=0.00391` vs `qwen3:32b`), and **86.67%** on `V09` (#2, `18W/4L p=0.00434` vs `qwen3:32b`, `p=0.03516` behind `4.1-33b`).
+2. **Transparent failure disclosure (`8B`/`20B` Swallow, `4.1-8b`/`MoE`, & `conc=8` variance):** Under standard vLLM tool parsers with no custom rescue heuristics, `Qwen3-Swallow-8B` (which beat `qwen3:8b` on `V08` `93.75%` and `V09` `82.50%`) and `GPT-OSS-Swallow-20B` (which beat `gpt-oss:20b` Before on `V05` `34.0% vs 26.0%, p=0.000855`) both hit **0.0%** MCP tool invocation (`missing_answer_key` `189` & `155` on `V05`, dropping to **0.5%** & **11.5%**; `3.0%` & `19.5%` on `V06`). Moreover, `GPT-OSS-Swallow-20B` overthought on `V09` (`1,677.5` mean `eval_tokens`, `44/47` length-limit `invalid_json` errors -> `50.00%`), and `vLLM --concurrency 8` introduced `17` intra-node `Run 2 vs 3` repeatability diffs (vs `0` on `13` `batch=1` models; `181` diff rows across `90` flip tasks). Note that `~74,000 MiB` vLLM GPU memory reflects `0.90` KV pre-allocation rather than weight size (`6.10 / 13.76 / 19.33 GB`).
 3. **Never zero-fill statistical missing symbols (`－` / `…` / `x`):** `V08` caught `1.7B`-class models fabricating zeros on **53.3%** (`qwen3:1.7b`) and **26.7%** (`qwen2.5-coder:1.5b`) of missing-symbol tasks, whereas `7B–33B` leaders kept zero-fill hallucinations at **0%**.
 
 ---
@@ -123,7 +126,7 @@ v08 = pd.read_csv("/kaggle/input/detamachi-ai-open-benchmarks/v08_model_summary.
 v09 = pd.read_csv("/kaggle/input/detamachi-ai-open-benchmarks/v09_model_summary.csv")
 v06_raw = pd.read_parquet("/kaggle/input/detamachi-ai-open-benchmarks/v06_eval_records.parquet")
 
-print(v08[["model_name", "accuracy_pct", "k3_wareki_pct", "k1_zero_fill_on_symbol_rate_pct"]].head(8))
+print(v08[["model_name", "accuracy_pct", "k3_wareki_pct", "k1_zero_fill_on_symbol_rate_pct"]].head(10))
 ```
 
 ---
@@ -169,8 +172,8 @@ def build_kaggle_stage(stage_dir: Path) -> list[dict[str, str]]:
 
     assert total_bytes < 25 * 1024 * 1024, f"合計サイズが25MB上限超過: {total_bytes}"
 
-    subtitle = "18 OSS LLMs (incl. LLM-jp-4.1): 25,240 evals on Japan MCP, Kami-Excel & Law"
-    title = "Detamachi AI Open Benchmarks v4.0 (Japan LLMs)"
+    subtitle = "21 OSS LLMs (LLM-jp-4.1 & Swallow): 29,680 evals on Japan MCP, Excel & Law"
+    title = "Detamachi AI Open Benchmarks v4.1 (Japan LLMs)"
     assert len(title) <= 50, f"title超過: {len(title)}"
     assert 20 <= len(subtitle) <= 80, f"subtitle長異常: {len(subtitle)}"
 
@@ -202,7 +205,7 @@ def build_kaggle_stage(stage_dir: Path) -> list[dict[str, str]]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Detamachi AI Open Benchmarks v4.0 Kaggle パッケージ生成")
+    ap = argparse.ArgumentParser(description="Detamachi AI Open Benchmarks v4.1 Kaggle パッケージ生成")
     ap.add_argument("--stage-dir", type=Path, default=DEFAULT_STAGE_DIR, help="ステージング先フォルダ")
     args = ap.parse_args(argv)
     build_kaggle_stage(args.stage_dir)

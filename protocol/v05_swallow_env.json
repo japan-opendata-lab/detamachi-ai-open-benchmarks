@@ -1,0 +1,30 @@
+{
+  "phase": "swallow_v41",
+  "executed_at_utc": "2026-12-18T05:15:14.095090+00:00",
+  "hardware_gpu": "NVIDIA A100-SXM4-80GB, 81920 MiB",
+  "inference_backend": "vllm",
+  "inference_engine": "vllm 0.29.0",
+  "torch_version": "2.13.0+cu130",
+  "transformers_version": "5.27.1",
+  "vllm_flags": [
+    "--dtype auto",
+    "--max-model-len 24576",
+    "--gpu-memory-utilization 0.90",
+    "--no-enable-prefix-caching",
+    "--enable-auto-tool-choice",
+    "Qwen3-Swallow: --tool-call-parser hermes --reasoning-parser qwen3",
+    "GPT-OSS-Swallow: --tool-call-parser openai --reasoning-parser openai_gptoss (reasoning_effort=medium)"
+  ],
+  "inference_concurrency": 8,
+  "concurrency_disclosure": "Evaluated under vLLM 0.29.0 continuous batching with --concurrency 8 on a single NVIDIA A100-SXM4-80GB (temperature=0.0, top_p=1.0, seed=42, max_tokens=3072, max_model_len=24576, prefix caching disabled, server restarted between repeatability runs). Eval token counts (eval_tokens) are invariant; wall_sec reflects concurrency=8 batch execution.",
+  "kernels": [
+    "Qwen3-Swallow-{8B,32B}-RL-v0.2-AWQ-INT4: MarlinLinearKernel (AutoAWQMarlinLinearMethod) + FlashAttention 2",
+    "GPT-OSS-Swallow-20B-RL-v0.1-MXFP4: MARLIN Mxfp4 MoE + TRITON_ATTN"
+  ],
+  "models": [
+    "hf.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4",
+    "hf.co/tokyotech-llm/Qwen3-Swallow-32B-RL-v0.2-AWQ-INT4",
+    "hf.co/tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2-AWQ-INT4"
+  ],
+  "total_wall_log": "OK total_sec=11125.0"
+}

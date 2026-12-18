@@ -1,14 +1,14 @@
 """
-V01〜V09 統合監査・統計検定（Wilson 95%CI / McNemar検定）・SHA256算出・デタマチ公開用統合JSON生成スクリプト (v4.0)
-(V01 900件 + V02 900件 + V03 45行 + V04 1,800推論 + V05 18モデル7,200件 + 反復13モデル7,800件 + V07因果アブレーション1,800件
- + Phase 2B: V06 Dual-MCP 13モデル5,200件 + V08 神Excel構造化 18モデル2,880件 + V09 e-Gov法令長文 18モデル2,160件 = 計30,685監査行 / 25,240固有推論 [NII LLM-jp-4.1含む全18モデル完全版])
+V01〜V09 統合監査・統計検定（Wilson 95%CI / McNemar検定）・SHA256算出・デタマチ公開用統合JSON生成スクリプト (v4.1)
+(V01 900件 + V02 900件 + V03 45行 + V04 1,800推論 + V05 21モデル8,400件 + 反復16モデル9,600件 + V07因果アブレーション1,800件
+ + Phase 2B: V06 Dual-MCP 16モデル6,400件 + V08 神Excel構造化 21モデル3,360件 + V09 e-Gov法令長文 21モデル2,520件 = 計35,725監査行 / 29,680固有推論 [NII LLM-jp-4.1＋Tokyo Tech Swallow含む全21モデル完全版])
 
 監査項目:
-  1. 基礎V01〜V04が9モデル、拡張V05が18モデル、Phase 2B (V06/V08/V09) の全モデルが Apache-2.0 / MIT のみであること
-  2. V01〜V07 および V06 (13モデル×400), V08 (18モデル×160), V09 (18モデル×120) の完全件数一致・重複0・GPU 100%オフロード
+  1. 基礎V01〜V04が9モデル、拡張V05が21モデル、Phase 2B (V06 16種 / V08 21種 / V09 21種) の全モデルが Apache-2.0 / MIT のみであること
+  2. V01〜V07 および V06 (16モデル×400), V08 (21モデル×160), V09 (21モデル×120) の完全件数一致・重複0・GPU 100%オフロード
   3. タイムアウト・構文/コンテキスト超過・JSON破綻・ツール非対応を隠蔽・補完せず実測率を算出していること（件数も明示記録・0埋め禁止）
   4. 有料マスター本体・個人情報・非公開リポジトリURL・個人端末パスが混入していないこと
-  5. Wilson 95%信頼区間および McNemar 精密検定 p値の算出と publish/detamachi_summary_v1.json (v4.0.0) 出力
+  5. Wilson 95%信頼区間および McNemar 精密検定 p値の算出と publish/detamachi_summary_v1.json (v4.1.0) 出力
 """
 
 import hashlib
@@ -29,6 +29,7 @@ V05_REG_PATH = BENCH_DIR / "protocol" / "v05_model_registry.json"
 V05_REP_ENV = BENCH_DIR / "protocol" / "v05_repeatability_env.json"
 V05_EXT6_ENV = BENCH_DIR / "protocol" / "v05_ext6_env.json"
 V05_LLMJP41_ENV = BENCH_DIR / "protocol" / "v05_llmjp41_env.json"
+V05_SWALLOW_ENV = BENCH_DIR / "protocol" / "v05_swallow_env.json"
 PHASE2B_ENV_PATH = BENCH_DIR / "protocol" / "phase2b_env.json"
 PHASE2B_REG_PATH = BENCH_DIR / "protocol" / "v06_v08_v09_model_registry.json"
 V01_TEST = BENCH_DIR / "datasets" / "v01_jp_public_factuality" / "test_questions.jsonl"
@@ -69,19 +70,19 @@ EXPECTED_MODELS = 9
 V01_PER_MODEL = 100
 V02_PER_MODEL = 100
 V05_PER_MODEL_MODE = 200
-V05_EXPECTED_MODELS = 18
-V05_EXPECTED_RUNS = 36
-V05_EXPECTED_ROWS = 7200
-V05_REP_EXPECTED_MODELS = 13
-V05_REP_EXPECTED_RUNS = 39
-V05_REP_EXPECTED_ROWS = 7800
+V05_EXPECTED_MODELS = 21
+V05_EXPECTED_RUNS = 42
+V05_EXPECTED_ROWS = 8400
+V05_REP_EXPECTED_MODELS = 16
+V05_REP_EXPECTED_RUNS = 48
+V05_REP_EXPECTED_ROWS = 9600
 V07_THINK_EXPECTED_ROWS = 1200
 V07_IQ4NL_EXPECTED_ROWS = 600
-V06_ALLOWED_MODEL_COUNTS = {13}
+V06_ALLOWED_MODEL_COUNTS = {16}
 V06_PER_MODEL_MODE = 200
-V08_ALLOWED_MODEL_COUNTS = {18}
+V08_ALLOWED_MODEL_COUNTS = {21}
 V08_PER_MODEL = 160
-V09_ALLOWED_MODEL_COUNTS = {18}
+V09_ALLOWED_MODEL_COUNTS = {21}
 V09_PER_MODEL = 120
 
 
@@ -130,7 +131,11 @@ def _classify_non_ok(df_sub: pd.DataFrame) -> Dict[str, int]:
             counts["timeout"] += 1
         elif "peg-native format" in err or "failed to parse tool call arguments" in err:
             counts["model_syntax_500"] += 1
-        elif "exceeds the available context size" in err:
+        elif (
+            "exceeds the available context size" in err
+            or "maximum context length" in err
+            or "max_model_len" in err
+        ):
             counts["model_ctx_400"] += 1
         else:
             counts["infra_or_unknown"] += 1
@@ -397,6 +402,7 @@ def main() -> None:
     v05_rep_env = json.loads(V05_REP_ENV.read_text(encoding="utf-8"))
     v05_ext6_env = json.loads(V05_EXT6_ENV.read_text(encoding="utf-8"))
     v05_llmjp41_env = json.loads(V05_LLMJP41_ENV.read_text(encoding="utf-8"))
+    v05_swallow_env = json.loads(V05_SWALLOW_ENV.read_text(encoding="utf-8"))
     v07_think_sum = sanitize_records(pd.read_csv(RES_V07_THINK_SUM, encoding="utf-8-sig").to_dict(orient="records"))
     v07_iq4nl_sum = sanitize_records(pd.read_csv(RES_V07_IQ4_SUM, encoding="utf-8-sig").to_dict(orient="records"))
     v07_diff_raw = json.loads(RES_V07_DIFF.read_text(encoding="utf-8"))
@@ -513,6 +519,9 @@ def main() -> None:
     jp41_32b = "hf.co/llm-jp/llm-jp-4.1-32b-a3b-thinking-gguf:Q4_K_M"
     jp41_8b = "hf.co/llm-jp/llm-jp-4.1-8b-thinking-gguf:Q4_K_M"
     jp31_13b = "hf.co/mmnga/llm-jp-3.1-13b-instruct4-gguf:Q4_K_M"
+    sw_q32 = "hf.co/tokyotech-llm/Qwen3-Swallow-32B-RL-v0.2-AWQ-INT4"
+    sw_q8 = "hf.co/tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2-AWQ-INT4"
+    sw_g20 = "hf.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4"
 
     mcnemar_tests: Dict[str, Any] = {
         "gemma4_official_vs_self_iq4nl": {
@@ -622,6 +631,42 @@ def main() -> None:
             "v08": mcnemar_exact(*pair_series(df_v08, "is_correct", jp41_33b, jp41_32b, id_col="task_id")),
             "v09": mcnemar_exact(*pair_series(df_v09, "is_correct", jp41_33b, jp41_32b, id_col="task_id")),
         },
+        "swallow_qwen3_32b_vs_base_qwen3_32b": {
+            "model_a": sw_q32,
+            "model_b": "qwen3:32b",
+            "v05_before": mcnemar_exact(*pair_series(df_v05_bef, "is_correct", sw_q32, "qwen3:32b", id_col="task_id")),
+            "v05_after": mcnemar_exact(*pair_series(df_v05_aft, "is_correct", sw_q32, "qwen3:32b", id_col="task_id")),
+            "v06_after": mcnemar_exact(*pair_series(df_v06_aft, "is_correct", sw_q32, "qwen3:32b", id_col="task_id")),
+            "v08": mcnemar_exact(*pair_series(df_v08, "is_correct", sw_q32, "qwen3:32b", id_col="task_id")),
+            "v09": mcnemar_exact(*pair_series(df_v09, "is_correct", sw_q32, "qwen3:32b", id_col="task_id")),
+        },
+        "swallow_qwen3_8b_vs_base_qwen3_8b": {
+            "model_a": sw_q8,
+            "model_b": "qwen3:8b",
+            "v05_before": mcnemar_exact(*pair_series(df_v05_bef, "is_correct", sw_q8, "qwen3:8b", id_col="task_id")),
+            "v05_after": mcnemar_exact(*pair_series(df_v05_aft, "is_correct", sw_q8, "qwen3:8b", id_col="task_id")),
+            "v06_after": mcnemar_exact(*pair_series(df_v06_aft, "is_correct", sw_q8, "qwen3:8b", id_col="task_id")),
+            "v08": mcnemar_exact(*pair_series(df_v08, "is_correct", sw_q8, "qwen3:8b", id_col="task_id")),
+            "v09": mcnemar_exact(*pair_series(df_v09, "is_correct", sw_q8, "qwen3:8b", id_col="task_id")),
+        },
+        "swallow_gptoss_20b_vs_base_gptoss_20b": {
+            "model_a": sw_g20,
+            "model_b": "gpt-oss:20b",
+            "v05_before": mcnemar_exact(*pair_series(df_v05_bef, "is_correct", sw_g20, "gpt-oss:20b", id_col="task_id")),
+            "v05_after": mcnemar_exact(*pair_series(df_v05_aft, "is_correct", sw_g20, "gpt-oss:20b", id_col="task_id")),
+            "v06_after": mcnemar_exact(*pair_series(df_v06_aft, "is_correct", sw_g20, "gpt-oss:20b", id_col="task_id")),
+            "v08": mcnemar_exact(*pair_series(df_v08, "is_correct", sw_g20, "gpt-oss:20b", id_col="task_id")),
+            "v09": mcnemar_exact(*pair_series(df_v09, "is_correct", sw_g20, "gpt-oss:20b", id_col="task_id")),
+        },
+        "swallow_qwen3_32b_vs_llmjp41_33b": {
+            "model_a": sw_q32,
+            "model_b": jp41_33b,
+            "v05_before": mcnemar_exact(*pair_series(df_v05_bef, "is_correct", sw_q32, jp41_33b, id_col="task_id")),
+            "v05_after": mcnemar_exact(*pair_series(df_v05_aft, "is_correct", sw_q32, jp41_33b, id_col="task_id")),
+            "v06_after": mcnemar_exact(*pair_series(df_v06_aft, "is_correct", sw_q32, jp41_33b, id_col="task_id")),
+            "v08": mcnemar_exact(*pair_series(df_v08, "is_correct", sw_q32, jp41_33b, id_col="task_id")),
+            "v09": mcnemar_exact(*pair_series(df_v09, "is_correct", sw_q32, jp41_33b, id_col="task_id")),
+        },
         "v05_before_vs_after_by_model": v05_before_vs_after_mcnemar,
         "v06_before_vs_after_by_model": v06_before_vs_after_mcnemar,
     }
@@ -665,6 +710,7 @@ def main() -> None:
         V05_REP_ENV,
         V05_EXT6_ENV,
         V05_LLMJP41_ENV,
+        V05_SWALLOW_ENV,
         PHASE2B_ENV_PATH,
         PHASE2B_REG_PATH,
         V01_TEST,
@@ -719,9 +765,9 @@ def main() -> None:
     overall_pass = all(c["pass"] for c in checks.values())
 
     summary_payload = {
-        "schema_version": "4.0.0",
+        "schema_version": "4.1.0",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "project_name": "Japan Open Data Lab (detamachi) — AI Open Benchmarks Suite v4.0 (V01–V09: Static + Live MCP + Causal Ablation + Dual-MCP + Kami-Excel + e-Gov Law Long-Context / Full 18 Models incl. NII LLM-jp-4.1)",
+        "project_name": "Japan Open Data Lab (detamachi) — AI Open Benchmarks Suite v4.1 (V01–V09: Static + Live MCP + Causal Ablation + Dual-MCP + Kami-Excel + e-Gov Law Long-Context / Full 21 Models incl. NII LLM-jp-4.1 & Tokyo Tech Swallow)",
         "independent_disclaimer": (
             "Japan Open Data Lab（デタマチ）は独立したオープンデータ研究プロジェクトであり、"
             "日本政府・各府省庁・地方自治体の公式サービスではありません。"
@@ -784,10 +830,12 @@ def main() -> None:
             "v05_hardware_environments": v05_reg.get("hardware_environments", {}),
             "v05_ollama_version": v05_reg["ollama_version"],
             "v05_llama_cpp_version": v05_reg.get("llama_cpp_version", ""),
+            "v05_vllm_version": v05_reg.get("vllm_version", ""),
             "v05_mcp_server": v05_reg["mcp_server"],
             "v05_repeatability_env": v05_rep_env,
             "v05_ext6_env": v05_ext6_env,
             "v05_llmjp41_env": v05_llmjp41_env,
+            "v05_swallow_env": v05_swallow_env,
             "phase2b_env": phase2b_env,
             "phase2b_models": phase2b_models,
             "eligible_models": elig,
