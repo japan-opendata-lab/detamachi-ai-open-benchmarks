@@ -1,121 +1,93 @@
-# デタマチ AIオープンベンチマーク＆一次検証データスイート (v1.2 / V01〜V05 完全版)
+# デタマチ AIオープンベンチマーク＆一次検証データスイート (v4.0 / V01〜V09 全18モデル完走版)
 
-**Japan Open Data Lab (detamachi / https://jpopendata.jp/)**
+**Japan Open Data Lab (デタマチ / https://jpopendata.jp/)**
 
-商用クラウドLLMに一切依存せず、**100% OSI準拠オープンソースLLM（Apache-2.0 / MIT 限定・全9モデル）** および **標準的な勾配ブースティング（LightGBM）** を用いて、「日本の公的統計・汚い実務データ・欠損値・前処理品質・MCPツール接続の有無がAIとMLに与える影響」を同一条件で実測・統計検定（Wilson 95%信頼区間・McNemar検定）付きで公開する **再現可能な一次検証データ基盤** です。
+商用クラウドLLMに一切依存せず、**100% OSI準拠オープンソースLLM（Apache-2.0×16 / MIT×2 限定・米・中・仏・日 全18モデル）** および **LightGBM** を用いて、「日本の公的統計・汚い実務文書（神Excel）・e-Gov法令長文・自治体スクリーナーMCP・法人番号Dual-MCP・3回反復再現性・因果アブレーション」を実測・統計検定（Wilson 95%CI・McNemar精密検定）付きで公開する **再現可能な一次検証データ基盤** です。
 
 > **一次データと原典の区分・独立性に関する注記**:
-> - **本プロジェクトの一次検証データ（CC BY 4.0）**: テスト問題設計（V01 100問＋V02 100問＋V05 200問＝計400問）、評価プロトコル、および V01〜V05 で Japan Open Data Lab が独自計測した全5,445件（LLM 5,400推論＋LightGBM 45件）の検証記録。
-> - **入力データの一次出典（原典規約優先）**: 総務省統計局・NSTAC「社会・人口統計体系（SSDSE-A）」「統計でみる市区町村のすがた（SSDS）」、総務省「2025年国勢調査確定値」「市町村税課税状況等の調」「地方公共団体の主要財政指標一覧」「ふるさと納税現況調査（2025年度）」「地方財政状況調査」「住民基本台帳人口移動報告」、総務省・経済産業省「経済センサス‐活動調査（2021年）」、デジタル庁「アドレス・ベース・レジストリ」、国税庁「法人番号公表サイト」・経済産業省「gBizINFO」、厚生労働省「人口動態調査」「医療施設調査」、文部科学省「学校基本調査」、国土交通省「地価公示（令和8年／2026年1月1日時点）」「不動産取引価格情報」「道の駅」、警察庁「交通事故統計（2023年）」、Project PLATEAU 等。原典に由来する部分については各原典の利用条件が優先されます。
-> - **独立性の明示**: Japan Open Data Lab（デタマチ）は独立したオープンデータ研究プロジェクトであり、日本政府・各府省庁・地方自治体の公式サービスではありません。
+> - **本プロジェクトの一次検証データ（CC BY 4.0）**: テスト設問設計（V01〜V09 計880固有設問＋V03 25,565地点）、評価プロトコル、および Japan Open Data Lab が独自計測した **固有 25,240 推論（監査データセット全 30,685 行・成果物 49ファイル SHA-256・未測定 0 モデル）** の検証記録。
+> - **固定の比較物差し（4スイート）**: 今後の新規国産・海外OSSモデルの追加評価も、同一の比較性を保つため **`V05`（自治体MCP＋3回反復）・`V06`（法人×自治体Dual-MCP）・`V08`（神Excel・統計記号）・`V09`（e-Gov法令長文）** の4スイートを固定基準として計測します。
+> - **入力データの一次出典（原典規約優先）**: 総務省統計局・NSTAC「社会・人口統計体系（SSDSE-A）」「統計でみる市区町村のすがた（SSDS）」、総務省「2025年国勢調査確定値」「ふるさと納税現況調査（2025年度）」「地方財政状況調査」、総務省・経済産業省「経済センサス‐活動調査（2021年）」、デジタル庁「アドレス・ベース・レジストリ」「e-Gov 法令 API v2（著作権法第13条パブリックドメイン）」、国税庁「法人番号公表サイト」、経済産業省「gBizINFO」、国土交通省「地価公示（令和8年／2026年）」、厚生労働省「人口動態調査」「医療施設調査」、文部科学省「学校基本調査」等。原典に由来する部分については各原典の利用条件が優先されます。
+> - **独立性の明示**: Japan Open Data Lab（デタマチ）は独立したオープンデータ研究プロジェクトであり、日本政府・各府省庁・地方自治体および各LLM開発元（NII 等）の公式サービス・公式見解ではありません。
 
 ---
 
-## 1. 収録5シリーズ（V01〜V05）と公開データ規模
+## 公開拠点リンク
+
+- **デタマチ 総合検証レポート（Web）**: [https://jpopendata.jp/ai-benchmarks/](https://jpopendata.jp/ai-benchmarks/)
+- **特集レビュー「LLM-jp-4.1 実測レビュー」**: [https://jpopendata.jp/reading/llm-jp-4-1-review/](https://jpopendata.jp/reading/llm-jp-4-1-review/)
+- **読み物まとめ（V01〜V09 全体解説）**: [https://jpopendata.jp/reading/ai-open-benchmarks/](https://jpopendata.jp/reading/ai-open-benchmarks/)
+- **Kaggle Dataset（Parquet / CSV プレビュー対応）**: [https://www.kaggle.com/datasets/japanopendatalab/detamachi-ai-open-benchmarks](https://www.kaggle.com/datasets/japanopendatalab/detamachi-ai-open-benchmarks)
+- **Hugging Face Datasets**: [https://huggingface.co/datasets/japan-opendata/detamachi-ai-open-benchmarks](https://huggingface.co/datasets/japan-opendata/detamachi-ai-open-benchmarks)
+- **GitHub 公開リポジトリ（コード・データ・監査ログ）**: [https://github.com/japan-opendata-lab/detamachi-ai-open-benchmarks](https://github.com/japan-opendata-lab/detamachi-ai-open-benchmarks)
+
+---
+
+## 1. 収録スイート一覧（V01〜V09 / 監査 STATUS: PASS）
 
 | シリーズ | 名称 | 検証内容 | 実測規模 |
 | :--- | :--- | :--- | :--- |
-| **V01** | `v01_jp_public_factuality` | 5桁JISコード（先頭0保持）・提示表の読取集計・欠損（`null`）と`0`の峻別および収録外年次/架空自治体への棄権・人口規模区分 | **100問**（4区分×25問）× 9モデル = **900評価レコード** |
-| **V02** | `v02_jp_dirty_data_cleaning` | 全角・記号揺らぎ住所、法人格略称・13桁法人番号（不正桁数6問含む）、和暦・日本語単位（兆/億/万/千円）・欠損記号（`－`,`…`,`X`,`***`,`秘匿` vs `0`）、3段複合ヘッダー・`R`接頭辞CSV | **100問**（4区分×25問）× 9モデル = **900評価レコード** |
-| **V03** | `v03_data_quality_ml` | 国土交通省「令和8年（2026年）地価公示」25,565地点を用いた、欠損0埋め・単位混在・重複リーク・空間分割リーク・文字列揺らぎの LightGBM 精度・地域バイアス検証 | 9シナリオ × 5-fold GroupKFold = **45計測レコード** |
-| **V04** | `v04_local_gpu_limits` | 専有 NVIDIA L4 (23,034 MiB / Ollama 0.40.22) 上での全9モデル（1.5B〜32B、全件 GPU offload 100%）の推論速度・実測VRAM・厳格JSON率・タイムアウト記録 | V01+V02 全 **1,800推論テレメトリ** |
-| **V05** | `v05_mcp_before_after` | `municipality-screener-mcp`（1,741市区町村×50指標）接続の有無による **Before/After 比較**（単一指標検索・複数自治体比較・条件抽出・欠損`null`/架空/指標外トラップ、各50問） | **200問** × 9モデル × 2条件 = **18テスト・3,600評価レコード** |
+| **V01** | `v01_factuality` | 5桁JISコード（先頭0保持）・提示表集計・欠損（`null`）と`0`の峻別・範囲外棄権（100問） | 9モデル = **900推論** |
+| **V02** | `v02_dirty_data_cleaning` | 全角揺らぎ住所、13桁法人番号（不正桁数罠6問含む）、和暦・兆億円単位、3段複合ヘッダー（100問） | 9モデル = **900推論** |
+| **V03** | `v03_data_quality_ml` | 国交省「令和8年地価公示」25,565地点を用いた欠損0埋め・坪単価5%混在・空間/価格リークの LightGBM 検証 | 9シナリオ×5-fold = **45行** |
+| **V04** | `v04_local_gpu_limits` | 専有 NVIDIA L4 (23,034 MiB) 上での推論速度・ピークVRAM・厳格生JSON遵守率テレメトリ | V01+V02 **1,800テレメトリ** |
+| **V05** *(固定基準)* | `v05_mcp_before_after` | `municipality-screener-mcp`（1,741市区町村×50指標）接続前後（200問）＋ ツール動作13モデル 3回反復 | **7,200 + 7,800 = 15,000推論** |
+| **V06** *(固定基準)* | `v06_multihop_corp_mcp` | 国税庁13桁チェックデジット法人MCP × 自治体スクリーナーMCPの2サーバー同時接続（200問） | 13モデル = **5,200推論** |
+| **V07** | `v07_causal_ablation` | `V07A` Qwen3 思考ON/OFF因果比較（1,200推論）＋ `V07B` 自社IQ4_NL公式Modelfile枠移植（600推論） | 対照 **1,800推論** |
+| **V08** *(固定基準)* | `v08_kami_excel_structuring` | 統計欠損記号(`－/…/x`) vs 実数`0`、`▲/△`単位換算、和暦年度、3段結合見出し（160問） | 18モデル = **2,880推論** |
+| **V09** *(固定基準)* | `v09_egov_law_longctx` | e-Gov法令API v2 現行6法令（2.5k〜18.5k字）でのただし書き・準用・Lost-in-the-Middle（120問） | 18モデル = **2,160推論** |
 
 ---
 
-## 2. V05 実測ハイライト：MCP接続 Before / After（全9モデル・18テスト・RTX PRO 6000）
+## 2. v4.0 ハイライト：NII `LLM-jp-4.1` 3モデル vs 多国籍主力OSS・前世代 `3.1`
 
-| モデル名 | ライセンス | MCP前 (Before) | MCP後 (After) | 変化幅 (McNemar p値) | 事実150問 (Before→After) | トラップ50問 (Before→After) | ツール利用 / スキーマエラー |
-| :--- | :---: | ---: | ---: | :---: | :---: | :---: | :---: |
-| `gemma4:12b` (公式 Q4_K_M) | Apache-2.0 | 38.5% `[32.0, 45.4]` | **95.0%** `[91.0, 97.3]` | **+56.5 pt** (`115勝2敗, p<1e-6`) | 20.0% → **95.33%** | 94.0% → **94.0%** | 100% / 60件 |
-| `qwen3:8b` | Apache-2.0 | 38.5% `[32.0, 45.4]` | **88.0%** `[82.8, 91.8]` | **+49.5 pt** (`105勝6敗, p<1e-6`) | 20.0% → 88.67% | 94.0% → 86.0% | 100% / 133件 |
-| `hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf` *(自社)* | Apache-2.0 | 35.5% `[29.2, 42.4]` | **72.0%** `[65.4, 77.8]` | **+36.5 pt** (`101勝28敗, p<1e-6`) | 16.0% → 72.0% | 94.0% → 72.0% | 100% / 196件 |
-| `qwen3:14b` | Apache-2.0 | 38.0% `[31.6, 44.9]` | 64.5% `[57.7, 70.8]` | +26.5 pt (`82勝29敗, p<1e-6`) | 22.67% → 56.67% | 84.0% → 88.0% | 99.5% / 96件 |
-| `qwen2.5:7b` | Apache-2.0 | 39.5% `[33.0, 46.4]` | 62.5% `[55.6, 68.9]` | +23.0 pt (`66勝20敗, p=1e-6`) | 19.33% → 53.33% | 100.0% → 90.0% | 98.0% / 189件 |
-| `qwen3:32b` | Apache-2.0 | 35.5% `[29.2, 42.4]` | 59.0% `[52.1, 65.6]` | +23.5 pt (`71勝24敗, p=1e-6`) | 22.0% → 47.33% | 76.0% → **94.0%** | 99.0% / 113件 |
-| `qwen3:1.7b` | Apache-2.0 | 32.5% `[26.4, 39.3]` | 47.5% `[40.7, 54.4]` | +15.0 pt (`56勝26敗, p=0.00122`) | 14.67% → 38.67% | 86.0% → 74.0% | 85.5% / 66件 |
-| `qwen2.5-coder:1.5b` | Apache-2.0 | 11.0% `[7.4, 16.1]` | 20.0% `[15.1, 26.1]` | +9.0 pt (`19勝1敗, p=4e-5`) | 11.33% → 12.0% | 10.0% → 44.0% | **0.0%** *(未呼出)* |
-| `phi4:latest` | MIT | 28.5% `[22.7, 35.1]` | **0.0%** `[0.0, 1.9]` | **-28.5 pt** (`ツール非対応`) | 5.33% → 0.0% | 98.0% → 0.0% | 非対応 (`HTTP 400`) |
+v4.0 では国立情報学研究所（NII）の **`LLM-jp-4.1`** シリーズ3種（公式 GGUF `Q4_K_M`, `Apache-2.0`, Google Colab `NVIDIA A100-SXM4-80GB`, `llama.cpp b13404 --jinja -c 24576 -np 1 --reasoning-format auto`, `temp=0.0`, `seed=42`, 既定思考 `reasoning_effort=medium`）を追加完走させました。**勝利と制約・失敗を両面開示**しています。
 
-- **MCP の最大価値は「事実精度の桁違いの跳躍」**: 未接続時は150問の実測事実問題で全モデル `5.33%〜22.67%` しか当てられませんが、実MCP接続により `gemma4:12b` は `95.33%`（T1単一検索に至っては中〜上位6モデルすべてが **100.0%**）へ改善しました。
-- **V05 3回同一条件反復再現性（7ツール対応モデル × 3ラン × After 200問 ＝ 4,200評価）**:
-  - `gemma4:12b` (公式) および 自社量子化 `IQ4_NL` は別GPUノードを跨いだ全3ランで **3/3 完全一致率 100.0%**（正誤・出力値・ツール履歴すべて `SD = 0.000`, フリップ `0問`）。
-  - 一方、Qwen 系全5モデルは同一GPUインスタンス内（Run 2 vs Run 3）では **100.0% 一致（0件差）** だったものの、別GPUノード間（Run 1 vs Run 2/3）では `temp=0.0, seed=42` 下でも正誤フリップ **4〜12問（3/3正誤一致率 94.0%〜98.0%）**・出力値差分 **4〜29問（85.0%〜98.0%）** が発生しました（`qwen3:8b` 3回平均 `89.00% ± 0.866`、`qwen3:14b` `63.50% ± 0.866`、`qwen2.5:7b` `62.17% ± 0.289`、`qwen3:32b` `59.00%` だが4問入替わり、`qwen3:1.7b` `47.50%` だが12問入替わり）。
-- **判明した重大な逆転・制約**:
-  1. **サイズ逆転現象（`qwen3:8b` 88.0% > `14b` 64.5% > `32b` 59.0%）**: `think=false` 条件下では `14b`/`32b` が `compare_municipalities` 等の初回スキーマエラー後に再試行（`list_indicators` 参照）せず安全側 `null` へ撤退（T2 過棄権が 38件・41件）したのに対し、`gemma4:12b` と `qwen3:8b` は能動的に `list_indicators` で指標IDを確認して再実行し高正答率を達成しました。
-  2. **自社量子化 `IQ4_NL` はMCP連携で有意に劣後（95.0% vs 72.0%, `p < 1e-6`）**: V01/V02の単発タスクでは統計的有意差がなかったものの、V05の複ターンMCP連携では `schema_errors` が196件（公式60件）へ急増し、T2複数比較が `32.0%`、T4が `72.0%`（JSON破綻12件）に低下しました。
-  3. **小規模モデル・非対応モデルの限界**: `phi4:latest` は Ollama 配布版の仕様上ネイティブ `tools` 非対応（0%）、`qwen2.5-coder:1.5b` はエラーは出ないものの200問中1度もツールを呼び出せず（0.0%）、さらにT4で欠損値を `0` 埋めする誤答（Before 2件・After 3件）を出しました。
+| モデル | 実行環境 / 設定 | V05 MCP後 | V06 Dual-MCP | V08 神Excel | V09 法令長文 | V05 3回反復 | 主な実測所見（平均応答秒 / 失敗要因） |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| **`llm-jp-4.1-33b-thinking`** *(日/NII)* | `llama.cpp` 既定思考 | **99.0%** *(+71.0)* | **99.5%** *(1位)* | **100.0%** *(160/160)* | **94.17%** *(L3 86.7%)* | **100.0%** *(0揺)* | 4スイート単独1位。ただし思考応答 **14.1〜26.1秒/問**・VRAM **25,794 MiB** |
+| **`llm-jp-4.1-32b-a3b-thinking`** *(日/NII MoE)* | `llama.cpp` 既定思考 | 67.5% *(+40.0)* | 77.0% *(+27.0)* | **99.38%** *(2位)* | **82.50%** *(3位)* | **100.0%** *(0揺)* | Excel・法令は高精度。V05_T3 で 24K超過 `HTTP 400`(20件)+JSON解析失敗(36件) |
+| **`llm-jp-4.1-8b-thinking`** *(日/NII)* | `llama.cpp` 既定思考 | 11.5% *(-17.5)* | 60.0% *(+10.0)* | **98.75%** *(3位タイ)* | **85.83%** *(2位)* | **100.0%** *(0揺)* | Excel・法令上位だが MCP接続時にツールJSONを本文出力（`missing_answer_key` 169件） |
+| **`gemma4:12b`** *(米/Google)* | `Ollama` `think=false` | **95.0%** *(+56.5)* | **99.0%** *(2位タイ)* | **98.75%** *(3位タイ)* | 80.83% *(劣化0pt)* | **100.0%** *(0揺)* | 1.1〜4.0秒/問・VRAM 9,807 MiB で全指標が高水準均衡 |
+| **`自社 IQ4_NL (12B)`** *(日/デタマチ)* | `Ollama` `think=false` | 72.0% *(+36.5)* | **99.0%** *(2位タイ)* | 95.62% | **81.67%** *(4位)* | **100.0%** *(0揺)* | V05単独MCPは重み起因で-23pt敗北（V07B特定）だが Dual-MCP/長文は上位 |
+| **`gpt-oss:20b`** *(米/OpenAI)* | `Ollama` `think=false` | 90.0% *(+64.0)* | **99.0%** *(2位タイ)* | 95.62% | 78.33% *(L3 70%)* | **100.0%** *(0揺)* | Dual-MCP 3.3秒/問・準用L3に強い |
+| **`qwen3:32b`** *(中/Alibaba)* | `Ollama` `think=false` | 59.0% *(V07A→89%)* | 96.5% *(+46.5)* | 94.38% | 75.00% | 98.0% *(4問揺)* | V07A にて `think=true` 化で V05 89.0% (+30pt) 回復を因果証明 |
+| **`llm-jp-3.1-13b-instruct4`** *(旧国産)* | `Ollama` `think=false` | — *(Tool非対応)* | — *(対象外)* | 71.88% | 14.17% *(4K切詰)* | — | 4.1 世代交代により神Excel `+28.1pt`・法令 `+80.0pt` 改善 (`p<1e-6`) |
+
+詳細は [DETAMACHI_AI_BENCHMARKS_REPORT_v1.md](publish/DETAMACHI_AI_BENCHMARKS_REPORT_v1.md) および [llm-jp-4.1 実測レビュー記事](https://jpopendata.jp/reading/llm-jp-4-1-review/) を参照してください。
 
 ---
 
-## 3. V01〜V04 実測ハイライト（専有 NVIDIA L4 24GB / `think=false`, `temp=0.0`, `seed=42`）
+## 3. ディレクトリ構成と再現方法
 
-| モデル名 | ライセンス | 容量 | V01 正答率 [95%CI] | V01 0埋め | V02 完全一致率 [95%CI] | 生JSON率 | 速度 (tok/s) | ピークVRAM |
-| :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `gemma4:12b` (公式 Q4_K_M) | Apache-2.0 | 8.02 GB | **74.0%** `[64.6, 81.6]` | 0件 | **93.0%** `[86.2, 96.6]` | 0.0% | 78.97 | 8,798 MiB |
-| `hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf` *(自社)* | Apache-2.0 | 6.72 GB | 69.0% `[59.4, 77.2]` | 0件 | 91.0% `[83.8, 95.2]` | 99.0% | 34.38 | 7,312 MiB |
-| `qwen3:32b` | Apache-2.0 | 20.20 GB | 61.0% `[51.2, 70.0]` | 0件 | 92.0% `[85.0, 95.9]` | 3.5% | 12.69 | 20,340 MiB |
-| `qwen3:14b` | Apache-2.0 | 9.28 GB | 67.0% `[57.3, 75.4]` | 0件 | 81.0% `[72.2, 87.5]` | **100.0%** | 28.11 | 9,466 MiB |
-| `phi4:latest` | MIT | 9.05 GB | 57.0% `[47.2, 66.3]` | 0件 | 59.0% `[49.2, 68.1]` | 0.0% | 28.00 | 9,544 MiB |
-| `qwen3:8b` | Apache-2.0 | 5.23 GB | 51.0% `[41.4, 60.6]` | 0件 | 64.0% `[54.2, 72.7]` | 97.5% | 49.07 | 5,582 MiB |
-| `qwen2.5:7b` | Apache-2.0 | 4.68 GB | 32.0% `[23.7, 41.7]` | 0件 | 65.0% `[55.2, 73.6]` | **100.0%** | 55.44 | 4,776 MiB |
-| `qwen3:1.7b` | Apache-2.0 | 1.36 GB | 25.0% `[17.6, 34.3]` | 1件 | 37.0% `[28.2, 46.8]` | 92.0% | 164.91 | 1,880 MiB |
-| `qwen2.5-coder:1.5b` | Apache-2.0 | 0.99 GB | 10.0% `[5.5, 17.4]` | 5件 *(+V02で4件)* | 27.0% `[19.3, 36.4]` | 26.0% | **194.27** | 1,352 MiB |
-
-*(注) ローカルPC環境の事前ライセンス検品にて検出された `gemma3:1b`, `gemma2:2b`, `gemma3:12b` は `Gemma Terms of Use`（非OSI独自規約）のため検証対象から意図的に除外し、[oss_model_registry.json](protocol/oss_model_registry.json) に除外記録を残しています。*
-
-### 統計検定（McNemar 精密検定）と直接対決の誠実な総括
-- **公式 `gemma4:12b` vs 自社 `japan-opendata/gemma-4-12b-it-iq4_nl-gguf`**:
-  - V01 (`74.0% vs 69.0%`, 10勝5敗, `p = 0.3018`), V02 (`93.0% vs 91.0%`, 3勝1敗, `p = 0.6250`), **全200問合算 (`83.5% vs 80.0%`, 13勝6敗, `p = 0.1671`)** と、統計的有意差はありませんでした。
-  - **勝った点**: ピークVRAMを `8,798 → 7,312 MiB`（**-1,486 MiB / -16.9%**）へ削減して 8GB GPU 帯に収容しつつ、生JSON遵守率を `0.0% → 99.0%` へ大幅改善。個別では `01100`（札幌市）、`静岡県`、`グローバルシナジー株式会社`（後株保持）で公式版を上回りました。
-  - **負けた点**: デコード速度が `78.97 → 34.38 tok/s`（**-56.5%**）へ低下し、`4,200百万円 → 420,000,000` の桁ミス、`令和8年度 → 2036` の和暦ミス、`R42205 → "042205"` の余計な先頭0付与が発生しました。
-- **有意差が出た箇所**: V02 では `gemma4:12b` (`93.0%`) が `qwen3:14b` (`81.0%`) を有意に上回り（`p = 0.00183`）、V01 では `gemma4:12b` (`74.0%`) が `qwen3:32b` (`61.0%`) を有意に上回りました（`p = 0.01916`、`think=false` 1パス条件下）。
-- **全9モデル共通の失敗（0/54試行 = 0%全滅）**: V02 の不正桁数法人番号トラップ（12桁／14桁を `null` として拒否する6問：`V02_C2_17`〜`20`, `24`〜`25`）では **全9モデルが0%** となり、一部モデルは14桁番号の末尾1桁を削って13桁風に出力しました。ID桁数検査には決定論的プログラム検証が必須です。
-
----
-
-## 4. V03（データ品質 × LightGBM 25,565地点）実測サマリ
-
-- **Clean基準 (`S0_clean_baseline`, GroupKFold)**: `log_rmse = 0.4602`, `MedAPE = 26.42%`, `MAE = 115,563円/m2`（三大都市圏6都府県 `22.01%` vs その他41道府県 `30.04%`）。
-- **15%欠損の誤処理 (`S1b_missing_15pct_zero_fill`)**: 同一欠損を `NaN` 放置する場合（`27.13%`）より、安易な `0` 埋めは `MedAPE = 27.30%`, `MAE = 118,787円/m2` と全指標悪化。
-- **m2単価と坪単価の5%混在 (`S2_unit_mix_tsubo_5pct`)**: `MedAPE = 27.50%` に加え、平均符号付き誤差が `+8.32% → +14.89%` へ大きく上方歪み。
-- **評価設計リーク (`S3b`, `S4`, `S5`)**: 重複後ランダム分割（`21.38%`）・空間無視ランダムKFold（`21.89%`）・前年価格リーク（`1.30%`, `R2 = 0.9937`）は実力を偽装する典型的なアンチパターン。
-
----
-
-## 5. ディレクトリ構成・レポート・再現方法
-
-詳細分析レポートは [DETAMACHI_AI_BENCHMARKS_REPORT_v1.md](publish/DETAMACHI_AI_BENCHMARKS_REPORT_v1.md) を参照してください。
-
-### 公開ページ・配布拠点
-- **デタマチ Web レポート（日本語版）**: https://jpopendata.jp/ai-benchmarks/
-- **Hugging Face Datasets（データ・Parquet一式）**: https://huggingface.co/datasets/japan-opendata/detamachi-ai-open-benchmarks
-- **GitHub 公開リポジトリ（コード・監査ログ）**: https://github.com/japan-opendata-lab/detamachi-ai-open-benchmarks
-
-### 再現コマンド
+- `datasets/`: V01〜V09 の設問CSV / JSONL / 法令マニフェスト一式
+- `mcp_servers/`: V06 法人番号検証・公開224社レジストリ MCP サーバー (`v06_corp_registry_mcp.py`)
+- `protocol/`: 実験プロトコル (`BENCHMARK_PROTOCOL_v1.md`)・全18モデルレジストリ (`v05_model_registry.json`, `v06_v08_v09_model_registry.json`)・Colab / llama.cpp 実行環境ログ
+- `results/`: V01〜V09 監査済み `eval_records.parquet`・統計集計 CSV（※大規模・途中生成の `_checkpoints/` は配布外）
+- `publish/`: 統合サマリJSON (`detamachi_summary_v1.json` v4.0.0)・分析レポート・Hugging Face Dataset Card・要約PNG 4点
+- `scripts/`: 設問生成・Colabワーカー (`16_colab_llmjp41_llamacpp_worker.py` 等)・監査スクリプト (`05_audit_and_summarize.py`)・Kaggle パッケージ生成 (`17_build_kaggle_dataset_v40.py`)
 
 ```bash
-python ai_open_benchmarks/scripts/00_verify_oss_models.py
-python ai_open_benchmarks/scripts/01_build_v01_factuality_test.py
-python ai_open_benchmarks/scripts/02_build_v02_dirty_jp_test.py
-python ai_open_benchmarks/scripts/03_run_v03_data_quality_ml.py
-python ai_open_benchmarks/scripts/04_run_oss_llm_eval.py
-python ai_open_benchmarks/scripts/06_build_v05_mcp_test.py
-python ai_open_benchmarks/scripts/07_colab_v05_mcp_worker.py --all-models --finalize
-python ai_open_benchmarks/scripts/08_analyze_v05_repeatability.py
-python ai_open_benchmarks/scripts/05_audit_and_summarize.py
+# ローカル再集計・ライセンス・4聖域完全監査の実行
+python scripts/08b_merge_v05_multinational.py
+python scripts/09_analyze_v07_ablation.py
+python scripts/15_analyze_v06_v08_v09.py
+python scripts/05_audit_and_summarize.py
+
+# Kaggle 提出用フラットパッケージ生成
+python scripts/17_build_kaggle_dataset_v40.py --stage-dir ./_kaggle_stage
 ```
 
 ---
 
-## 6. ライセンスと引用方法
+## 4. ライセンスと引用方法
 
-- **評価コード (`scripts/`)**: Apache License 2.0 ([LICENSE_CODE](LICENSE_CODE))
-- **問題セット・実測結果・レポート (`datasets/`, `results/`, `publish/`)**: CC BY 4.0（原典の公的データ利用条件が優先されます。[LICENSE_DATA](LICENSE_DATA)）
+- **評価・集計コード (`scripts/`, `mcp_servers/`)**: Apache License 2.0 ([LICENSE_CODE](LICENSE_CODE))
+- **問題セット・実測結果・レポート (`datasets/`, `results/`, `publish/`)**: CC BY 4.0（入力公的データの原典利用条件が優先されます。[LICENSE_DATA](LICENSE_DATA)）
 
 ```bibtex
 @dataset{japan_opendata_lab_2026_detamachi_ai_benchmarks,
-  title     = {Detamachi AI Open Benchmarks Suite v1.3: Primary Empirical Evaluation on Japanese Public Statistics, Dirty Data Cleaning, ML Data Quality, Live MCP Tool Calling, and Repeatability},
+  title     = {Detamachi AI Open Benchmarks Suite v4.0 (V01-V09: Static + Live MCP + Causal Ablation + Dual-MCP + Kami-Excel + e-Gov Law Long-Context / Full 18 Models incl. LLM-jp-4.1)},
   author    = {Japan Open Data Lab},
   year      = {2026},
   url       = {https://jpopendata.jp/ai-benchmarks/},

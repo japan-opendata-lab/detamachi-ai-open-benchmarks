@@ -1,0 +1,448 @@
+{
+  "schema_version": "2.2.0",
+  "benchmarks": [
+    "V06",
+    "V08",
+    "V09"
+  ],
+  "approved_spdx": [
+    "Apache-2.0",
+    "MIT"
+  ],
+  "model_count": 18,
+  "hardware_env": {
+    "phase": "phase2b_v06_v08_v09",
+    "gpu_smi": "NVIDIA L4, 23034 MiB, 580.82.07",
+    "gpu_name": "NVIDIA L4",
+    "vram_total_mib": 23034,
+    "driver_version": "580.82.07",
+    "cpu_count": 12,
+    "ram_gb": 53.0,
+    "disk_free_gb": 235.6,
+    "ollama_version": "ollama version is 0.40.22",
+    "mcp_bin": "/usr/local/bin/municipality-screener-mcp",
+    "mcp_pkg_version": "installed",
+    "setup_at_utc": "2026-12-15T01:31:44.039261+00:00",
+    "analyzed_at_utc": "2026-12-17T17:16:28.525885+00:00",
+    "pending_or_skipped": {
+      "deferred_models": []
+    },
+    "high_vram_env": {
+      "phase": "phase2b_v06_v08_v09_32b_highvram",
+      "gpu_smi": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "vram_total_mib": 81920,
+      "driver_version": "580.82.07",
+      "cpu_count": 12,
+      "ram_gb": 167.1,
+      "disk_free_gb": 232.9,
+      "ollama_version": "ollama version is 0.40.23",
+      "mcp_bin": "/usr/local/bin/municipality-screener-mcp",
+      "setup_at_utc": "2026-12-17T01:48:24.430950+00:00"
+    },
+    "llmjp41_llamacpp_env": {
+      "phase": "v4.0_llmjp41_llamacpp",
+      "gpu_smi": "NVIDIA A100-SXM4-80GB, 0 MiB, 81920 MiB, 580.82.07",
+      "nvcc": "Build cuda_13.0.r13.0/compiler.36424714_0",
+      "llama_cpp_release": "b13404",
+      "llama_bin": "/content/llama_cpp_bin/llama-b13404/llama-server",
+      "llama_version": "version: 1.2.0-dev (build 13404, commit 15f00d216)\nbuilt with GNU 13.3.0 for Linux x86_64",
+      "mcp_bin": "/usr/local/bin/municipality-screener-mcp",
+      "setup_at_utc": "2026-12-17T03:18:47.266979+00:00"
+    }
+  },
+  "models": [
+    {
+      "ollama_name": "deepseek-r1:8b-0528-qwen3-q4_K_M",
+      "license_spdx": "MIT",
+      "model_size_bytes": 5225376047,
+      "model_size_gb": 5.23,
+      "model_digest_sha256": "sha256:6995872bfe4c521a67b32da386cd21d5c6e819b6e0d62f79f64ec83be99f5763",
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen3",
+      "declared_capabilities": [
+        "tools",
+        "thinking",
+        "completion"
+      ],
+      "native_context_length": 131072,
+      "license_excerpt": "MIT License Copyright (c) 2023 DeepSeek Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Softw",
+      "is_self_quantized": false,
+      "verified_at_utc": "2026-12-15T02:26:39.502863+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA L4"
+    },
+    {
+      "ollama_name": "gemma4:12b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 8021618941,
+      "model_size_gb": 8.02,
+      "model_digest_sha256": "sha256:6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+      "parameter_size": "11.9B",
+      "quantization_level": "Q4_K_M",
+      "family": "gemma4",
+      "declared_capabilities": [
+        "completion",
+        "vision",
+        "audio",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 262144,
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "verified_at_utc": "2026-12-15T05:11:50.285138+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA L4"
+    },
+    {
+      "ollama_name": "gpt-oss:20b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 13793441566,
+      "model_size_gb": 13.79,
+      "model_digest_sha256": "sha256:f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+      "parameter_size": "20.9B",
+      "quantization_level": "MXFP4",
+      "family": "gpt-oss",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 131072,
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "verified_at_utc": "2026-12-15T08:21:12.560152+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA L4"
+    },
+    {
+      "ollama_name": "granite4:32b-a9b-h",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 19476640854,
+      "model_size_gb": 19.48,
+      "model_digest_sha256": "sha256:2f8a7367d4416b508336f6170c295e8465ff004731ae563631196781299f750d",
+      "parameter_size": "32.2B",
+      "quantization_level": "Q4_K_M",
+      "family": "granitehybrid",
+      "declared_capabilities": [
+        "completion",
+        "tools"
+      ],
+      "native_context_length": 1048576,
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "verified_at_utc": "2026-12-17T02:08:53.960518+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA A100-SXM4-80GB"
+    },
+    {
+      "ollama_name": "hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 6716356254,
+      "model_size_gb": 6.72,
+      "model_digest_sha256": "sha256:a5306191356c2f34ccf3acfe2228f579cfba83debcc9693d0ca6386f2136cc3f",
+      "parameter_size": "11.9B",
+      "quantization_level": "IQ4_NL",
+      "family": "gemma4",
+      "declared_capabilities": [
+        "tools",
+        "completion"
+      ],
+      "native_context_length": 262144,
+      "license_excerpt": "HF API verified license: ['apache-2.0', 'apache-2.0'] (repo=japan-opendata/gemma-4-12b-it-iq4_nl-gguf)",
+      "is_self_quantized": true,
+      "verified_at_utc": "2026-12-15T05:45:52.042456+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA L4"
+    },
+    {
+      "ollama_name": "hf.co/llm-jp/llm-jp-4.1-32b-a3b-thinking-gguf:Q4_K_M",
+      "hf_repo": "llm-jp/llm-jp-4.1-32b-a3b-thinking-gguf",
+      "gguf_filename": "llm-jp-4.1-32b-a3b-thinking-Q4_K_M.gguf",
+      "inference_runtime": "version: 1.2.0-dev (build 13404, commit 15f00d216)",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 21522488192,
+      "model_size_gb": 21.52,
+      "model_digest_sha256": "sha256:52fea46f306928802ef189f1483b022a4431a97af7fb9f48dbc56e957713f561",
+      "parameter_size": "32.1B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen3moe",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 65536,
+      "license_excerpt": "HF API verified license: ['apache-2.0', 'apache-2.0'] (repo=llm-jp/llm-jp-4.1-32b-a3b-thinking-gguf)",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "hardware_gpu_name": "NVIDIA A100-SXM4-80GB",
+      "verified_at_utc": "2026-12-17T05:13:32.657500+00:00",
+      "max_tokens": 3072,
+      "reasoning_effort": "default(medium)",
+      "inference_backend": "llama.cpp"
+    },
+    {
+      "ollama_name": "hf.co/llm-jp/llm-jp-4.1-33b-thinking-gguf:Q4_K_M",
+      "hf_repo": "llm-jp/llm-jp-4.1-33b-thinking-gguf",
+      "gguf_filename": "llm-jp-4.1-33b-thinking-Q4_K_M.gguf",
+      "inference_runtime": "version: 1.2.0-dev (build 13404, commit 15f00d216)",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 20407544608,
+      "model_size_gb": 20.41,
+      "model_digest_sha256": "sha256:ba91d646bfc75583526d3d68239bb0a4632db8bd0aa9ceaf109d5070a60fced6",
+      "parameter_size": "33.2B",
+      "quantization_level": "Q4_K_M",
+      "family": "llama",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 65536,
+      "license_excerpt": "HF API verified license: ['apache-2.0', 'apache-2.0'] (repo=llm-jp/llm-jp-4.1-33b-thinking-gguf)",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "hardware_gpu_name": "NVIDIA A100-SXM4-80GB",
+      "verified_at_utc": "2026-12-17T10:01:06.118174+00:00",
+      "max_tokens": 3072,
+      "reasoning_effort": "default(medium)",
+      "inference_backend": "llama.cpp"
+    },
+    {
+      "ollama_name": "hf.co/llm-jp/llm-jp-4.1-8b-thinking-gguf:Q4_K_M",
+      "hf_repo": "llm-jp/llm-jp-4.1-8b-thinking-gguf",
+      "gguf_filename": "llm-jp-4.1-8b-thinking-Q4_K_M.gguf",
+      "inference_runtime": "version: 1.2.0-dev (build 13404, commit 15f00d216)",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 5499918304,
+      "model_size_gb": 5.5,
+      "model_digest_sha256": "sha256:9ff25cfc47967fa85639a2ea5ed0ecf2ebf5014f8bd89479bbb948d94614b8ef",
+      "parameter_size": "8.6B",
+      "quantization_level": "Q4_K_M",
+      "family": "llama",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 65536,
+      "license_excerpt": "HF API verified license: ['apache-2.0', 'apache-2.0'] (repo=llm-jp/llm-jp-4.1-8b-thinking-gguf)",
+      "is_self_quantized": false,
+      "base_model": "",
+      "conflict_of_interest_disclosure": "",
+      "hardware_gpu_name": "NVIDIA A100-SXM4-80GB",
+      "verified_at_utc": "2026-12-17T03:38:08.209062+00:00",
+      "max_tokens": 3072,
+      "reasoning_effort": "default(medium)",
+      "inference_backend": "llama.cpp"
+    },
+    {
+      "ollama_name": "hf.co/mmnga/llm-jp-3.1-13b-instruct4-gguf:Q4_K_M",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 8346103322,
+      "model_size_gb": 8.35,
+      "model_digest_sha256": "sha256:4e0bf8adf4a69e3d864e7087995f62273dd94da8db773998a63cca5944db1a71",
+      "parameter_size": "13.7B",
+      "quantization_level": "Q4_K_M",
+      "family": "llama",
+      "declared_capabilities": [
+        "completion"
+      ],
+      "native_context_length": 4096,
+      "license_excerpt": "HF API verified license: ['apache-2.0', 'apache-2.0'] (repo=mmnga/llm-jp-3.1-13b-instruct4-gguf)",
+      "is_self_quantized": false,
+      "verified_at_utc": "2026-12-15T06:16:17.229344+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA L4"
+    },
+    {
+      "ollama_name": "mistral-small3.2:24b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 15177384862,
+      "model_size_gb": 15.18,
+      "model_digest_sha256": "sha256:5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b",
+      "parameter_size": "24.0B",
+      "quantization_level": "Q4_K_M",
+      "family": "mistral3",
+      "declared_capabilities": [
+        "completion",
+        "vision",
+        "tools"
+      ],
+      "native_context_length": 131072,
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "verified_at_utc": "2026-12-15T09:09:30.205027+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA L4"
+    },
+    {
+      "ollama_name": "olmo2:13b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 8354361686,
+      "model_size_gb": 8.35,
+      "model_digest_sha256": "sha256:6c279ebc980fb07ca7b49cccf17b5faef6a73082cac4b3d44d2226981de676da",
+      "parameter_size": "13.7B",
+      "quantization_level": "Q4_K_M",
+      "family": "olmo2",
+      "declared_capabilities": [
+        "completion"
+      ],
+      "native_context_length": 4096,
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "verified_at_utc": "2026-12-15T05:58:13.223562+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA L4"
+    },
+    {
+      "ollama_name": "phi4:latest",
+      "license_spdx": "MIT",
+      "model_size_bytes": 9053116391,
+      "model_size_gb": 9.05,
+      "model_digest_sha256": "sha256:ac896e5b8b34a1f4efa7b14d7520725140d5512484457fab45d2a4ea14c69dba",
+      "parameter_size": "14.7B",
+      "quantization_level": "Q4_K_M",
+      "family": "phi3",
+      "declared_capabilities": [
+        "completion"
+      ],
+      "native_context_length": 16384,
+      "license_excerpt": "Microsoft. Copyright (c) Microsoft Corporation. MIT License Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentati",
+      "is_self_quantized": false,
+      "verified_at_utc": "2026-12-15T06:24:12.969186+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA L4"
+    },
+    {
+      "ollama_name": "qwen2.5-coder:1.5b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 986062089,
+      "model_size_gb": 0.99,
+      "model_digest_sha256": "sha256:d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "parameter_size": "1.5B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen2",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "insert"
+      ],
+      "native_context_length": 32768,
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "verified_at_utc": "2026-12-15T01:45:34.873036+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA L4"
+    },
+    {
+      "ollama_name": "qwen2.5:7b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 4683087332,
+      "model_size_gb": 4.68,
+      "model_digest_sha256": "sha256:845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen2",
+      "declared_capabilities": [
+        "completion",
+        "tools"
+      ],
+      "native_context_length": 32768,
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "verified_at_utc": "2026-12-15T01:59:03.234414+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA L4"
+    },
+    {
+      "ollama_name": "qwen3:1.7b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 1359293444,
+      "model_size_gb": 1.36,
+      "model_digest_sha256": "sha256:8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "parameter_size": "2.0B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen3",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 40960,
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "verified_at_utc": "2026-12-15T01:41:57.774419+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA L4"
+    },
+    {
+      "ollama_name": "qwen3:14b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 9276198565,
+      "model_size_gb": 9.28,
+      "model_digest_sha256": "sha256:bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "parameter_size": "14.8B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen3",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 40960,
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "verified_at_utc": "2026-12-15T07:52:13.294150+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA L4"
+    },
+    {
+      "ollama_name": "qwen3:32b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 20201253829,
+      "model_size_gb": 20.2,
+      "model_digest_sha256": "sha256:030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+      "parameter_size": "32.8B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen3",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 40960,
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "verified_at_utc": "2026-12-17T02:39:46.255258+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA A100-SXM4-80GB"
+    },
+    {
+      "ollama_name": "qwen3:8b",
+      "license_spdx": "Apache-2.0",
+      "model_size_bytes": 5225388164,
+      "model_size_gb": 5.23,
+      "model_digest_sha256": "sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen3",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 40960,
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": false,
+      "verified_at_utc": "2026-12-15T02:18:08.843984+00:00",
+      "pull_wall_sec": 0.0,
+      "hardware_gpu_name": "NVIDIA L4"
+    }
+  ]
+}

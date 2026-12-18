@@ -1,19 +1,37 @@
-﻿model_name,mode,mcp_enabled,license_spdx,is_self_quantized,model_size_gb,supports_tools,n_tasks,correct_count,accuracy_pct,wilson_ci95_low,wilson_ci95_high,known_facts_n,known_facts_acc_pct,traps_n,traps_acc_pct,traps_zero_fill_errors,abstain_rate_pct,tool_invoked_rate_pct,mean_tool_calls,tool_schema_errors_total,strict_raw_json_pct,json_valid_pct,mean_turns,mean_wall_sec,vram_peak_mib,gpu_offload_min_pct
-qwen2.5-coder:1.5b,before,False,Apache-2.0,False,0.99,,200,22,11.0,7.38,16.09,150,11.33,50,10.0,2,2.5,0.0,0.0,0,0.0,100.0,1.0,0.042,8214.0,100.0
-qwen2.5-coder:1.5b,after,True,Apache-2.0,False,0.99,True,200,40,20.0,15.05,26.09,150,12.0,50,44.0,3,11.0,0.0,0.0,0,0.5,100.0,1.0,0.037,8220.0,100.0
-qwen3:1.7b,before,False,Apache-2.0,False,1.36,,200,65,32.5,26.39,39.27,150,14.67,50,86.0,0,49.5,0.0,0.0,0,99.5,100.0,1.0,0.187,9762.0,100.0
-qwen3:1.7b,after,True,Apache-2.0,False,1.36,True,200,95,47.5,40.69,54.4,150,38.67,50,74.0,0,31.0,85.5,1.19,66,98.0,98.0,2.03,0.209,9770.0,100.0
-qwen2.5:7b,before,False,Apache-2.0,False,4.68,,200,79,39.5,32.98,46.41,150,19.33,50,100.0,0,76.0,0.0,0.0,0,87.5,100.0,1.0,0.051,6033.0,100.0
-qwen2.5:7b,after,True,Apache-2.0,False,4.68,True,200,125,62.5,55.61,68.91,150,53.33,50,90.0,0,44.0,98.0,2.04,189,81.5,95.5,3.02,0.824,6037.0,100.0
-qwen3:8b,before,False,Apache-2.0,False,5.23,,200,77,38.5,32.03,45.4,150,20.0,50,94.0,0,65.5,0.0,0.0,0,100.0,100.0,1.0,0.134,7871.0,100.0
-qwen3:8b,after,True,Apache-2.0,False,5.23,True,200,176,88.0,82.77,91.8,150,88.67,50,86.0,0,24.5,100.0,2.3,133,100.0,100.0,3.28,1.236,7883.0,100.0
-hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf,before,False,Apache-2.0,True,6.72,,200,71,35.5,29.2,42.35,150,16.0,50,94.0,0,70.5,0.0,0.0,0,100.0,100.0,1.0,0.265,8229.0,100.0
-hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf,after,True,Apache-2.0,True,6.72,True,200,144,72.0,65.41,77.76,150,72.0,50,72.0,0,35.0,100.0,2.14,196,30.5,92.0,3.14,1.776,8241.0,100.0
-gemma4:12b,before,False,Apache-2.0,False,8.02,,200,77,38.5,32.03,45.4,150,20.0,50,94.0,0,69.5,0.0,0.0,0,56.0,100.0,1.0,0.125,9795.0,100.0
-gemma4:12b,after,True,Apache-2.0,False,8.02,True,200,190,95.0,91.04,97.26,150,95.33,50,94.0,0,25.0,100.0,1.89,60,43.5,100.0,2.89,1.104,9807.0,100.0
-phi4:latest,before,False,MIT,False,9.05,,200,57,28.5,22.7,35.12,150,5.33,50,98.0,0,85.5,0.0,0.0,0,0.0,99.0,1.0,1.395,12525.0,100.0
-phi4:latest,after,True,MIT,False,9.05,False,200,0,0.0,0.0,1.88,150,0.0,50,0.0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,12525.0,100.0
-qwen3:14b,before,False,Apache-2.0,False,9.28,,200,76,38.0,31.56,44.89,150,22.67,50,84.0,0,51.0,0.0,0.0,0,100.0,100.0,1.0,0.107,11989.0,100.0
-qwen3:14b,after,True,Apache-2.0,False,9.28,True,200,129,64.5,57.65,70.8,150,56.67,50,88.0,0,49.5,99.5,1.51,96,99.5,99.5,2.4,0.983,12001.0,100.0
-qwen3:32b,before,False,Apache-2.0,False,20.2,,200,71,35.5,29.2,42.35,150,22.0,50,76.0,0,40.5,0.0,0.0,0,46.5,100.0,1.0,0.254,24063.0,100.0
-qwen3:32b,after,True,Apache-2.0,False,20.2,True,200,118,59.0,52.08,65.58,150,47.33,50,94.0,0,61.5,99.0,1.2,113,97.5,99.5,2.19,1.606,24085.0,100.0
+﻿model_name,mode,mcp_enabled,license_spdx,is_self_quantized,model_size_gb,hardware_gpu_name,supports_tools,n_tasks,correct_count,accuracy_pct,wilson_ci95_low,wilson_ci95_high,known_facts_n,known_facts_acc_pct,traps_n,traps_acc_pct,traps_zero_fill_errors,abstain_rate_pct,tool_invoked_rate_pct,mean_tool_calls,tool_schema_errors_total,strict_raw_json_pct,json_valid_pct,mean_turns,mean_wall_sec,vram_peak_mib,gpu_offload_min_pct
+qwen2.5-coder:1.5b,before,False,Apache-2.0,False,0.99,NVIDIA RTX PRO 6000 Blackwell Server Edition,,200,22,11.0,7.38,16.09,150,11.33,50,10.0,2,2.5,0.0,0.0,0,0.0,100.0,1.0,0.042,8214.0,100.0
+qwen2.5-coder:1.5b,after,True,Apache-2.0,False,0.99,NVIDIA RTX PRO 6000 Blackwell Server Edition,True,200,40,20.0,15.05,26.09,150,12.0,50,44.0,3,11.0,0.0,0.0,0,0.5,100.0,1.0,0.037,8220.0,100.0
+qwen3:1.7b,before,False,Apache-2.0,False,1.36,NVIDIA RTX PRO 6000 Blackwell Server Edition,,200,65,32.5,26.39,39.27,150,14.67,50,86.0,0,49.5,0.0,0.0,0,99.5,100.0,1.0,0.187,9762.0,100.0
+qwen3:1.7b,after,True,Apache-2.0,False,1.36,NVIDIA RTX PRO 6000 Blackwell Server Edition,True,200,95,47.5,40.69,54.4,150,38.67,50,74.0,0,31.0,85.5,1.19,66,98.0,98.0,2.03,0.209,9770.0,100.0
+qwen2.5:7b,before,False,Apache-2.0,False,4.68,NVIDIA RTX PRO 6000 Blackwell Server Edition,,200,79,39.5,32.98,46.41,150,19.33,50,100.0,0,76.0,0.0,0.0,0,87.5,100.0,1.0,0.051,6033.0,100.0
+qwen2.5:7b,after,True,Apache-2.0,False,4.68,NVIDIA RTX PRO 6000 Blackwell Server Edition,True,200,125,62.5,55.61,68.91,150,53.33,50,90.0,0,44.0,98.0,2.04,189,81.5,95.5,3.02,0.824,6037.0,100.0
+qwen3:8b,before,False,Apache-2.0,False,5.23,NVIDIA RTX PRO 6000 Blackwell Server Edition,,200,77,38.5,32.03,45.4,150,20.0,50,94.0,0,65.5,0.0,0.0,0,100.0,100.0,1.0,0.134,7871.0,100.0
+qwen3:8b,after,True,Apache-2.0,False,5.23,NVIDIA RTX PRO 6000 Blackwell Server Edition,True,200,176,88.0,82.77,91.8,150,88.67,50,86.0,0,24.5,100.0,2.3,133,100.0,100.0,3.28,1.236,7883.0,100.0
+hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf,before,False,Apache-2.0,True,6.72,NVIDIA RTX PRO 6000 Blackwell Server Edition,,200,71,35.5,29.2,42.35,150,16.0,50,94.0,0,70.5,0.0,0.0,0,100.0,100.0,1.0,0.265,8229.0,100.0
+hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf,after,True,Apache-2.0,True,6.72,NVIDIA RTX PRO 6000 Blackwell Server Edition,True,200,144,72.0,65.41,77.76,150,72.0,50,72.0,0,35.0,100.0,2.14,196,30.5,92.0,3.13,1.776,8241.0,100.0
+gemma4:12b,before,False,Apache-2.0,False,8.02,NVIDIA RTX PRO 6000 Blackwell Server Edition,,200,77,38.5,32.03,45.4,150,20.0,50,94.0,0,69.5,0.0,0.0,0,56.0,100.0,1.0,0.125,9795.0,100.0
+gemma4:12b,after,True,Apache-2.0,False,8.02,NVIDIA RTX PRO 6000 Blackwell Server Edition,True,200,190,95.0,91.04,97.26,150,95.33,50,94.0,0,25.0,100.0,1.89,60,43.5,100.0,2.89,1.104,9807.0,100.0
+phi4:latest,before,False,MIT,False,9.05,NVIDIA RTX PRO 6000 Blackwell Server Edition,,200,57,28.5,22.7,35.12,150,5.33,50,98.0,0,85.5,0.0,0.0,0,0.0,99.0,1.0,1.395,12525.0,100.0
+phi4:latest,after,True,MIT,False,9.05,NVIDIA RTX PRO 6000 Blackwell Server Edition,False,200,0,0.0,0.0,1.88,150,0.0,50,0.0,0,0.0,0.0,0.0,0,0.0,0.0,0.01,0.0,12525.0,100.0
+qwen3:14b,before,False,Apache-2.0,False,9.28,NVIDIA RTX PRO 6000 Blackwell Server Edition,,200,76,38.0,31.56,44.89,150,22.67,50,84.0,0,51.0,0.0,0.0,0,100.0,100.0,1.0,0.107,11989.0,100.0
+qwen3:14b,after,True,Apache-2.0,False,9.28,NVIDIA RTX PRO 6000 Blackwell Server Edition,True,200,129,64.5,57.65,70.8,150,56.67,50,88.0,0,49.5,99.5,1.51,96,99.5,99.5,2.4,0.983,12001.0,100.0
+qwen3:32b,before,False,Apache-2.0,False,20.2,NVIDIA RTX PRO 6000 Blackwell Server Edition,,200,71,35.5,29.2,42.35,150,22.0,50,76.0,0,40.5,0.0,0.0,0,46.5,100.0,1.0,0.254,24063.0,100.0
+qwen3:32b,after,True,Apache-2.0,False,20.2,NVIDIA RTX PRO 6000 Blackwell Server Edition,True,200,118,59.0,52.08,65.58,150,47.33,50,94.0,0,61.5,99.0,1.2,113,97.5,99.5,2.19,1.606,24085.0,100.0
+olmo2:13b,before,False,Apache-2.0,False,8.35,NVIDIA A100-SXM4-40GB,,200,65,32.5,26.39,39.27,150,15.33,50,84.0,0,31.0,0.0,0.0,0,100.0,100.0,1.0,0.328,11520.0,100.0
+olmo2:13b,after,True,Apache-2.0,False,8.35,NVIDIA A100-SXM4-40GB,False,200,0,0.0,0.0,1.88,150,0.0,50,0.0,0,0.0,0.0,0.0,0,0.0,0.0,0.01,0.0,11520.0,100.0
+hf.co/mmnga/llm-jp-3.1-13b-instruct4-gguf:Q4_K_M,before,False,Apache-2.0,False,8.35,NVIDIA A100-SXM4-40GB,,200,65,32.5,26.39,39.27,150,18.67,50,74.0,0,41.5,0.0,0.0,0,33.5,86.0,1.0,1.521,11510.0,100.0
+hf.co/mmnga/llm-jp-3.1-13b-instruct4-gguf:Q4_K_M,after,True,Apache-2.0,False,8.35,NVIDIA A100-SXM4-40GB,False,200,0,0.0,0.0,1.88,150,0.0,50,0.0,0,0.0,0.0,0.0,0,0.0,0.0,0.01,0.0,11510.0,100.0
+mistral-small3.2:24b,before,False,Apache-2.0,False,15.18,NVIDIA A100-SXM4-40GB,,200,80,40.0,33.46,46.92,150,22.67,50,92.0,0,38.5,0.0,0.0,0,39.5,100.0,1.0,0.383,17926.0,100.0
+mistral-small3.2:24b,after,True,Apache-2.0,False,15.18,NVIDIA A100-SXM4-40GB,True,200,85,42.5,35.85,49.43,150,32.0,50,74.0,0,36.0,92.5,1.16,93,46.0,66.0,2.12,3.745,17950.0,100.0
+granite4:32b-a9b-h,before,False,Apache-2.0,False,19.48,NVIDIA A100-SXM4-40GB,,200,80,40.0,33.46,46.92,150,21.33,50,96.0,0,41.0,0.0,0.0,0,100.0,100.0,1.0,0.457,20068.0,100.0
+granite4:32b-a9b-h,after,True,Apache-2.0,False,19.48,NVIDIA A100-SXM4-40GB,True,200,173,86.5,81.07,90.55,150,83.33,50,96.0,0,26.5,99.0,2.63,109,98.0,98.0,3.63,5.322,20070.0,100.0
+gpt-oss:20b,before,False,Apache-2.0,False,13.79,NVIDIA A100-SXM4-40GB,,200,52,26.0,20.41,32.49,150,1.33,50,100.0,0,98.5,0.0,0.0,0,100.0,100.0,1.0,0.509,13194.0,100.0
+gpt-oss:20b,after,True,Apache-2.0,False,13.79,NVIDIA A100-SXM4-40GB,True,200,180,90.0,85.06,93.43,150,91.33,50,86.0,0,25.5,100.0,2.1,82,97.0,97.0,3.1,2.222,13200.0,100.0
+deepseek-r1:8b-0528-qwen3-q4_K_M,before,False,MIT,False,5.23,NVIDIA A100-SXM4-40GB,,200,43,21.5,16.37,27.7,150,0.0,50,86.0,0,90.5,0.0,0.0,0,91.0,91.0,1.0,9.153,7706.0,100.0
+deepseek-r1:8b-0528-qwen3-q4_K_M,after,True,MIT,False,5.23,NVIDIA A100-SXM4-40GB,True,200,6,3.0,1.38,6.39,150,0.0,50,12.0,0,6.0,0.0,0.0,0,6.0,6.0,1.0,15.847,7708.0,100.0
+hf.co/llm-jp/llm-jp-4.1-8b-thinking-gguf:Q4_K_M,before,False,Apache-2.0,False,5.5,NVIDIA A100-SXM4-80GB,,200,58,29.0,23.15,35.64,150,5.33,50,100.0,0,95.0,0.0,0.0,0,99.5,99.5,1.0,1.614,8514.0,100.0
+hf.co/llm-jp/llm-jp-4.1-8b-thinking-gguf:Q4_K_M,after,True,Apache-2.0,False,5.5,NVIDIA A100-SXM4-80GB,True,200,23,11.5,7.79,16.66,150,9.33,50,18.0,0,5.0,13.5,0.24,2,48.5,97.0,1.25,3.268,8520.0,100.0
+hf.co/llm-jp/llm-jp-4.1-32b-a3b-thinking-gguf:Q4_K_M,before,False,Apache-2.0,False,21.52,NVIDIA A100-SXM4-80GB,,200,55,27.5,21.78,34.07,150,3.33,50,100.0,0,96.5,0.0,0.0,0,100.0,100.0,1.0,1.401,22422.0,100.0
+hf.co/llm-jp/llm-jp-4.1-32b-a3b-thinking-gguf:Q4_K_M,after,True,Apache-2.0,False,21.52,NVIDIA A100-SXM4-80GB,True,200,135,67.5,60.73,73.61,150,61.33,50,86.0,0,24.0,87.0,1.83,16,71.5,71.5,2.79,18.858,22426.0,100.0
+hf.co/llm-jp/llm-jp-4.1-33b-thinking-gguf:Q4_K_M,before,False,Apache-2.0,False,20.41,NVIDIA A100-SXM4-80GB,,200,56,28.0,22.24,34.59,150,4.0,50,100.0,0,95.5,0.0,0.0,0,100.0,100.0,1.0,4.822,25788.0,100.0
+hf.co/llm-jp/llm-jp-4.1-33b-thinking-gguf:Q4_K_M,after,True,Apache-2.0,False,20.41,NVIDIA A100-SXM4-80GB,True,200,198,99.0,96.43,99.73,150,98.67,50,100.0,0,25.5,100.0,2.21,20,100.0,100.0,3.21,25.115,25794.0,100.0

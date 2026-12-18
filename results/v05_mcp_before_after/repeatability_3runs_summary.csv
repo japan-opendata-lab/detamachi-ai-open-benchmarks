@@ -1,8 +1,14 @@
-﻿model_name,license_spdx,is_self_quantized,run1_acc_pct,run2_acc_pct,run3_acc_pct,mean_acc_pct,sd_acc_pct,min_acc_pct,max_acc_pct,range_pp,exact_3of3_correct_match_pct,exact_3of3_pred_match_pct,exact_3of3_tools_match_pct,flip_tasks_count,majority_vote_acc_pct
-gemma4:12b,Apache-2.0,False,95.0,95.0,95.0,95.0,0.0,95.0,95.0,0.0,100.0,100.0,100.0,0,95.0
-qwen3:8b,Apache-2.0,False,88.0,89.5,89.5,89.0,0.866,88.0,89.5,1.5,97.5,95.0,96.5,5,89.5
-hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf,Apache-2.0,True,72.0,72.0,72.0,72.0,0.0,72.0,72.0,0.0,100.0,100.0,100.0,0,72.0
-qwen3:14b,Apache-2.0,False,64.5,63.0,63.0,63.5,0.866,63.0,64.5,1.5,97.5,97.0,98.0,5,63.0
-qwen2.5:7b,Apache-2.0,False,62.5,62.0,62.0,62.17,0.289,62.0,62.5,0.5,95.5,92.0,94.0,9,62.0
-qwen3:32b,Apache-2.0,False,59.0,59.0,59.0,59.0,0.0,59.0,59.0,0.0,98.0,98.0,98.0,4,59.0
-qwen3:1.7b,Apache-2.0,False,47.5,47.5,47.5,47.5,0.0,47.5,47.5,0.0,94.0,85.0,88.5,12,47.5
+﻿model_name,license_spdx,is_self_quantized,hardware_gpu_name,run1_acc_pct,run2_acc_pct,run3_acc_pct,mean_acc_pct,sd_acc_pct,min_acc_pct,max_acc_pct,range_pp,exact_3of3_correct_match_pct,exact_3of3_pred_match_pct,exact_3of3_tools_match_pct,flip_tasks_count,majority_vote_acc_pct
+hf.co/llm-jp/llm-jp-4.1-33b-thinking-gguf:Q4_K_M,Apache-2.0,False,NVIDIA A100-SXM4-80GB,99.0,99.0,99.0,99.0,0.0,99.0,99.0,0.0,100.0,100.0,100.0,0,99.0
+gemma4:12b,Apache-2.0,False,NVIDIA RTX PRO 6000 Blackwell Server Edition,95.0,95.0,95.0,95.0,0.0,95.0,95.0,0.0,100.0,100.0,100.0,0,95.0
+gpt-oss:20b,Apache-2.0,False,NVIDIA A100-SXM4-40GB,90.0,90.0,90.0,90.0,0.0,90.0,90.0,0.0,100.0,100.0,100.0,0,90.0
+qwen3:8b,Apache-2.0,False,NVIDIA RTX PRO 6000 Blackwell Server Edition,88.0,89.5,89.5,89.0,0.866,88.0,89.5,1.5,97.5,95.0,96.5,5,89.5
+granite4:32b-a9b-h,Apache-2.0,False,NVIDIA A100-SXM4-40GB,86.5,86.5,86.5,86.5,0.0,86.5,86.5,0.0,100.0,100.0,100.0,0,86.5
+hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf,Apache-2.0,True,NVIDIA RTX PRO 6000 Blackwell Server Edition,72.0,72.0,72.0,72.0,0.0,72.0,72.0,0.0,100.0,100.0,100.0,0,72.0
+hf.co/llm-jp/llm-jp-4.1-32b-a3b-thinking-gguf:Q4_K_M,Apache-2.0,False,NVIDIA A100-SXM4-80GB,67.5,67.5,67.5,67.5,0.0,67.5,67.5,0.0,100.0,100.0,100.0,0,67.5
+qwen3:14b,Apache-2.0,False,NVIDIA RTX PRO 6000 Blackwell Server Edition,64.5,63.0,63.0,63.5,0.866,63.0,64.5,1.5,97.5,97.0,98.0,5,63.0
+qwen2.5:7b,Apache-2.0,False,NVIDIA RTX PRO 6000 Blackwell Server Edition,62.5,62.0,62.0,62.17,0.289,62.0,62.5,0.5,95.5,92.0,94.0,9,62.0
+qwen3:32b,Apache-2.0,False,NVIDIA RTX PRO 6000 Blackwell Server Edition,59.0,59.0,59.0,59.0,0.0,59.0,59.0,0.0,98.0,98.0,98.0,4,59.0
+qwen3:1.7b,Apache-2.0,False,NVIDIA RTX PRO 6000 Blackwell Server Edition,47.5,47.5,47.5,47.5,0.0,47.5,47.5,0.0,94.0,85.0,88.5,12,47.5
+mistral-small3.2:24b,Apache-2.0,False,NVIDIA A100-SXM4-40GB,42.5,45.5,45.5,44.5,1.732,42.5,45.5,3.0,93.0,86.0,87.0,14,45.5
+hf.co/llm-jp/llm-jp-4.1-8b-thinking-gguf:Q4_K_M,Apache-2.0,False,NVIDIA A100-SXM4-80GB,11.5,11.5,11.5,11.5,0.0,11.5,11.5,0.0,100.0,100.0,100.0,0,11.5

@@ -1,0 +1,7 @@
+{
+  "phase": "phase2a_ext6_and_v07",
+  "hardware_smi": "NVIDIA A100-SXM4-40GB, 40960 MiB, 580.82.07",
+  "ollama_version": "0.40.22",
+  "mcp_bin": "/usr/local/bin/municipality-screener-mcp",
+  "recorded_at_utc": "2026-12-13T03:00:51.285583+00:00"
+}

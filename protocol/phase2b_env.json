@@ -1,0 +1,41 @@
+{
+  "phase": "phase2b_v06_v08_v09",
+  "gpu_smi": "NVIDIA L4, 23034 MiB, 580.82.07",
+  "gpu_name": "NVIDIA L4",
+  "vram_total_mib": 23034,
+  "driver_version": "580.82.07",
+  "cpu_count": 12,
+  "ram_gb": 53.0,
+  "disk_free_gb": 235.6,
+  "ollama_version": "ollama version is 0.40.22",
+  "mcp_bin": "/usr/local/bin/municipality-screener-mcp",
+  "mcp_pkg_version": "installed",
+  "setup_at_utc": "2026-12-15T01:31:44.039261+00:00",
+  "analyzed_at_utc": "2026-12-17T17:16:28.525885+00:00",
+  "pending_or_skipped": {
+    "deferred_models": []
+  },
+  "high_vram_env": {
+    "phase": "phase2b_v06_v08_v09_32b_highvram",
+    "gpu_smi": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "vram_total_mib": 81920,
+    "driver_version": "580.82.07",
+    "cpu_count": 12,
+    "ram_gb": 167.1,
+    "disk_free_gb": 232.9,
+    "ollama_version": "ollama version is 0.40.23",
+    "mcp_bin": "/usr/local/bin/municipality-screener-mcp",
+    "setup_at_utc": "2026-12-17T01:48:24.430950+00:00"
+  },
+  "llmjp41_llamacpp_env": {
+    "phase": "v4.0_llmjp41_llamacpp",
+    "gpu_smi": "NVIDIA A100-SXM4-80GB, 0 MiB, 81920 MiB, 580.82.07",
+    "nvcc": "Build cuda_13.0.r13.0/compiler.36424714_0",
+    "llama_cpp_release": "b13404",
+    "llama_bin": "/content/llama_cpp_bin/llama-b13404/llama-server",
+    "llama_version": "version: 1.2.0-dev (build 13404, commit 15f00d216)\nbuilt with GNU 13.3.0 for Linux x86_64",
+    "mcp_bin": "/usr/local/bin/municipality-screener-mcp",
+    "setup_at_utc": "2026-12-17T03:18:47.266979+00:00"
+  }
+}

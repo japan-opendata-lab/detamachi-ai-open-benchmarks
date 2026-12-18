@@ -1,0 +1,1576 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_id": "V06",
+  "source": "国税庁「法人番号公表サイト」・経済産業省「gBizINFO」（アクティブ公開法人サンプル）",
+  "corporation_count": 224,
+  "corporations": [
+    {
+      "corporate_number": "1010001000006",
+      "company_name": "五洋建設株式会社",
+      "municipality_code": "13105",
+      "prefecture": "東京都",
+      "city": "文京区"
+    },
+    {
+      "corporate_number": "1010001003966",
+      "company_name": "スズデン株式会社",
+      "municipality_code": "13101",
+      "prefecture": "東京都",
+      "city": "千代田区"
+    },
+    {
+      "corporate_number": "1010001008734",
+      "company_name": "日産化学株式会社",
+      "municipality_code": "13102",
+      "prefecture": "東京都",
+      "city": "中央区"
+    },
+    {
+      "corporate_number": "1010001139323",
+      "company_name": "株式会社だいこう証券ビジネス",
+      "municipality_code": "13108",
+      "prefecture": "東京都",
+      "city": "江東区"
+    },
+    {
+      "corporate_number": "1010401009745",
+      "company_name": "株式会社小糸製作所",
+      "municipality_code": "13109",
+      "prefecture": "東京都",
+      "city": "品川区"
+    },
+    {
+      "corporate_number": "1010401075845",
+      "company_name": "株式会社三陽商会",
+      "municipality_code": "13104",
+      "prefecture": "東京都",
+      "city": "新宿区"
+    },
+    {
+      "corporate_number": "1010501003516",
+      "company_name": "日本アイ・エス・ケイ株式会社",
+      "municipality_code": "13106",
+      "prefecture": "東京都",
+      "city": "台東区"
+    },
+    {
+      "corporate_number": "1010901002423",
+      "company_name": "岡谷電機産業株式会社",
+      "municipality_code": "13112",
+      "prefecture": "東京都",
+      "city": "世田谷区"
+    },
+    {
+      "corporate_number": "1011001097115",
+      "company_name": "株式会社ファンペップ",
+      "municipality_code": "27211",
+      "prefecture": "大阪府",
+      "city": "茨木市"
+    },
+    {
+      "corporate_number": "1011301004381",
+      "company_name": "株式会社チヨダ",
+      "municipality_code": "13115",
+      "prefecture": "東京都",
+      "city": "杉並区"
+    },
+    {
+      "corporate_number": "1011401007292",
+      "company_name": "藤倉化成株式会社",
+      "municipality_code": "13119",
+      "prefecture": "東京都",
+      "city": "板橋区"
+    },
+    {
+      "corporate_number": "1011501003539",
+      "company_name": "日本特殊塗料株式会社",
+      "municipality_code": "13117",
+      "prefecture": "東京都",
+      "city": "北区"
+    },
+    {
+      "corporate_number": "1012401002696",
+      "company_name": "リオン株式会社",
+      "municipality_code": "13214",
+      "prefecture": "東京都",
+      "city": "国分寺市"
+    },
+    {
+      "corporate_number": "1012401020392",
+      "company_name": "株式会社ホンダファイナンス",
+      "municipality_code": "13203",
+      "prefecture": "東京都",
+      "city": "武蔵野市"
+    },
+    {
+      "corporate_number": "1013101005329",
+      "company_name": "株式会社やまびこ",
+      "municipality_code": "13205",
+      "prefecture": "東京都",
+      "city": "青梅市"
+    },
+    {
+      "corporate_number": "1030001042723",
+      "company_name": "株式会社アイチコーポレーション",
+      "municipality_code": "11219",
+      "prefecture": "埼玉県",
+      "city": "上尾市"
+    },
+    {
+      "corporate_number": "1050001001231",
+      "company_name": "株式会社常陽銀行",
+      "municipality_code": "08201",
+      "prefecture": "茨城県",
+      "city": "水戸市"
+    },
+    {
+      "corporate_number": "1050001011577",
+      "company_name": "株式会社ＪＭホールディングス",
+      "municipality_code": "08203",
+      "prefecture": "茨城県",
+      "city": "土浦市"
+    },
+    {
+      "corporate_number": "1090001003075",
+      "company_name": "株式会社キトー",
+      "municipality_code": "19384",
+      "prefecture": "山梨県",
+      "city": "中巨摩郡昭和町"
+    },
+    {
+      "corporate_number": "1100001011530",
+      "company_name": "日精樹脂工業株式会社",
+      "municipality_code": "20521",
+      "prefecture": "長野県",
+      "city": "埴科郡坂城町"
+    },
+    {
+      "corporate_number": "1100001020696",
+      "company_name": "ＫＯＡ株式会社",
+      "municipality_code": "20209",
+      "prefecture": "長野県",
+      "city": "伊那市"
+    },
+    {
+      "corporate_number": "1110001018789",
+      "company_name": "株式会社有沢製作所",
+      "municipality_code": "15222",
+      "prefecture": "新潟県",
+      "city": "上越市"
+    },
+    {
+      "corporate_number": "1120001147463",
+      "company_name": "株式会社エクセディ",
+      "municipality_code": "27215",
+      "prefecture": "大阪府",
+      "city": "寝屋川市"
+    },
+    {
+      "corporate_number": "1120001149666",
+      "company_name": "株式会社サンユウ",
+      "municipality_code": "27210",
+      "prefecture": "大阪府",
+      "city": "枚方市"
+    },
+    {
+      "corporate_number": "1120101037457",
+      "company_name": "フジ住宅株式会社",
+      "municipality_code": "27202",
+      "prefecture": "大阪府",
+      "city": "岸和田市"
+    },
+    {
+      "corporate_number": "1122001014313",
+      "company_name": "株式会社ライオン事務器",
+      "municipality_code": "27227",
+      "prefecture": "大阪府",
+      "city": "東大阪市"
+    },
+    {
+      "corporate_number": "1140001050335",
+      "company_name": "日本電子材料株式会社",
+      "municipality_code": "28202",
+      "prefecture": "兵庫県",
+      "city": "尼崎市"
+    },
+    {
+      "corporate_number": "1140001081875",
+      "company_name": "株式会社ハイレックスコーポレーション",
+      "municipality_code": "28214",
+      "prefecture": "兵庫県",
+      "city": "宝塚市"
+    },
+    {
+      "corporate_number": "1150001006212",
+      "company_name": "ＤＭＧ森精機株式会社",
+      "municipality_code": "29201",
+      "prefecture": "奈良県",
+      "city": "奈良市"
+    },
+    {
+      "corporate_number": "1160001000321",
+      "company_name": "オプテックスグループ株式会社",
+      "municipality_code": "25201",
+      "prefecture": "滋賀県",
+      "city": "大津市"
+    },
+    {
+      "corporate_number": "1180001027412",
+      "company_name": "株式会社メイテックグループホールディングス",
+      "municipality_code": "14212",
+      "prefecture": "神奈川県",
+      "city": "厚木市"
+    },
+    {
+      "corporate_number": "1180001045224",
+      "company_name": "中央紙器工業株式会社",
+      "municipality_code": "23233",
+      "prefecture": "愛知県",
+      "city": "清須市"
+    },
+    {
+      "corporate_number": "1180001081319",
+      "company_name": "オークマ株式会社",
+      "municipality_code": "23361",
+      "prefecture": "愛知県",
+      "city": "丹羽郡大口町"
+    },
+    {
+      "corporate_number": "1180001089667",
+      "company_name": "瀧上工業株式会社",
+      "municipality_code": "23205",
+      "prefecture": "愛知県",
+      "city": "半田市"
+    },
+    {
+      "corporate_number": "1180001092357",
+      "company_name": "愛三工業株式会社",
+      "municipality_code": "23223",
+      "prefecture": "愛知県",
+      "city": "大府市"
+    },
+    {
+      "corporate_number": "1180301010019",
+      "company_name": "オーエスジー株式会社",
+      "municipality_code": "23207",
+      "prefecture": "愛知県",
+      "city": "豊川市"
+    },
+    {
+      "corporate_number": "1190001008733",
+      "company_name": "株式会社安永",
+      "municipality_code": "24216",
+      "prefecture": "三重県",
+      "city": "伊賀市"
+    },
+    {
+      "corporate_number": "1190001015556",
+      "company_name": "チヨダウーテ株式会社",
+      "municipality_code": "24202",
+      "prefecture": "三重県",
+      "city": "四日市市"
+    },
+    {
+      "corporate_number": "1200001017170",
+      "company_name": "セブン工業株式会社",
+      "municipality_code": "21211",
+      "prefecture": "岐阜県",
+      "city": "美濃加茂市"
+    },
+    {
+      "corporate_number": "1210001001082",
+      "company_name": "株式会社熊谷組",
+      "municipality_code": "18201",
+      "prefecture": "福井県",
+      "city": "福井市"
+    },
+    {
+      "corporate_number": "1220001012764",
+      "company_name": "小松マテーレ株式会社",
+      "municipality_code": "17211",
+      "prefecture": "石川県",
+      "city": "能美市"
+    },
+    {
+      "corporate_number": "1230001002236",
+      "company_name": "日医工株式会社",
+      "municipality_code": "16201",
+      "prefecture": "富山県",
+      "city": "富山市"
+    },
+    {
+      "corporate_number": "1240001028478",
+      "company_name": "中国塗料株式会社",
+      "municipality_code": "34211",
+      "prefecture": "広島県",
+      "city": "大竹市"
+    },
+    {
+      "corporate_number": "1250001002242",
+      "company_name": "株式会社リテールパートナーズ",
+      "municipality_code": "35206",
+      "prefecture": "山口県",
+      "city": "防府市"
+    },
+    {
+      "corporate_number": "1260001013156",
+      "company_name": "株式会社クラレ",
+      "municipality_code": "33202",
+      "prefecture": "岡山県",
+      "city": "倉敷市"
+    },
+    {
+      "corporate_number": "1260001018766",
+      "company_name": "株式会社ジェイ・イー・ティ",
+      "municipality_code": "33445",
+      "prefecture": "岡山県",
+      "city": "浅口郡里庄町"
+    },
+    {
+      "corporate_number": "1270001000483",
+      "company_name": "トミタ電機株式会社",
+      "municipality_code": "31201",
+      "prefecture": "鳥取県",
+      "city": "鳥取市"
+    },
+    {
+      "corporate_number": "1270001003263",
+      "company_name": "寿スピリッツ株式会社",
+      "municipality_code": "31202",
+      "prefecture": "鳥取県",
+      "city": "米子市"
+    },
+    {
+      "corporate_number": "1320001003869",
+      "company_name": "株式会社アメイズ",
+      "municipality_code": "44201",
+      "prefecture": "大分県",
+      "city": "大分市"
+    },
+    {
+      "corporate_number": "1380001005620",
+      "company_name": "ゼビオホールディングス株式会社",
+      "municipality_code": "07203",
+      "prefecture": "福島県",
+      "city": "郡山市"
+    },
+    {
+      "corporate_number": "1380001016535",
+      "company_name": "作山機械株式会社",
+      "municipality_code": "07546",
+      "prefecture": "福島県",
+      "city": "双葉郡双葉町"
+    },
+    {
+      "corporate_number": "2011601007777",
+      "company_name": "日本高純度化学株式会社",
+      "municipality_code": "13120",
+      "prefecture": "東京都",
+      "city": "練馬区"
+    },
+    {
+      "corporate_number": "2011801004789",
+      "company_name": "ミヨシ油脂株式会社",
+      "municipality_code": "13122",
+      "prefecture": "東京都",
+      "city": "葛飾区"
+    },
+    {
+      "corporate_number": "2012801000159",
+      "company_name": "株式会社いなげや",
+      "municipality_code": "13202",
+      "prefecture": "東京都",
+      "city": "立川市"
+    },
+    {
+      "corporate_number": "2013201003041",
+      "company_name": "スタンレー電気株式会社",
+      "municipality_code": "13110",
+      "prefecture": "東京都",
+      "city": "目黒区"
+    },
+    {
+      "corporate_number": "2013301000418",
+      "company_name": "朝日工業株式会社",
+      "municipality_code": "11383",
+      "prefecture": "埼玉県",
+      "city": "児玉郡神川町"
+    },
+    {
+      "corporate_number": "2021001006445",
+      "company_name": "日東化工株式会社",
+      "municipality_code": "14321",
+      "prefecture": "神奈川県",
+      "city": "高座郡寒川町"
+    },
+    {
+      "corporate_number": "2030001021115",
+      "company_name": "株式会社ツツミ",
+      "municipality_code": "11223",
+      "prefecture": "埼玉県",
+      "city": "蕨市"
+    },
+    {
+      "corporate_number": "2030001026675",
+      "company_name": "マザーサンヤチヨ・オートモーティブシステムズ株式会社",
+      "municipality_code": "11215",
+      "prefecture": "埼玉県",
+      "city": "狭山市"
+    },
+    {
+      "corporate_number": "2030001031015",
+      "company_name": "大成ラミックグループ株式会社",
+      "municipality_code": "11246",
+      "prefecture": "埼玉県",
+      "city": "白岡市"
+    },
+    {
+      "corporate_number": "2040001025619",
+      "company_name": "株式会社市進ホールディングス",
+      "municipality_code": "12203",
+      "prefecture": "千葉県",
+      "city": "市川市"
+    },
+    {
+      "corporate_number": "2040001036954",
+      "company_name": "マブチモーター株式会社",
+      "municipality_code": "12207",
+      "prefecture": "千葉県",
+      "city": "松戸市"
+    },
+    {
+      "corporate_number": "2040001071167",
+      "company_name": "キッコーマン株式会社",
+      "municipality_code": "12208",
+      "prefecture": "千葉県",
+      "city": "野田市"
+    },
+    {
+      "corporate_number": "2050001024009",
+      "company_name": "株式会社シンニッタン",
+      "municipality_code": "08214",
+      "prefecture": "茨城県",
+      "city": "高萩市"
+    },
+    {
+      "corporate_number": "2070001003514",
+      "company_name": "株式会社東和銀行",
+      "municipality_code": "10201",
+      "prefecture": "群馬県",
+      "city": "前橋市"
+    },
+    {
+      "corporate_number": "2080101012372",
+      "company_name": "日本プラスト株式会社",
+      "municipality_code": "22207",
+      "prefecture": "静岡県",
+      "city": "富士宮市"
+    },
+    {
+      "corporate_number": "2080101012975",
+      "company_name": "株式会社エム・オー・エー基金",
+      "municipality_code": "22205",
+      "prefecture": "静岡県",
+      "city": "熱海市"
+    },
+    {
+      "corporate_number": "2080401016040",
+      "company_name": "ヤマハ発動機株式会社",
+      "municipality_code": "22211",
+      "prefecture": "静岡県",
+      "city": "磐田市"
+    },
+    {
+      "corporate_number": "2090001008148",
+      "company_name": "株式会社トリケミカル研究所",
+      "municipality_code": "19212",
+      "prefecture": "山梨県",
+      "city": "上野原市"
+    },
+    {
+      "corporate_number": "2120001066027",
+      "company_name": "泉州電業株式会社",
+      "municipality_code": "27205",
+      "prefecture": "大阪府",
+      "city": "吹田市"
+    },
+    {
+      "corporate_number": "2120101034032",
+      "company_name": "モリ工業株式会社",
+      "municipality_code": "27216",
+      "prefecture": "大阪府",
+      "city": "河内長野市"
+    },
+    {
+      "corporate_number": "2120901019851",
+      "company_name": "阪急阪神ホールディングス株式会社",
+      "municipality_code": "27204",
+      "prefecture": "大阪府",
+      "city": "池田市"
+    },
+    {
+      "corporate_number": "2130001038818",
+      "company_name": "株式会社ニチダイ",
+      "municipality_code": "26211",
+      "prefecture": "京都府",
+      "city": "京田辺市"
+    },
+    {
+      "corporate_number": "2130001041813",
+      "company_name": "日東精工株式会社",
+      "municipality_code": "26203",
+      "prefecture": "京都府",
+      "city": "綾部市"
+    },
+    {
+      "corporate_number": "2150001014908",
+      "company_name": "株式会社ツバキ・ナカシマ",
+      "municipality_code": "29211",
+      "prefecture": "奈良県",
+      "city": "葛城市"
+    },
+    {
+      "corporate_number": "2170001005748",
+      "company_name": "株式会社タカショー",
+      "municipality_code": "30202",
+      "prefecture": "和歌山県",
+      "city": "海南市"
+    },
+    {
+      "corporate_number": "2180001074585",
+      "company_name": "東洋電機株式会社",
+      "municipality_code": "23206",
+      "prefecture": "愛知県",
+      "city": "春日井市"
+    },
+    {
+      "corporate_number": "2180301013169",
+      "company_name": "株式会社東祥",
+      "municipality_code": "23212",
+      "prefecture": "愛知県",
+      "city": "安城市"
+    },
+    {
+      "corporate_number": "2180301014324",
+      "company_name": "トヨタ紡織株式会社",
+      "municipality_code": "23210",
+      "prefecture": "愛知県",
+      "city": "刈谷市"
+    },
+    {
+      "corporate_number": "2190001006257",
+      "company_name": "ＩＣＤＡホールディングス株式会社",
+      "municipality_code": "24207",
+      "prefecture": "三重県",
+      "city": "鈴鹿市"
+    },
+    {
+      "corporate_number": "2190001015191",
+      "company_name": "ジャパンマテリアル株式会社",
+      "municipality_code": "24341",
+      "prefecture": "三重県",
+      "city": "三重郡菰野町"
+    },
+    {
+      "corporate_number": "2200001011461",
+      "company_name": "株式会社文溪堂",
+      "municipality_code": "21209",
+      "prefecture": "岐阜県",
+      "city": "羽島市"
+    },
+    {
+      "corporate_number": "2220001008794",
+      "company_name": "ニッコー株式会社",
+      "municipality_code": "17210",
+      "prefecture": "石川県",
+      "city": "白山市"
+    },
+    {
+      "corporate_number": "2230001010080",
+      "company_name": "三協立山株式会社",
+      "municipality_code": "16202",
+      "prefecture": "富山県",
+      "city": "高岡市"
+    },
+    {
+      "corporate_number": "2250001002992",
+      "company_name": "ＵＢＥ株式会社",
+      "municipality_code": "35202",
+      "prefecture": "山口県",
+      "city": "宇部市"
+    },
+    {
+      "corporate_number": "2290001038257",
+      "company_name": "協立エアテック株式会社",
+      "municipality_code": "40342",
+      "prefecture": "福岡県",
+      "city": "糟屋郡篠栗町"
+    },
+    {
+      "corporate_number": "2290001045328",
+      "company_name": "株式会社麻生",
+      "municipality_code": "40205",
+      "prefecture": "福岡県",
+      "city": "飯塚市"
+    },
+    {
+      "corporate_number": "2340001011885",
+      "company_name": "株式会社マルマエ",
+      "municipality_code": "46208",
+      "prefecture": "鹿児島県",
+      "city": "出水市"
+    },
+    {
+      "corporate_number": "2360001029471",
+      "company_name": "株式会社おきなわフィナンシャルグループ",
+      "municipality_code": "47201",
+      "prefecture": "沖縄県",
+      "city": "那覇市"
+    },
+    {
+      "corporate_number": "2440001001001",
+      "company_name": "株式会社ジャックス",
+      "municipality_code": "01202",
+      "prefecture": "北海道",
+      "city": "函館市"
+    },
+    {
+      "corporate_number": "2470001007268",
+      "company_name": "大倉工業株式会社",
+      "municipality_code": "37202",
+      "prefecture": "香川県",
+      "city": "丸亀市"
+    },
+    {
+      "corporate_number": "2490001001698",
+      "company_name": "ニッポン高度紙工業株式会社",
+      "municipality_code": "39201",
+      "prefecture": "高知県",
+      "city": "高知市"
+    },
+    {
+      "corporate_number": "3010001032014",
+      "company_name": "株式会社リケンＮＰＲ新潟",
+      "municipality_code": "15205",
+      "prefecture": "新潟県",
+      "city": "柏崎市"
+    },
+    {
+      "corporate_number": "3011601003833",
+      "company_name": "太陽ホールディングス株式会社",
+      "municipality_code": "11342",
+      "prefecture": "埼玉県",
+      "city": "比企郡嵐山町"
+    },
+    {
+      "corporate_number": "3012801002666",
+      "company_name": "ワイエイシイホールディングス株式会社",
+      "municipality_code": "13207",
+      "prefecture": "東京都",
+      "city": "昭島市"
+    },
+    {
+      "corporate_number": "3012801002889",
+      "company_name": "ヤマハロボティクス株式会社",
+      "municipality_code": "13223",
+      "prefecture": "東京都",
+      "city": "武蔵村山市"
+    },
+    {
+      "corporate_number": "3013401001100",
+      "company_name": "国際計測器株式会社",
+      "municipality_code": "13224",
+      "prefecture": "東京都",
+      "city": "多摩市"
+    },
+    {
+      "corporate_number": "3021001027639",
+      "company_name": "株式会社メイコー",
+      "municipality_code": "14218",
+      "prefecture": "神奈川県",
+      "city": "綾瀬市"
+    },
+    {
+      "corporate_number": "3021001037076",
+      "company_name": "日産車体株式会社",
+      "municipality_code": "14203",
+      "prefecture": "神奈川県",
+      "city": "平塚市"
+    },
+    {
+      "corporate_number": "3030001060211",
+      "company_name": "ケイアイスター不動産株式会社",
+      "municipality_code": "11211",
+      "prefecture": "埼玉県",
+      "city": "本庄市"
+    },
+    {
+      "corporate_number": "3040001029379",
+      "company_name": "株式会社オリエンタルランド",
+      "municipality_code": "12227",
+      "prefecture": "千葉県",
+      "city": "浦安市"
+    },
+    {
+      "corporate_number": "3080001014336",
+      "company_name": "特種東海製紙株式会社",
+      "municipality_code": "22209",
+      "prefecture": "静岡県",
+      "city": "島田市"
+    },
+    {
+      "corporate_number": "3080101001770",
+      "company_name": "株式会社マキヤ",
+      "municipality_code": "22210",
+      "prefecture": "静岡県",
+      "city": "富士市"
+    },
+    {
+      "corporate_number": "3090001002315",
+      "company_name": "株式会社山梨中央銀行",
+      "municipality_code": "19201",
+      "prefecture": "山梨県",
+      "city": "甲府市"
+    },
+    {
+      "corporate_number": "3090001010053",
+      "company_name": "ファナック株式会社",
+      "municipality_code": "19424",
+      "prefecture": "山梨県",
+      "city": "南都留郡忍野村"
+    },
+    {
+      "corporate_number": "3110001014316",
+      "company_name": "株式会社スノーピーク",
+      "municipality_code": "15204",
+      "prefecture": "新潟県",
+      "city": "三条市"
+    },
+    {
+      "corporate_number": "3110001023135",
+      "company_name": "日本精機株式会社",
+      "municipality_code": "15202",
+      "prefecture": "新潟県",
+      "city": "長岡市"
+    },
+    {
+      "corporate_number": "3120901029247",
+      "company_name": "株式会社イーディーピー",
+      "municipality_code": "27203",
+      "prefecture": "大阪府",
+      "city": "豊中市"
+    },
+    {
+      "corporate_number": "3130001030352",
+      "company_name": "株式会社ロジスネクスト",
+      "municipality_code": "26209",
+      "prefecture": "京都府",
+      "city": "長岡京市"
+    },
+    {
+      "corporate_number": "3140001036976",
+      "company_name": "株式会社ジャパンエンジンコーポレーション",
+      "municipality_code": "28203",
+      "prefecture": "兵庫県",
+      "city": "明石市"
+    },
+    {
+      "corporate_number": "3140001039376",
+      "company_name": "株式会社ＴＥＩＫＯＫＵ",
+      "municipality_code": "28229",
+      "prefecture": "兵庫県",
+      "city": "たつの市"
+    },
+    {
+      "corporate_number": "3140001055984",
+      "company_name": "株式会社但馬銀行",
+      "municipality_code": "28209",
+      "prefecture": "兵庫県",
+      "city": "豊岡市"
+    },
+    {
+      "corporate_number": "3160001008726",
+      "company_name": "株式会社平和堂",
+      "municipality_code": "25202",
+      "prefecture": "滋賀県",
+      "city": "彦根市"
+    },
+    {
+      "corporate_number": "3180001094608",
+      "company_name": "株式会社ユー・エス・エス",
+      "municipality_code": "23222",
+      "prefecture": "愛知県",
+      "city": "東海市"
+    },
+    {
+      "corporate_number": "3180301008069",
+      "company_name": "株式会社サーラコーポレーション",
+      "municipality_code": "23201",
+      "prefecture": "愛知県",
+      "city": "豊橋市"
+    },
+    {
+      "corporate_number": "3190001003559",
+      "company_name": "三重交通グループホールディングス株式会社",
+      "municipality_code": "24201",
+      "prefecture": "三重県",
+      "city": "津市"
+    },
+    {
+      "corporate_number": "3200001013795",
+      "company_name": "セイノーホールディングス株式会社",
+      "municipality_code": "21202",
+      "prefecture": "岐阜県",
+      "city": "大垣市"
+    },
+    {
+      "corporate_number": "3200001014926",
+      "company_name": "未来工業株式会社",
+      "municipality_code": "21382",
+      "prefecture": "岐阜県",
+      "city": "安八郡輪之内町"
+    },
+    {
+      "corporate_number": "3220001004330",
+      "company_name": "津田駒工業株式会社",
+      "municipality_code": "17201",
+      "prefecture": "石川県",
+      "city": "金沢市"
+    },
+    {
+      "corporate_number": "3230001008974",
+      "company_name": "株式会社ゴールドウイン",
+      "municipality_code": "16209",
+      "prefecture": "富山県",
+      "city": "小矢部市"
+    },
+    {
+      "corporate_number": "3230001012407",
+      "company_name": "株式会社ＭＥＲＦ",
+      "municipality_code": "16211",
+      "prefecture": "富山県",
+      "city": "射水市"
+    },
+    {
+      "corporate_number": "3240001036223",
+      "company_name": "マツダ株式会社",
+      "municipality_code": "34302",
+      "prefecture": "広島県",
+      "city": "安芸郡府中町"
+    },
+    {
+      "corporate_number": "3290001043990",
+      "company_name": "オーケー食品工業株式会社",
+      "municipality_code": "40228",
+      "prefecture": "福岡県",
+      "city": "朝倉市"
+    },
+    {
+      "corporate_number": "3380001027299",
+      "company_name": "アレンザホールディングス株式会社",
+      "municipality_code": "07201",
+      "prefecture": "福島県",
+      "city": "福島市"
+    },
+    {
+      "corporate_number": "3420001005928",
+      "company_name": "株式会社サンデー",
+      "municipality_code": "02203",
+      "prefecture": "青森県",
+      "city": "八戸市"
+    },
+    {
+      "corporate_number": "3470001000263",
+      "company_name": "アオイ電子株式会社",
+      "municipality_code": "37201",
+      "prefecture": "香川県",
+      "city": "高松市"
+    },
+    {
+      "corporate_number": "4010001147620",
+      "company_name": "デクセリアルズ株式会社",
+      "municipality_code": "09216",
+      "prefecture": "栃木県",
+      "city": "下野市"
+    },
+    {
+      "corporate_number": "4010001157909",
+      "company_name": "Ｋ＆Ｏエナジーグループ株式会社",
+      "municipality_code": "12210",
+      "prefecture": "千葉県",
+      "city": "茂原市"
+    },
+    {
+      "corporate_number": "4010401099544",
+      "company_name": "株式会社エルテス",
+      "municipality_code": "03321",
+      "prefecture": "岩手県",
+      "city": "紫波郡紫波町"
+    },
+    {
+      "corporate_number": "4021001026648",
+      "company_name": "アツギ株式会社",
+      "municipality_code": "14215",
+      "prefecture": "神奈川県",
+      "city": "海老名市"
+    },
+    {
+      "corporate_number": "4090001009986",
+      "company_name": "富士急行株式会社",
+      "municipality_code": "19202",
+      "prefecture": "山梨県",
+      "city": "富士吉田市"
+    },
+    {
+      "corporate_number": "4090001011240",
+      "company_name": "リバーエレテック株式会社",
+      "municipality_code": "19207",
+      "prefecture": "山梨県",
+      "city": "韮崎市"
+    },
+    {
+      "corporate_number": "4100001004085",
+      "company_name": "株式会社サンクゼール",
+      "municipality_code": "20590",
+      "prefecture": "長野県",
+      "city": "上水内郡飯綱町"
+    },
+    {
+      "corporate_number": "4100001014423",
+      "company_name": "サンリン株式会社",
+      "municipality_code": "20450",
+      "prefecture": "長野県",
+      "city": "東筑摩郡山形村"
+    },
+    {
+      "corporate_number": "4100001022855",
+      "company_name": "綿半ホールディングス株式会社",
+      "municipality_code": "20205",
+      "prefecture": "長野県",
+      "city": "飯田市"
+    },
+    {
+      "corporate_number": "4120001077410",
+      "company_name": "広栄化学株式会社",
+      "municipality_code": "12229",
+      "prefecture": "千葉県",
+      "city": "袖ケ浦市"
+    },
+    {
+      "corporate_number": "4122001020003",
+      "company_name": "ホシデン株式会社",
+      "municipality_code": "27212",
+      "prefecture": "大阪府",
+      "city": "八尾市"
+    },
+    {
+      "corporate_number": "4140001058111",
+      "company_name": "株式会社ノバック",
+      "municipality_code": "28201",
+      "prefecture": "兵庫県",
+      "city": "姫路市"
+    },
+    {
+      "corporate_number": "4180001082132",
+      "company_name": "株式会社壱番屋",
+      "municipality_code": "23203",
+      "prefecture": "愛知県",
+      "city": "一宮市"
+    },
+    {
+      "corporate_number": "4180001088187",
+      "company_name": "石塚硝子株式会社",
+      "municipality_code": "23228",
+      "prefecture": "愛知県",
+      "city": "岩倉市"
+    },
+    {
+      "corporate_number": "4180301011063",
+      "company_name": "株式会社ジャパン・ティッシュエンジニアリング",
+      "municipality_code": "23214",
+      "prefecture": "愛知県",
+      "city": "蒲郡市"
+    },
+    {
+      "corporate_number": "4240001027972",
+      "company_name": "株式会社ウッドワン",
+      "municipality_code": "34213",
+      "prefecture": "広島県",
+      "city": "廿日市市"
+    },
+    {
+      "corporate_number": "4240001034184",
+      "company_name": "株式会社北川鉄工所",
+      "municipality_code": "34208",
+      "prefecture": "広島県",
+      "city": "府中市"
+    },
+    {
+      "corporate_number": "4240001040001",
+      "company_name": "株式会社やまみ",
+      "municipality_code": "34204",
+      "prefecture": "広島県",
+      "city": "三原市"
+    },
+    {
+      "corporate_number": "4500001011652",
+      "company_name": "四国ガス株式会社",
+      "municipality_code": "38202",
+      "prefecture": "愛媛県",
+      "city": "今治市"
+    },
+    {
+      "corporate_number": "5012701003630",
+      "company_name": "グローブライド株式会社",
+      "municipality_code": "13222",
+      "prefecture": "東京都",
+      "city": "東久留米市"
+    },
+    {
+      "corporate_number": "5012801003522",
+      "company_name": "株式会社テセック",
+      "municipality_code": "13220",
+      "prefecture": "東京都",
+      "city": "東大和市"
+    },
+    {
+      "corporate_number": "5020001007855",
+      "company_name": "株式会社ニフコ",
+      "municipality_code": "14201",
+      "prefecture": "神奈川県",
+      "city": "横須賀市"
+    },
+    {
+      "corporate_number": "5021001007242",
+      "company_name": "株式会社アルバック",
+      "municipality_code": "14207",
+      "prefecture": "神奈川県",
+      "city": "茅ヶ崎市"
+    },
+    {
+      "corporate_number": "5030001051126",
+      "company_name": "株式会社篠崎屋",
+      "municipality_code": "11214",
+      "prefecture": "埼玉県",
+      "city": "春日部市"
+    },
+    {
+      "corporate_number": "5030001071058",
+      "company_name": "株式会社マミーマートホールディングス",
+      "municipality_code": "11212",
+      "prefecture": "埼玉県",
+      "city": "東松山市"
+    },
+    {
+      "corporate_number": "5100001010883",
+      "company_name": "株式会社ミマキエンジニアリング",
+      "municipality_code": "20219",
+      "prefecture": "長野県",
+      "city": "東御市"
+    },
+    {
+      "corporate_number": "5120101046413",
+      "company_name": "株式会社ジェイテクトプレシジョンベアリング",
+      "municipality_code": "27219",
+      "prefecture": "大阪府",
+      "city": "和泉市"
+    },
+    {
+      "corporate_number": "5122001015687",
+      "company_name": "株式会社中北製作所",
+      "municipality_code": "27218",
+      "prefecture": "大阪府",
+      "city": "大東市"
+    },
+    {
+      "corporate_number": "5122001016280",
+      "company_name": "株式会社トーアミ",
+      "municipality_code": "27229",
+      "prefecture": "大阪府",
+      "city": "四條畷市"
+    },
+    {
+      "corporate_number": "5140001070263",
+      "company_name": "古野電気株式会社",
+      "municipality_code": "28204",
+      "prefecture": "兵庫県",
+      "city": "西宮市"
+    },
+    {
+      "corporate_number": "5180001075845",
+      "company_name": "佐藤食品工業株式会社",
+      "municipality_code": "23219",
+      "prefecture": "愛知県",
+      "city": "小牧市"
+    },
+    {
+      "corporate_number": "5180001087444",
+      "company_name": "サン電子株式会社",
+      "municipality_code": "23217",
+      "prefecture": "愛知県",
+      "city": "江南市"
+    },
+    {
+      "corporate_number": "5190001014604",
+      "company_name": "カネソウ株式会社",
+      "municipality_code": "24343",
+      "prefecture": "三重県",
+      "city": "三重郡朝日町"
+    },
+    {
+      "corporate_number": "5200001023784",
+      "company_name": "株式会社バローホールディングス",
+      "municipality_code": "21210",
+      "prefecture": "岐阜県",
+      "city": "恵那市"
+    },
+    {
+      "corporate_number": "5230001008725",
+      "company_name": "三光合成株式会社",
+      "municipality_code": "16210",
+      "prefecture": "富山県",
+      "city": "南砺市"
+    },
+    {
+      "corporate_number": "5280001005032",
+      "company_name": "株式会社ジュンテンドー",
+      "municipality_code": "32204",
+      "prefecture": "島根県",
+      "city": "益田市"
+    },
+    {
+      "corporate_number": "5290001050416",
+      "company_name": "丸東産業株式会社",
+      "municipality_code": "40216",
+      "prefecture": "福岡県",
+      "city": "小郡市"
+    },
+    {
+      "corporate_number": "5300001000526",
+      "company_name": "株式会社戸上電機製作所",
+      "municipality_code": "41201",
+      "prefecture": "佐賀県",
+      "city": "佐賀市"
+    },
+    {
+      "corporate_number": "5310001001011",
+      "company_name": "株式会社リンガーハット",
+      "municipality_code": "42201",
+      "prefecture": "長崎県",
+      "city": "長崎市"
+    },
+    {
+      "corporate_number": "5380001013644",
+      "company_name": "株式会社ハニーズホールディングス",
+      "municipality_code": "07204",
+      "prefecture": "福島県",
+      "city": "いわき市"
+    },
+    {
+      "corporate_number": "5390001008172",
+      "company_name": "ヒューマン・メタボローム・テクノロジーズ株式会社",
+      "municipality_code": "06203",
+      "prefecture": "山形県",
+      "city": "鶴岡市"
+    },
+    {
+      "corporate_number": "5410001001901",
+      "company_name": "イオン東北株式会社",
+      "municipality_code": "05201",
+      "prefecture": "秋田県",
+      "city": "秋田市"
+    },
+    {
+      "corporate_number": "5480001000070",
+      "company_name": "株式会社阿波銀行",
+      "municipality_code": "36201",
+      "prefecture": "徳島県",
+      "city": "徳島市"
+    },
+    {
+      "corporate_number": "5480001006794",
+      "company_name": "日亜化学工業株式会社",
+      "municipality_code": "36204",
+      "prefecture": "徳島県",
+      "city": "阿南市"
+    },
+    {
+      "corporate_number": "5500001015561",
+      "company_name": "株式会社ヨンキュウ",
+      "municipality_code": "38203",
+      "prefecture": "愛媛県",
+      "city": "宇和島市"
+    },
+    {
+      "corporate_number": "6010001097087",
+      "company_name": "日本スキー場開発株式会社",
+      "municipality_code": "20485",
+      "prefecture": "長野県",
+      "city": "北安曇郡白馬村"
+    },
+    {
+      "corporate_number": "6011001045853",
+      "company_name": "三櫻工業株式会社",
+      "municipality_code": "08204",
+      "prefecture": "茨城県",
+      "city": "古河市"
+    },
+    {
+      "corporate_number": "6012401007567",
+      "company_name": "株式会社共和電業",
+      "municipality_code": "13208",
+      "prefecture": "東京都",
+      "city": "調布市"
+    },
+    {
+      "corporate_number": "6021001028329",
+      "company_name": "東京コスモス電機株式会社",
+      "municipality_code": "14216",
+      "prefecture": "神奈川県",
+      "city": "座間市"
+    },
+    {
+      "corporate_number": "6030001086906",
+      "company_name": "ジェコー株式会社",
+      "municipality_code": "11206",
+      "prefecture": "埼玉県",
+      "city": "行田市"
+    },
+    {
+      "corporate_number": "6040001019014",
+      "company_name": "ユアサ・フナショク株式会社",
+      "municipality_code": "12204",
+      "prefecture": "千葉県",
+      "city": "船橋市"
+    },
+    {
+      "corporate_number": "6050001041264",
+      "company_name": "ＡＩメカテック株式会社",
+      "municipality_code": "08208",
+      "prefecture": "茨城県",
+      "city": "龍ケ崎市"
+    },
+    {
+      "corporate_number": "6060001009351",
+      "company_name": "仙波糖化工業株式会社",
+      "municipality_code": "09209",
+      "prefecture": "栃木県",
+      "city": "真岡市"
+    },
+    {
+      "corporate_number": "6100001021418",
+      "company_name": "株式会社ヤマウラ",
+      "municipality_code": "20210",
+      "prefecture": "長野県",
+      "city": "駒ヶ根市"
+    },
+    {
+      "corporate_number": "6130001033352",
+      "company_name": "株式会社京写",
+      "municipality_code": "26322",
+      "prefecture": "京都府",
+      "city": "久世郡久御山町"
+    },
+    {
+      "corporate_number": "6140001000905",
+      "company_name": "ＪＣＲファーマ株式会社",
+      "municipality_code": "28206",
+      "prefecture": "兵庫県",
+      "city": "芦屋市"
+    },
+    {
+      "corporate_number": "6140001044373",
+      "company_name": "住友精化株式会社",
+      "municipality_code": "28382",
+      "prefecture": "兵庫県",
+      "city": "加古郡播磨町"
+    },
+    {
+      "corporate_number": "6140001078660",
+      "company_name": "東リ株式会社",
+      "municipality_code": "28207",
+      "prefecture": "兵庫県",
+      "city": "伊丹市"
+    },
+    {
+      "corporate_number": "6280001000230",
+      "company_name": "株式会社山陰合同銀行",
+      "municipality_code": "32201",
+      "prefecture": "島根県",
+      "city": "松江市"
+    },
+    {
+      "corporate_number": "6290001049168",
+      "company_name": "株式会社筑邦銀行",
+      "municipality_code": "40203",
+      "prefecture": "福岡県",
+      "city": "久留米市"
+    },
+    {
+      "corporate_number": "6370301001357",
+      "company_name": "株式会社山大",
+      "municipality_code": "04202",
+      "prefecture": "宮城県",
+      "city": "石巻市"
+    },
+    {
+      "corporate_number": "6390001011877",
+      "company_name": "日東ベスト株式会社",
+      "municipality_code": "06206",
+      "prefecture": "山形県",
+      "city": "寒河江市"
+    },
+    {
+      "corporate_number": "6460101000896",
+      "company_name": "株式会社ダイイチ",
+      "municipality_code": "01207",
+      "prefecture": "北海道",
+      "city": "帯広市"
+    },
+    {
+      "corporate_number": "7010701022392",
+      "company_name": "マミヤ・オーピー株式会社",
+      "municipality_code": "11209",
+      "prefecture": "埼玉県",
+      "city": "飯能市"
+    },
+    {
+      "corporate_number": "7021001020895",
+      "company_name": "株式会社アマダ",
+      "municipality_code": "14214",
+      "prefecture": "神奈川県",
+      "city": "伊勢原市"
+    },
+    {
+      "corporate_number": "7030001090700",
+      "company_name": "キヤノン電子株式会社",
+      "municipality_code": "11207",
+      "prefecture": "埼玉県",
+      "city": "秩父市"
+    },
+    {
+      "corporate_number": "7070001009787",
+      "company_name": "株式会社岡本工作機械製作所",
+      "municipality_code": "10211",
+      "prefecture": "群馬県",
+      "city": "安中市"
+    },
+    {
+      "corporate_number": "7100001008315",
+      "company_name": "日精エー・エス・ビー機械株式会社",
+      "municipality_code": "20208",
+      "prefecture": "長野県",
+      "city": "小諸市"
+    },
+    {
+      "corporate_number": "7180001020428",
+      "company_name": "名古屋電機工業株式会社",
+      "municipality_code": "23237",
+      "prefecture": "愛知県",
+      "city": "あま市"
+    },
+    {
+      "corporate_number": "7180001092285",
+      "company_name": "ユタカフーズ株式会社",
+      "municipality_code": "23447",
+      "prefecture": "愛知県",
+      "city": "知多郡武豊町"
+    },
+    {
+      "corporate_number": "7180001093548",
+      "company_name": "中部国際空港株式会社",
+      "municipality_code": "23216",
+      "prefecture": "愛知県",
+      "city": "常滑市"
+    },
+    {
+      "corporate_number": "7200001010392",
+      "company_name": "レシップホールディングス株式会社",
+      "municipality_code": "21218",
+      "prefecture": "岐阜県",
+      "city": "本巣市"
+    },
+    {
+      "corporate_number": "7300001006281",
+      "company_name": "久光製薬株式会社",
+      "municipality_code": "41203",
+      "prefecture": "佐賀県",
+      "city": "鳥栖市"
+    },
+    {
+      "corporate_number": "7330001010363",
+      "company_name": "株式会社Ｌｉｂ　Ｗｏｒｋ",
+      "municipality_code": "43208",
+      "prefecture": "熊本県",
+      "city": "山鹿市"
+    },
+    {
+      "corporate_number": "7350001006608",
+      "company_name": "旭有機材株式会社",
+      "municipality_code": "45203",
+      "prefecture": "宮崎県",
+      "city": "延岡市"
+    },
+    {
+      "corporate_number": "7400001000423",
+      "company_name": "株式会社岩手銀行",
+      "municipality_code": "03201",
+      "prefecture": "岩手県",
+      "city": "盛岡市"
+    },
+    {
+      "corporate_number": "8010001034831",
+      "company_name": "東邦アセチレン株式会社",
+      "municipality_code": "04209",
+      "prefecture": "宮城県",
+      "city": "多賀城市"
+    },
+    {
+      "corporate_number": "8012701009955",
+      "company_name": "第一屋製パン株式会社",
+      "municipality_code": "13211",
+      "prefecture": "東京都",
+      "city": "小平市"
+    },
+    {
+      "corporate_number": "8030001006457",
+      "company_name": "株式会社リケンＮＰＲプレシジョン",
+      "municipality_code": "09364",
+      "prefecture": "栃木県",
+      "city": "下都賀郡野木町"
+    },
+    {
+      "corporate_number": "8030001033121",
+      "company_name": "株式会社ワコム",
+      "municipality_code": "11210",
+      "prefecture": "埼玉県",
+      "city": "加須市"
+    },
+    {
+      "corporate_number": "8030001044928",
+      "company_name": "テイ・エステック株式会社",
+      "municipality_code": "11227",
+      "prefecture": "埼玉県",
+      "city": "朝霞市"
+    },
+    {
+      "corporate_number": "8030001065552",
+      "company_name": "株式会社サイゼリヤ",
+      "municipality_code": "11243",
+      "prefecture": "埼玉県",
+      "city": "吉川市"
+    },
+    {
+      "corporate_number": "8080401017124",
+      "company_name": "遠州トラック株式会社",
+      "municipality_code": "22216",
+      "prefecture": "静岡県",
+      "city": "袋井市"
+    },
+    {
+      "corporate_number": "8100001015608",
+      "company_name": "株式会社サンコー",
+      "municipality_code": "20215",
+      "prefecture": "長野県",
+      "city": "塩尻市"
+    },
+    {
+      "corporate_number": "8120001088461",
+      "company_name": "不二製油株式会社",
+      "municipality_code": "27213",
+      "prefecture": "大阪府",
+      "city": "泉佐野市"
+    },
+    {
+      "corporate_number": "8120101038845",
+      "company_name": "株式会社ヨータイ",
+      "municipality_code": "27208",
+      "prefecture": "大阪府",
+      "city": "貝塚市"
+    },
+    {
+      "corporate_number": "8130001040495",
+      "company_name": "金下建設株式会社",
+      "municipality_code": "26205",
+      "prefecture": "京都府",
+      "city": "宮津市"
+    },
+    {
+      "corporate_number": "8180001049706",
+      "company_name": "朝日インテック株式会社",
+      "municipality_code": "23204",
+      "prefecture": "愛知県",
+      "city": "瀬戸市"
+    },
+    {
+      "corporate_number": "8180001081246",
+      "company_name": "日本デコラックス株式会社",
+      "municipality_code": "23362",
+      "prefecture": "愛知県",
+      "city": "丹羽郡扶桑町"
+    },
+    {
+      "corporate_number": "8200001007025",
+      "company_name": "ムトー精工株式会社",
+      "municipality_code": "21213",
+      "prefecture": "岐阜県",
+      "city": "各務原市"
+    },
+    {
+      "corporate_number": "8480001003475",
+      "company_name": "ニホンフラッシュ株式会社",
+      "municipality_code": "36203",
+      "prefecture": "徳島県",
+      "city": "小松島市"
+    },
+    {
+      "corporate_number": "9070001022508",
+      "company_name": "澤藤電機株式会社",
+      "municipality_code": "10205",
+      "prefecture": "群馬県",
+      "city": "太田市"
+    },
+    {
+      "corporate_number": "9090001011376",
+      "company_name": "株式会社オキサイド",
+      "municipality_code": "19209",
+      "prefecture": "山梨県",
+      "city": "北杜市"
+    },
+    {
+      "corporate_number": "9150001013309",
+      "company_name": "株式会社ヒラノテクシード",
+      "municipality_code": "29427",
+      "prefecture": "奈良県",
+      "city": "北葛城郡河合町"
+    },
+    {
+      "corporate_number": "9240001038924",
+      "company_name": "内海造船株式会社",
+      "municipality_code": "34205",
+      "prefecture": "広島県",
+      "city": "尾道市"
+    },
+    {
+      "corporate_number": "9250001000684",
+      "company_name": "株式会社ファーストリテイリング",
+      "municipality_code": "35203",
+      "prefecture": "山口県",
+      "city": "山口市"
+    },
+    {
+      "corporate_number": "9290001003221",
+      "company_name": "昭和鉄工株式会社",
+      "municipality_code": "40341",
+      "prefecture": "福岡県",
+      "city": "糟屋郡宇美町"
+    },
+    {
+      "corporate_number": "9350001008222",
+      "company_name": "株式会社ハンズマン",
+      "municipality_code": "45202",
+      "prefecture": "宮崎県",
+      "city": "都城市"
+    }
+  ]
+}

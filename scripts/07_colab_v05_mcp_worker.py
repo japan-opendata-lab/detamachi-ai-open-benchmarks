@@ -45,7 +45,7 @@ APPROVED_SPDX = {"Apache-2.0", "MIT"}
 MAX_TOOL_TURNS = 5
 SMOKE_TASK_IDS = ("V05_T1_01", "V05_T2_01", "V05_T3_01", "V05_T4_01")
 
-ALL_MODELS = [
+BASE_9_MODELS = [
     "qwen2.5-coder:1.5b",
     "qwen3:1.7b",
     "qwen2.5:7b",
@@ -56,6 +56,17 @@ ALL_MODELS = [
     "qwen3:14b",
     "qwen3:32b",
 ]
+
+EXT_6_MODELS = [
+    "gpt-oss:20b",
+    "mistral-small3.2:24b",
+    "granite4:32b-a9b-h",
+    "deepseek-r1:8b-0528-qwen3-q4_K_M",
+    "olmo2:13b",
+    "hf.co/mmnga/llm-jp-3.1-13b-instruct4-gguf:Q4_K_M",
+]
+
+ALL_MODELS = BASE_9_MODELS + EXT_6_MODELS
 
 SYSTEM_PROMPT_BEFORE = (
     "あなたは日本の公的統計（全国1,741市区町村・50指標）を厳密に分析するAIです。"
@@ -80,21 +91,27 @@ def safe_filename(model_name: str) -> str:
 
 
 def resolve_tag_candidates(model_name: str) -> set[str]:
-    cand = {model_name}
+    cand = {model_name, model_name.lower()}
     if ":" not in model_name.split("/")[-1]:
         cand.add(f"{model_name}:latest")
+        cand.add(f"{model_name.lower()}:latest")
     return cand
+
+
+def _tag_matches(candidate: Optional[str], cand_lower: set[str]) -> bool:
+    return bool(candidate) and candidate.lower() in cand_lower
 
 
 def detect_license(license_text: str) -> str:
     if not license_text:
         return "MISSING-Excluded"
-    head = " ".join(license_text[:1500].split())
-    if "Apache License" in head and ("2.0" in head or "Version 2.0" in head):
+    head = " ".join(license_text[:2000].split())
+    h = head.lower()
+    if ("apache license" in h and "2.0" in h) or "apache-2.0" in h:
         return "Apache-2.0"
-    if "MIT License" in head or "Permission is hereby granted, free of charge" in head:
+    if "mit license" in h or "permission is hereby granted, free of charge" in h:
         return "MIT"
-    if "Gemma Terms of Use" in head:
+    if "gemma terms of use" in h:
         return "Gemma-Terms-Excluded"
     return "OTHER-Excluded"
 
@@ -154,12 +171,12 @@ def query_gpu_telemetry() -> Dict[str, Optional[float]]:
 
 
 def query_ollama_ps(model_name: str) -> Dict[str, Any]:
-    cand_names = resolve_tag_candidates(model_name)
+    cand_lower = {c.lower() for c in resolve_tag_candidates(model_name)}
     try:
         with urllib.request.urlopen(f"{OLLAMA_BASE}/api/ps", timeout=5) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         for m in data.get("models", []):
-            if m.get("name") in cand_names or m.get("model") in cand_names:
+            if _tag_matches(m.get("name"), cand_lower) or _tag_matches(m.get("model"), cand_lower):
                 sz = int(m.get("size") or 0)
                 vram = int(m.get("size_vram") or 0)
                 pct = round(vram / sz * 100.0, 2) if sz > 0 else None
@@ -184,9 +201,9 @@ def get_ollama_version() -> str:
 def verify_and_inspect_model(model_name: str) -> Dict[str, Any]:
     with urllib.request.urlopen(f"{OLLAMA_BASE}/api/tags", timeout=10) as resp:
         tags = json.loads(resp.read().decode("utf-8")).get("models", [])
-    cand_names = resolve_tag_candidates(model_name)
+    cand_lower = {c.lower() for c in resolve_tag_candidates(model_name)}
     tag_match = next(
-        (m for m in tags if m.get("name") in cand_names or m.get("model") in cand_names),
+        (m for m in tags if _tag_matches(m.get("name"), cand_lower) or _tag_matches(m.get("model"), cand_lower)),
         None,
     )
     if tag_match is None:
@@ -280,28 +297,42 @@ def post_ollama_chat(
     model_name: str,
     messages: List[Dict[str, Any]],
     tools: Optional[List[Dict[str, Any]]] = None,
-    use_think_false: bool = True,
+    think_mode: str = "false",
     num_predict: int = 512,
     num_ctx: int = 16384,
-    timeout_sec: int = 90,
-) -> Tuple[Dict[str, Any], bool]:
-    """Ollama /api/chat へ1リクエスト送信し、think非対応時は自動で無効化して再試行する。"""
-    payload: Dict[str, Any] = {
-        "model": model_name,
-        "messages": messages,
-        "stream": False,
-        "options": {
-            "temperature": 0.0,
-            "seed": 42,
-            "num_predict": num_predict,
-            "num_ctx": num_ctx,
-        },
-        "keep_alive": "10m",
-    }
-    if tools:
-        payload["tools"] = tools
-    if use_think_false:
-        payload["think"] = False
+    timeout_sec: int = 120,
+) -> Tuple[Dict[str, Any], str]:
+    """Ollama /api/chat へ1リクエスト送信し、think_mode制御と自動フォールバックを行う。"""
+    eff_think = think_mode
+    eff_num_predict = num_predict
+    if eff_think == "true":
+        eff_num_predict = max(eff_num_predict, 2048)
+    elif eff_think == "low":
+        eff_num_predict = max(eff_num_predict, 1536)
+
+    def _build_payload(t_mode: str, n_pred: int) -> Dict[str, Any]:
+        body: Dict[str, Any] = {
+            "model": model_name,
+            "messages": messages,
+            "stream": False,
+            "options": {
+                "temperature": 0.0,
+                "seed": 42,
+                "num_predict": n_pred,
+                "num_ctx": num_ctx,
+            },
+            "keep_alive": "10m",
+        }
+        if tools:
+            body["tools"] = tools
+        if t_mode == "false":
+            body["think"] = False
+        elif t_mode == "true":
+            body["think"] = True
+        elif t_mode == "low":
+            body["think"] = "low"
+        # "auto" または "none" の場合は think パラメータを送らない
+        return body
 
     def _send(body: Dict[str, Any]) -> Dict[str, Any]:
         req = urllib.request.Request(
@@ -314,6 +345,7 @@ def post_ollama_chat(
             return json.loads(resp.read().decode("utf-8"))
 
     t0 = time.perf_counter()
+    payload = _build_payload(eff_think, eff_num_predict)
     try:
         res = _send(payload)
         return {
@@ -322,22 +354,28 @@ def post_ollama_chat(
             "resp": res,
             "error": "",
             "tools_unsupported": False,
-        }, use_think_false
+        }, eff_think
     except urllib.error.HTTPError as e:
         err_body = e.read().decode("utf-8", errors="replace")
         err_lower = err_body.lower()
-        if e.code == 400 and use_think_false and "think" in err_lower:
-            payload.pop("think", None)
+        if e.code == 400 and "think" in err_lower and eff_think in ("false", "true", "low"):
+            if eff_think == "false" and model_name.startswith("gpt-oss"):
+                retry_mode = "low"
+                retry_pred = max(eff_num_predict, 1536)
+            else:
+                retry_mode = "none"
+                retry_pred = eff_num_predict
+            retry_payload = _build_payload(retry_mode, retry_pred)
             t1 = time.perf_counter()
             try:
-                res = _send(payload)
+                res = _send(retry_payload)
                 return {
                     "ok": True,
                     "wall_sec": time.perf_counter() - t1,
                     "resp": res,
                     "error": "",
                     "tools_unsupported": False,
-                }, False
+                }, retry_mode
             except urllib.error.HTTPError as e2:
                 err_body2 = e2.read().decode("utf-8", errors="replace")
                 return {
@@ -346,7 +384,7 @@ def post_ollama_chat(
                     "resp": {},
                     "error": f"HTTP {e2.code}: {err_body2[:250]}",
                     "tools_unsupported": "does not support tools" in err_body2.lower(),
-                }, False
+                }, retry_mode
             except Exception as exc2:
                 return {
                     "ok": False,
@@ -354,14 +392,14 @@ def post_ollama_chat(
                     "resp": {},
                     "error": str(exc2),
                     "tools_unsupported": False,
-                }, False
+                }, retry_mode
         return {
             "ok": False,
             "wall_sec": time.perf_counter() - t0,
             "resp": {},
             "error": f"HTTP {e.code}: {err_body[:250]}",
             "tools_unsupported": e.code == 400 and "does not support tools" in err_lower,
-        }, use_think_false
+        }, eff_think
     except Exception as exc:
         return {
             "ok": False,
@@ -369,7 +407,7 @@ def post_ollama_chat(
             "resp": {},
             "error": str(exc),
             "tools_unsupported": False,
-        }, use_think_false
+        }, eff_think
 
 
 def parse_json_response(raw_text: str) -> Tuple[bool, bool, Optional[Dict[str, Any]]]:
@@ -383,7 +421,7 @@ def parse_json_response(raw_text: str) -> Tuple[bool, bool, Optional[Dict[str, A
     except Exception:
         pass
 
-    cleaned = re.sub(r"<think>.*?</think>", "", txt, flags=re.DOTALL).strip()
+    cleaned = re.sub(r"<think>[\s\S]*?</think>", "", txt, flags=re.IGNORECASE).strip()
     fence_m = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", cleaned, flags=re.DOTALL)
     if fence_m:
         try:
@@ -649,8 +687,9 @@ async def evaluate_after_task(
     ollama_tools: List[Dict[str, Any]],
     model_name: str,
     task: Dict[str, Any],
-    use_think_false: bool,
-) -> Tuple[Dict[str, Any], bool]:
+    think_mode: str,
+    num_predict: int,
+) -> Tuple[Dict[str, Any], str]:
     """After 条件: 実 MCP セッションを用いて最大 MAX_TOOL_TURNS ターンの対話推論を実行する。"""
     messages: List[Dict[str, Any]] = [
         {"role": "system", "content": SYSTEM_PROMPT_AFTER},
@@ -659,6 +698,7 @@ async def evaluate_after_task(
     total_wall = 0.0
     total_eval_tokens = 0
     total_prompt_tokens = 0
+    thinking_chars = 0
     tools_used: List[str] = []
     tool_calls_count = 0
     tool_calls_ok = 0
@@ -668,6 +708,7 @@ async def evaluate_after_task(
     last_err = ""
     tools_unsupported = False
     turns_used = 0
+    cur_think = think_mode
 
     for turn in range(1, MAX_TOOL_TURNS + 1):
         turns_used = turn
@@ -678,14 +719,14 @@ async def evaluate_after_task(
                 "content": "ツール呼び出し上限に達しました。これまでに取得した事実のみに基づき、最終JSON回答 `{\"answer\": ...}` のみを今すぐ出力してください。",
             })
 
-        res, use_think_false = post_ollama_chat(
+        res, cur_think = post_ollama_chat(
             model_name=model_name,
             messages=messages,
             tools=(ollama_tools if allow_tools else None),
-            use_think_false=use_think_false,
-            num_predict=512,
+            think_mode=cur_think,
+            num_predict=num_predict,
             num_ctx=16384,
-            timeout_sec=90,
+            timeout_sec=180 if cur_think in ("true", "low", "auto") else 120,
         )
         total_wall += float(res.get("wall_sec") or 0.0)
         if not res["ok"]:
@@ -700,6 +741,8 @@ async def evaluate_after_task(
         total_prompt_tokens += int(resp_body.get("prompt_eval_count") or 0)
         msg = resp_body.get("message") or {}
         content = msg.get("content") or ""
+        thinking_txt = msg.get("thinking") or ""
+        thinking_chars += len(thinking_txt)
         tcalls = msg.get("tool_calls") or []
         last_raw_text = content
 
@@ -765,30 +808,32 @@ async def evaluate_after_task(
         "tool_calls_ok": tool_calls_ok,
         "tool_schema_errors": tool_schema_errors,
         "tools_used": "|".join(tools_used),
+        "thinking_chars": thinking_chars,
         "raw_response_snippet": last_raw_text[:280].replace("\n", "\\n"),
         "api_error": last_err[:200],
         **scored,
-    }, use_think_false
+    }, cur_think
 
 
 def evaluate_before_task(
     model_name: str,
     task: Dict[str, Any],
-    use_think_false: bool,
-) -> Tuple[Dict[str, Any], bool]:
+    think_mode: str,
+    num_predict: int,
+) -> Tuple[Dict[str, Any], str]:
     """Before 条件: MCP ツール未接続で単一ターン推論を実行する。"""
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT_BEFORE},
         {"role": "user", "content": task["prompt"]},
     ]
-    res, use_think_false = post_ollama_chat(
+    res, cur_think = post_ollama_chat(
         model_name=model_name,
         messages=messages,
         tools=None,
-        use_think_false=use_think_false,
-        num_predict=512,
+        think_mode=think_mode,
+        num_predict=num_predict,
         num_ctx=16384,
-        timeout_sec=90,
+        timeout_sec=180 if think_mode in ("true", "low", "auto") else 120,
     )
     wall_sec = round(float(res.get("wall_sec") or 0.0), 3)
     if not res["ok"]:
@@ -806,13 +851,16 @@ def evaluate_before_task(
             "tool_calls_ok": 0,
             "tool_schema_errors": 0,
             "tools_used": "",
+            "thinking_chars": 0,
             "raw_response_snippet": "",
             "api_error": res["error"][:200],
             **scored,
-        }, use_think_false
+        }, cur_think
 
     resp_body = res["resp"]
-    content = (resp_body.get("message") or {}).get("content") or ""
+    msg = resp_body.get("message") or {}
+    content = msg.get("content") or ""
+    thinking_chars = len(msg.get("thinking") or "")
     strict_raw, json_valid, parsed = parse_json_response(content)
     scored = score_v05(task, parsed, True, "", tools_unsupported=False)
     return {
@@ -828,10 +876,11 @@ def evaluate_before_task(
         "tool_calls_ok": 0,
         "tool_schema_errors": 0,
         "tools_used": "",
+        "thinking_chars": thinking_chars,
         "raw_response_snippet": content[:280].replace("\n", "\\n"),
         "api_error": "",
         **scored,
-    }, use_think_false
+    }, cur_think
 
 
 def load_tasks(smoke: bool = False) -> List[Dict[str, Any]]:
@@ -864,6 +913,9 @@ async def run_model_async(
     run_id: int = 1,
     mode: str = "both",
     ckpt_override: Optional[Path] = None,
+    think_mode: str = "false",
+    num_predict: int = 512,
+    skip_pull_if_present: bool = False,
 ) -> None:
     META_DIR.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -887,7 +939,18 @@ async def run_model_async(
         print(f"[SKIP] run_id={run_id} {model_name} ({mode}): 対象タスクがチェックポイント済み", flush=True)
         return
 
-    pull_sec = pull_model(model_name)
+    need_pull = True
+    if skip_pull_if_present:
+        try:
+            with urllib.request.urlopen(f"{OLLAMA_BASE}/api/tags", timeout=5) as resp:
+                tags = json.loads(resp.read().decode("utf-8")).get("models", [])
+            cand_lower = {c.lower() for c in resolve_tag_candidates(model_name)}
+            if any(_tag_matches(m.get("name"), cand_lower) or _tag_matches(m.get("model"), cand_lower) for m in tags):
+                need_pull = False
+        except Exception:
+            need_pull = True
+
+    pull_sec = pull_model(model_name) if need_pull else 0.0
     meta = verify_and_inspect_model(model_name)
     meta["pull_wall_sec"] = pull_sec
     if not smoke:
@@ -895,21 +958,24 @@ async def run_model_async(
             json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
         )
     print(
-        f"[MODEL][run_id={run_id}][mode={mode}] {model_name} | SPDX={meta['license_spdx']} | Size={meta['model_size_gb']}GB | Pull={pull_sec}s",
+        f"[MODEL][run_id={run_id}][mode={mode}][think={think_mode}] {model_name} | SPDX={meta['license_spdx']} | Size={meta['model_size_gb']}GB | Pull={pull_sec}s",
         flush=True,
     )
 
-    use_think_false = True
+    eff_think = think_mode
     ps_info = {"ps_size_bytes": None, "ps_size_vram_bytes": None, "gpu_offload_pct": None}
     offload_verified = False
 
     def _record_row(cur_mode: str, task: Dict[str, Any], rec: Dict[str, Any], gpu_snap: Dict[str, Any]) -> None:
+        think_label = "think=false" if eff_think == "false" else (
+            "think=default_fallback" if eff_think == "none" else f"think={eff_think}"
+        )
         row = {
             "run_id": run_id,
             "benchmark_id": "V05",
             "model_name": model_name,
             "mode": cur_mode,
-            "mcp_enabled": mode == "after",
+            "mcp_enabled": cur_mode == "after",
             "license_spdx": meta["license_spdx"],
             "is_self_quantized": meta["is_self_quantized"],
             "model_size_gb": meta["model_size_gb"],
@@ -922,7 +988,9 @@ async def run_model_async(
             "expected_answer_str": "null" if task["expected_answer"] is None else str(task["expected_answer"]),
             "expected_tool": task["expected_tool"],
             "trap_subtype": task.get("trap_subtype", ""),
-            "think_param_mode": "think=false" if use_think_false else "think=default_fallback",
+            "think_param_mode": think_label,
+            "think_mode_requested": think_mode,
+            "think_mode_effective": eff_think,
             "vram_used_mib": gpu_snap["vram_used_mib"],
             "vram_total_mib": gpu_snap["vram_total_mib"],
             "gpu_temp_c": gpu_snap["gpu_temp_c"],
@@ -935,7 +1003,7 @@ async def run_model_async(
 
     # Phase 1: Before (MCP 未接続)
     for idx, task in enumerate(need_before, 1):
-        rec, use_think_false = evaluate_before_task(model_name, task, use_think_false)
+        rec, eff_think = evaluate_before_task(model_name, task, eff_think, num_predict)
         if not offload_verified and rec["call_ok"]:
             ps_info = query_ollama_ps(model_name)
             offload_pct = ps_info.get("gpu_offload_pct")
@@ -991,6 +1059,7 @@ async def run_model_async(
                             "tool_calls_ok": 0,
                             "tool_schema_errors": 0,
                             "tools_used": "",
+                            "thinking_chars": 0,
                             "raw_response_snippet": "",
                             "api_error": "HTTP 400: model does not support tools",
                             "is_correct": False,
@@ -1003,8 +1072,8 @@ async def run_model_async(
                         _record_row("after", task, rec, gpu_snap)
                         continue
 
-                    rec, use_think_false = await evaluate_after_task(
-                        session, ollama_tools, model_name, task, use_think_false
+                    rec, eff_think = await evaluate_after_task(
+                        session, ollama_tools, model_name, task, eff_think, num_predict
                     )
                     if not rec["supports_tools"]:
                         tools_unsupported_abort = True
@@ -1186,17 +1255,32 @@ def finalize_outputs() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="", help="単一モデルを指定して Before/After 評価")
-    parser.add_argument("--all-models", action="store_true", help="全9モデルを順次評価")
+    parser.add_argument("--models", default="", help="カンマ区切りで複数モデルを指定して評価")
+    parser.add_argument("--all-models", action="store_true", help="全15モデルを順次評価")
+    parser.add_argument("--ext6-models", action="store_true", help="新規追加6モデルを順次評価")
     parser.add_argument("--smoke", action="store_true", help="4問 Before+After のスモークテストのみ実行")
     parser.add_argument("--run-id", type=int, default=1, help="同一条件反復実験のラン番号 (デフォルト: 1)")
     parser.add_argument("--mode", choices=["both", "before", "after"], default="both", help="実行モード (both / before / after)")
+    parser.add_argument("--think-mode", choices=["false", "true", "low", "auto"], default="false", help="Ollama chat API think パラメータ制御")
+    parser.add_argument("--num-predict", type=int, default=512, help="1ターンあたりの最大生成トークン数")
+    parser.add_argument("--skip-pull-if-present", action="store_true", help="ローカル作成モデル等で /api/tags に存在すれば pull を省略")
     parser.add_argument("--ckpt", default=str(CKPT_PATH), help="チェックポイントJSONL出力先パス")
     parser.add_argument("--min-gpu-offload-pct", type=float, default=100.0, help="GPUオフロード率下限(%)")
     parser.add_argument("--keep-model", action="store_true", help="完了後に ollama rm を行わない")
     parser.add_argument("--finalize", action="store_true", help="チェックポイントから最終 Parquet/CSV を生成")
     args = parser.parse_args()
 
-    targets = ALL_MODELS if args.all_models else ([args.model] if args.model else [])
+    if args.all_models:
+        targets = ALL_MODELS
+    elif args.ext6_models:
+        targets = EXT_6_MODELS
+    elif args.models:
+        targets = [x.strip() for x in args.models.split(",") if x.strip()]
+    elif args.model:
+        targets = [args.model]
+    else:
+        targets = []
+
     for m in targets:
         asyncio.run(
             run_model_async(
@@ -1207,6 +1291,9 @@ def main() -> None:
                 run_id=args.run_id,
                 mode=args.mode,
                 ckpt_override=Path(args.ckpt),
+                think_mode=args.think_mode,
+                num_predict=args.num_predict,
+                skip_pull_if_present=args.skip_pull_if_present,
             )
         )
     if args.finalize:
