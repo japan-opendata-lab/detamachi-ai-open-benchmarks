@@ -1265,7 +1265,7 @@ def main() -> None:
     parser.add_argument("--num-predict", type=int, default=512, help="1ターンあたりの最大生成トークン数")
     parser.add_argument("--skip-pull-if-present", action="store_true", help="ローカル作成モデル等で /api/tags に存在すれば pull を省略")
     parser.add_argument("--ckpt", default=str(CKPT_PATH), help="チェックポイントJSONL出力先パス")
-    parser.add_argument("--min-gpu-offload-pct", type=float, default=100.0, help="GPUオフロード率下限(%)")
+    parser.add_argument("--min-gpu-offload-pct", type=float, default=100.0, help="GPUオフロード率下限(%%)")
     parser.add_argument("--keep-model", action="store_true", help="完了後に ollama rm を行わない")
     parser.add_argument("--finalize", action="store_true", help="チェックポイントから最終 Parquet/CSV を生成")
     args = parser.parse_args()

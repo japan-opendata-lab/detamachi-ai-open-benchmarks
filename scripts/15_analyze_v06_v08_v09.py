@@ -49,8 +49,11 @@ V06_EXPECTED_MODELS = [
     "hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b",
     "hf.co/cyberagent/CAT-Thinking-8B",
     "hf.co/cyberagent/CAT-Paws-8B",
+    "gemma4-bf16-exact:12b",
+    "gemma4-7d-4bit:12b",
+    "qwen3-7d-4bit:1.7b",
 ]
-ALL_27_MODELS = V06_EXPECTED_MODELS + [
+ALL_30_MODELS = V06_EXPECTED_MODELS + [
     "qwen2.5-coder:1.5b",
     "phi4:latest",
     "olmo2:13b",
@@ -59,9 +62,10 @@ ALL_27_MODELS = V06_EXPECTED_MODELS + [
     "hf.co/elyza/ELYZA-Thinking-1.0-Qwen-32B",
     "hf.co/sbintuitions/sarashina2.2-3b-instruct-v0.1",
 ]
-ALL_24_MODELS = ALL_27_MODELS  # 後方互換エイリアス
-ALL_21_MODELS = ALL_27_MODELS  # 後方互換エイリアス
-ALL_18_MODELS = ALL_27_MODELS  # 後方互換エイリアス
+ALL_27_MODELS = ALL_30_MODELS  # 後方互換エイリアス
+ALL_24_MODELS = ALL_30_MODELS  # 後方互換エイリアス
+ALL_21_MODELS = ALL_30_MODELS  # 後方互換エイリアス
+ALL_18_MODELS = ALL_30_MODELS  # 後方互換エイリアス
 
 V06_TASKS_PER_MODE = 200
 V08_TASKS_PER_MODEL = 160
@@ -215,6 +219,9 @@ def build_protocol_artifacts(
     wave3_env_p = proto_dir / "v05_wave3_env.json"
     if wave3_env_p.exists():
         env_payload["wave3_vllm_env"] = sanitize_obj(json.loads(wave3_env_p.read_text(encoding="utf-8")))
+    wave4_env_p = proto_dir / "v05_wave4_env.json"
+    if wave4_env_p.exists():
+        env_payload["wave4_local_env"] = sanitize_obj(json.loads(wave4_env_p.read_text(encoding="utf-8")))
     if pending_src.exists():
         env_payload["pending_or_skipped"] = sanitize_obj(json.loads(pending_src.read_text(encoding="utf-8")))
 
@@ -228,7 +235,7 @@ def build_protocol_artifacts(
         for mobj in json.loads(existing_reg.read_text(encoding="utf-8")).get("models", []):
             if mobj.get("ollama_name"):
                 meta_by_model[str(mobj["ollama_name"])] = sanitize_obj(mobj)
-    for extra_meta_name in ("colab_v05_swallow_meta.json", "colab_v05_elyza_meta.json", "colab_v05_wave3_meta.json"):
+    for extra_meta_name in ("colab_v05_swallow_meta.json", "colab_v05_elyza_meta.json", "colab_v05_wave3_meta.json", "local_v05_wave4_meta.json"):
         extra_meta_p = bench_dir / "results" / "_checkpoints" / extra_meta_name
         if extra_meta_p.exists():
             for mobj in json.loads(extra_meta_p.read_text(encoding="utf-8")):
@@ -263,7 +270,7 @@ def build_protocol_artifacts(
 
     ordered_models = [meta_by_model[m] for m in sorted(meta_by_model.keys())]
     reg_payload = {
-        "schema_version": "2.5.0",
+        "schema_version": "2.6.0",
         "benchmarks": ["V06", "V08", "V09"],
         "approved_spdx": sorted(APPROVED_SPDX),
         "model_count": len(ordered_models),
@@ -678,6 +685,9 @@ def main() -> None:
             (ckpt_gz_dir / "colab_v06_wave3.jsonl.gz", src_v06),
             (ckpt_gz_dir / "colab_v08_wave3.jsonl.gz", src_v08),
             (ckpt_gz_dir / "colab_v09_wave3.jsonl.gz", src_v09),
+            (ckpt_gz_dir / "local_v06_wave4.jsonl.gz", src_v06),
+            (ckpt_gz_dir / "local_v08_wave4.jsonl.gz", src_v08),
+            (ckpt_gz_dir / "local_v09_wave4.jsonl.gz", src_v09),
         ):
             if extra_p.exists():
                 target_list.append(extra_p)
@@ -695,12 +705,12 @@ def main() -> None:
     v08_models_found = {str(r["model_name"]) for r in v08_rows}
     v09_models_found = {str(r["model_name"]) for r in v09_rows}
     missing_v06 = [m for m in V06_EXPECTED_MODELS if m not in v06_models_found]
-    missing_v08 = [m for m in ALL_21_MODELS if m not in v08_models_found]
-    missing_v09 = [m for m in ALL_21_MODELS if m not in v09_models_found]
+    missing_v08 = [m for m in ALL_30_MODELS if m not in v08_models_found]
+    missing_v09 = [m for m in ALL_30_MODELS if m not in v09_models_found]
 
     exp_v06 = len(V06_EXPECTED_MODELS) * V06_TASKS_PER_MODE * 2
-    exp_v08 = len(ALL_21_MODELS) * V08_TASKS_PER_MODEL
-    exp_v09 = len(ALL_21_MODELS) * V09_TASKS_PER_MODEL
+    exp_v08 = len(ALL_30_MODELS) * V08_TASKS_PER_MODEL
+    exp_v09 = len(ALL_30_MODELS) * V09_TASKS_PER_MODEL
     if not args.allow_partial and (len(v06_rows) != exp_v06 or len(v08_rows) != exp_v08 or len(v09_rows) != exp_v09):
         raise SystemExit(
             f"[ERROR] 件数未達 (allow_partial=False): V06={len(v06_rows)}/{exp_v06} (欠={missing_v06}), "

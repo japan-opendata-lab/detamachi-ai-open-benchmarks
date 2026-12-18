@@ -1,4 +1,8 @@
 ﻿model_name,mode,license_spdx,is_self_quantized,model_size_gb,hardware_gpu_name,supports_tools,n,correct,accuracy_pct,wilson_ci95_low,wilson_ci95_high,c1c2_facts_acc_pct,c3_trap_acc_pct,c4_trap_acc_pct,traps_acc_pct,abstained_count,zero_fill_errors,tool_invoked_rate_pct,corp_invoked_rate_pct,mun_invoked_rate_pct,both_servers_invoked_pct,tool_schema_errors,strict_raw_json_pct,json_valid_pct,mean_turns,mean_wall_sec
+gemma4-7d-4bit:12b,after,Apache-2.0,True,6.72,NVIDIA GeForce RTX 3060,True,200,198,99.0,96.43,99.73,100.0,100.0,96.0,98.0,98,0,100.0,100.0,62.5,62.5,24,37.5,100.0,3.38,5.768
+gemma4-7d-4bit:12b,before,Apache-2.0,True,6.72,NVIDIA GeForce RTX 3060,,200,100,50.0,43.14,56.86,0.0,100.0,100.0,100.0,174,0,0.0,0.0,0.0,0.0,0,100.0,100.0,1.0,0.566
+gemma4-bf16-exact:12b,after,Apache-2.0,True,9.03,NVIDIA GeForce RTX 3060,True,200,196,98.0,94.97,99.22,98.0,100.0,96.0,98.0,98,0,100.0,100.0,62.5,62.5,0,84.5,99.0,3.5,8.524
+gemma4-bf16-exact:12b,before,Apache-2.0,True,9.03,NVIDIA GeForce RTX 3060,,200,100,50.0,43.14,56.86,0.0,100.0,100.0,100.0,200,0,0.0,0.0,0.0,0.0,0,100.0,100.0,1.0,0.594
 gemma4:12b,after,Apache-2.0,False,8.02,NVIDIA L4,True,200,198,99.0,96.43,99.73,100.0,100.0,96.0,98.0,98,0,100.0,100.0,62.5,62.5,0,46.0,100.0,3.13,3.994
 gemma4:12b,before,Apache-2.0,False,8.02,NVIDIA L4,,200,100,50.0,43.14,56.86,0.0,100.0,100.0,100.0,194,0,0.0,0.0,0.0,0.0,0,72.0,100.0,1.0,0.479
 gpt-oss:20b,after,Apache-2.0,False,13.79,NVIDIA L4,True,200,198,99.0,96.43,99.73,99.0,100.0,98.0,99.0,100,0,99.0,99.0,62.5,62.5,0,100.0,100.0,3.99,3.314
@@ -31,6 +35,8 @@ mistral-small3.2:24b,after,Apache-2.0,False,15.18,NVIDIA L4,True,200,26,13.0,9.0
 mistral-small3.2:24b,before,Apache-2.0,False,15.18,NVIDIA L4,,200,100,50.0,43.14,56.86,0.0,100.0,100.0,100.0,200,0,0.0,0.0,0.0,0.0,0,60.5,100.0,1.0,0.724
 qwen2.5:7b,after,Apache-2.0,False,4.68,NVIDIA L4,True,200,189,94.5,90.42,96.9,95.0,100.0,88.0,94.0,95,0,100.0,100.0,62.5,62.5,21,92.0,98.0,3.07,2.79
 qwen2.5:7b,before,Apache-2.0,False,4.68,NVIDIA L4,,200,100,50.0,43.14,56.86,0.0,100.0,100.0,100.0,200,0,0.0,0.0,0.0,0.0,0,100.0,100.0,1.0,0.202
+qwen3-7d-4bit:1.7b,after,Apache-2.0,True,1.15,NVIDIA GeForce RTX 3060,True,200,110,55.0,48.08,61.74,35.0,100.0,50.0,75.0,103,0,100.0,100.0,58.5,58.5,192,98.0,99.0,3.17,1.447
+qwen3-7d-4bit:1.7b,before,Apache-2.0,True,1.15,NVIDIA GeForce RTX 3060,,200,100,50.0,43.14,56.86,0.0,100.0,100.0,100.0,150,0,0.0,0.0,0.0,0.0,0,100.0,100.0,1.0,0.114
 qwen3:1.7b,after,Apache-2.0,False,1.36,NVIDIA L4,True,200,118,59.0,52.08,65.58,42.0,100.0,52.0,76.0,124,0,100.0,100.0,62.5,62.5,271,100.0,100.0,3.87,1.344
 qwen3:1.7b,before,Apache-2.0,False,1.36,NVIDIA L4,,200,98,49.0,42.16,55.88,0.0,96.0,100.0,98.0,157,0,0.0,0.0,0.0,0.0,0,72.0,100.0,1.0,1.002
 qwen3:14b,after,Apache-2.0,False,9.28,NVIDIA L4,True,200,194,97.0,93.61,98.62,99.0,100.0,90.0,95.0,95,0,100.0,100.0,62.5,62.5,0,100.0,100.0,3.5,6.065

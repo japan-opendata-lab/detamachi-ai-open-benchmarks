@@ -1,14 +1,14 @@
 """
-V01〜V09 統合監査・統計検定（Wilson 95%CI / McNemar検定）・SHA256算出・デタマチ公開用統合JSON生成スクリプト (v4.3)
-(V01 900件 + V02 900件 + V03 45行 + V04 1,800推論 + V05 27モデル10,800件 + 反復20モデル12,000件 + V07因果アブレーション1,800件
- + Phase 2B: V06 Dual-MCP 20モデル8,000件 + V08 神Excel構造化 27モデル4,320件 + V09 e-Gov法令長文 27モデル3,240件 = 計43,805監査行 / 36,960固有推論 [NII LLM-jp-4.1・Tokyo Tech Swallow・ELYZA-Thinking-1.0・CyberAgent CAT-8B・Sarashina2.2-3B含む全27モデル完全版])
+V01〜V09 統合監査・統計検定（Wilson 95%CI / McNemar検定）・SHA256算出・デタマチ公開用統合JSON生成スクリプト (v4.4)
+(V01 900件 + V02 900件 + V03 45行 + V04 1,800推論 + V05 30モデル12,000件 + 反復23モデル13,800件 + V07因果アブレーション1,800件
+ + Phase 2B: V06 Dual-MCP 23モデル9,200件 + V08 神Excel構造化 30モデル4,800件 + V09 e-Gov法令長文 30モデル3,600件 = 計48,845監査行 / 41,400固有推論 [NII LLM-jp-4.1・Tokyo Tech Swallow・ELYZA-Thinking-1.0・CyberAgent CAT-8B・Sarashina2.2-3B・Wave 4 ローカル自社量子化3モデル含む全30モデル完全版])
 
 監査項目:
-  1. 基礎V01〜V04が9モデル、拡張V05が27モデル、Phase 2B (V06 20種 / V08 27種 / V09 27種) の全モデルが Apache-2.0 / MIT のみであること
-  2. V01〜V07 および V06 (20モデル×400), V08 (27モデル×160), V09 (27モデル×120) の完全件数一致・重複0・GPU 100%オフロード
+  1. 基礎V01〜V04が9モデル、拡張V05が30モデル、Phase 2B (V06 23種 / V08 30種 / V09 30種) の全モデルが Apache-2.0 / MIT のみであること
+  2. V01〜V07 および V06 (23モデル×400), V08 (30モデル×160), V09 (30モデル×120) の完全件数一致・重複0・GPU 100%オフロード
   3. タイムアウト・構文/コンテキスト超過・JSON破綻・ツール非対応を隠蔽・補完せず実測率を算出していること（件数も明示記録・0埋め禁止）
   4. 有料マスター本体・個人情報・非公開リポジトリURL・個人端末パスが混入していないこと
-  5. Wilson 95%信頼区間および McNemar 精密検定 p値の算出と publish/detamachi_summary_v1.json (v4.3.0) 出力
+  5. Wilson 95%信頼区間および McNemar 精密検定 p値の算出と publish/detamachi_summary_v1.json (v4.4.0) 出力
 """
 
 import hashlib
@@ -32,6 +32,7 @@ V05_LLMJP41_ENV = BENCH_DIR / "protocol" / "v05_llmjp41_env.json"
 V05_SWALLOW_ENV = BENCH_DIR / "protocol" / "v05_swallow_env.json"
 V05_ELYZA_ENV = BENCH_DIR / "protocol" / "v05_elyza_env.json"
 V05_WAVE3_ENV = BENCH_DIR / "protocol" / "v05_wave3_env.json"
+V05_WAVE4_ENV = BENCH_DIR / "protocol" / "v05_wave4_env.json"
 PHASE2B_ENV_PATH = BENCH_DIR / "protocol" / "phase2b_env.json"
 PHASE2B_REG_PATH = BENCH_DIR / "protocol" / "v06_v08_v09_model_registry.json"
 V01_TEST = BENCH_DIR / "datasets" / "v01_jp_public_factuality" / "test_questions.jsonl"
@@ -72,19 +73,19 @@ EXPECTED_MODELS = 9
 V01_PER_MODEL = 100
 V02_PER_MODEL = 100
 V05_PER_MODEL_MODE = 200
-V05_EXPECTED_MODELS = 27
-V05_EXPECTED_RUNS = 54
-V05_EXPECTED_ROWS = 10800
-V05_REP_EXPECTED_MODELS = 20
-V05_REP_EXPECTED_RUNS = 60
-V05_REP_EXPECTED_ROWS = 12000
+V05_EXPECTED_MODELS = 30
+V05_EXPECTED_RUNS = 60
+V05_EXPECTED_ROWS = 12000
+V05_REP_EXPECTED_MODELS = 23
+V05_REP_EXPECTED_RUNS = 69
+V05_REP_EXPECTED_ROWS = 13800
 V07_THINK_EXPECTED_ROWS = 1200
 V07_IQ4NL_EXPECTED_ROWS = 600
-V06_ALLOWED_MODEL_COUNTS = {20}
+V06_ALLOWED_MODEL_COUNTS = {23}
 V06_PER_MODEL_MODE = 200
-V08_ALLOWED_MODEL_COUNTS = {27}
+V08_ALLOWED_MODEL_COUNTS = {30}
 V08_PER_MODEL = 160
-V09_ALLOWED_MODEL_COUNTS = {27}
+V09_ALLOWED_MODEL_COUNTS = {30}
 V09_PER_MODEL = 120
 
 
@@ -409,6 +410,7 @@ def main() -> None:
     v05_swallow_env = json.loads(V05_SWALLOW_ENV.read_text(encoding="utf-8"))
     v05_elyza_env = json.loads(V05_ELYZA_ENV.read_text(encoding="utf-8"))
     v05_wave3_env = json.loads(V05_WAVE3_ENV.read_text(encoding="utf-8"))
+    v05_wave4_env = json.loads(V05_WAVE4_ENV.read_text(encoding="utf-8"))
     v07_think_sum = sanitize_records(pd.read_csv(RES_V07_THINK_SUM, encoding="utf-8-sig").to_dict(orient="records"))
     v07_iq4nl_sum = sanitize_records(pd.read_csv(RES_V07_IQ4_SUM, encoding="utf-8-sig").to_dict(orient="records"))
     v07_diff_raw = json.loads(RES_V07_DIFF.read_text(encoding="utf-8"))
@@ -534,6 +536,9 @@ def main() -> None:
     cat_think = "hf.co/cyberagent/CAT-Thinking-8B"
     cat_paws = "hf.co/cyberagent/CAT-Paws-8B"
     sar_3b = "hf.co/sbintuitions/sarashina2.2-3b-instruct-v0.1"
+    gemma4_bf16 = "gemma4-bf16-exact:12b"
+    gemma4_7d = "gemma4-7d-4bit:12b"
+    qwen3_7d = "qwen3-7d-4bit:1.7b"
 
     def _pair_5suites(m_a: str, m_b: str) -> Dict[str, Any]:
         return {
@@ -758,6 +763,12 @@ def main() -> None:
         "sarashina22_3b_vs_qwen3_1_7b": _pair_notool(sar_3b, "qwen3:1.7b"),
         "sarashina22_3b_vs_qwen25_coder_1_5b": _pair_notool(sar_3b, "qwen2.5-coder:1.5b"),
         "sarashina22_3b_vs_llmjp31_13b": _pair_notool(sar_3b, jp31_13b),
+        "gemma4_bf16_exact_vs_official_gemma4": _pair_5suites(gemma4_bf16, off_12b),
+        "gemma4_7d_4bit_vs_official_gemma4": _pair_5suites(gemma4_7d, off_12b),
+        "gemma4_bf16_exact_vs_gemma4_7d_4bit": _pair_5suites(gemma4_bf16, gemma4_7d),
+        "gemma4_bf16_exact_vs_self_iq4nl": _pair_5suites(gemma4_bf16, self_12b),
+        "gemma4_7d_4bit_vs_self_iq4nl": _pair_5suites(gemma4_7d, self_12b),
+        "qwen3_7d_4bit_vs_official_qwen3_1_7b": _pair_5suites(qwen3_7d, "qwen3:1.7b"),
         "v05_before_vs_after_by_model": v05_before_vs_after_mcnemar,
         "v06_before_vs_after_by_model": v06_before_vs_after_mcnemar,
     }
@@ -804,6 +815,7 @@ def main() -> None:
         V05_SWALLOW_ENV,
         V05_ELYZA_ENV,
         V05_WAVE3_ENV,
+        V05_WAVE4_ENV,
         PHASE2B_ENV_PATH,
         PHASE2B_REG_PATH,
         V01_TEST,
@@ -858,9 +870,9 @@ def main() -> None:
     overall_pass = all(c["pass"] for c in checks.values())
 
     summary_payload = {
-        "schema_version": "4.3.0",
+        "schema_version": "4.4.0",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "project_name": "Japan Open Data Lab (detamachi) — AI Open Benchmarks Suite v4.3 (V01–V09: Static + Live MCP + Causal Ablation + Dual-MCP + Kami-Excel + e-Gov Law Long-Context / Full 27 Models incl. NII LLM-jp-4.1, Tokyo Tech Swallow, ELYZA-Thinking-1.0, CyberAgent CAT-8B & Sarashina 2.2-3B)",
+        "project_name": "Japan Open Data Lab (detamachi) — AI Open Benchmarks Suite v4.4 (V01–V09: Static + Live MCP + Causal Ablation + Dual-MCP + Kami-Excel + e-Gov Law Long-Context / Full 30 Models incl. NII LLM-jp-4.1, Tokyo Tech Swallow, ELYZA-Thinking-1.0, CyberAgent CAT-8B, Sarashina 2.2-3B & Wave 4 Local Self-Quantized Apache-2.0 Models)",
         "independent_disclaimer": (
             "Japan Open Data Lab（デタマチ）は独立したオープンデータ研究プロジェクトであり、"
             "日本政府・各府省庁・地方自治体の公式サービスではありません。"
@@ -931,6 +943,7 @@ def main() -> None:
             "v05_swallow_env": v05_swallow_env,
             "v05_elyza_env": v05_elyza_env,
             "v05_wave3_env": v05_wave3_env,
+            "v05_wave4_env": v05_wave4_env,
             "phase2b_env": phase2b_env,
             "phase2b_models": phase2b_models,
             "eligible_models": elig,

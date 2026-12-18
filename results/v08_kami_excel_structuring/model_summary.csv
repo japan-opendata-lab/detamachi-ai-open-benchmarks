@@ -1,24 +1,26 @@
 ﻿model_name,license_spdx,is_self_quantized,model_size_gb,quantization_level,parameter_size,hardware_gpu_name,n_tasks,correct_count,accuracy_pct,wilson_ci95_low,wilson_ci95_high,k1_stat_symbols_pct,k2_triangle_units_pct,k3_wareki_pct,k4_merged_header_pct,k1_zero_fill_on_symbol_count,k1_zero_fill_on_symbol_rate_pct,zero_fill_halluc_count,zero_fill_halluc_rate_pct,zero_as_null_count,zero_as_null_rate_pct,json_valid_pct,strict_raw_json_pct,mean_wall_sec,mean_eval_tokens,gpu_offload_min_pct
 hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b,Apache-2.0,False,66.44,BF16,33.2B,NVIDIA RTX PRO 6000 Blackwell Server Edition,160,160,100.0,97.66,100.0,100.0,100.0,100.0,100.0,0,0.0,0,0.0,0,0.0,100.0,100.0,6.696,136.2,100.0
-hf.co/tokyotech-llm/Qwen3-Swallow-32B-RL-v0.2-AWQ-INT4,Apache-2.0,False,19.33,AWQ-INT4,32.8B,NVIDIA A100-SXM4-80GB,160,160,100.0,97.66,100.0,100.0,100.0,100.0,100.0,0,0.0,0,0.0,0,0.0,100.0,100.0,7.015,307.2,100.0
 hf.co/llm-jp/llm-jp-4.1-33b-thinking-gguf:Q4_K_M,Apache-2.0,False,20.41,Q4_K_M,33.2B,NVIDIA A100-SXM4-80GB,160,160,100.0,97.66,100.0,100.0,100.0,100.0,100.0,0,0.0,0,0.0,0,0.0,100.0,100.0,5.98,227.0,100.0
-hf.co/elyza/ELYZA-Thinking-1.0-Qwen-32B,Apache-2.0,False,65.53,BF16,32.8B,NVIDIA RTX PRO 6000 Blackwell Server Edition,160,159,99.38,96.55,99.89,100.0,100.0,97.5,100.0,0,0.0,0,0.0,0,0.0,100.0,99.38,14.402,302.6,100.0
+hf.co/tokyotech-llm/Qwen3-Swallow-32B-RL-v0.2-AWQ-INT4,Apache-2.0,False,19.33,AWQ-INT4,32.8B,NVIDIA A100-SXM4-80GB,160,160,100.0,97.66,100.0,100.0,100.0,100.0,100.0,0,0.0,0,0.0,0,0.0,100.0,100.0,7.015,307.2,100.0
 hf.co/llm-jp/llm-jp-4.1-32b-a3b-thinking-gguf:Q4_K_M,Apache-2.0,False,21.52,Q4_K_M,32.1B,NVIDIA A100-SXM4-80GB,160,159,99.38,96.55,99.89,100.0,97.5,100.0,100.0,0,0.0,0,0.0,0,0.0,100.0,100.0,2.014,334.1,100.0
+hf.co/elyza/ELYZA-Thinking-1.0-Qwen-32B,Apache-2.0,False,65.53,BF16,32.8B,NVIDIA RTX PRO 6000 Blackwell Server Edition,160,159,99.38,96.55,99.89,100.0,100.0,97.5,100.0,0,0.0,0,0.0,0,0.0,100.0,99.38,14.402,302.6,100.0
 gemma4:12b,Apache-2.0,False,8.02,Q4_K_M,11.9B,NVIDIA L4,160,158,98.75,95.56,99.66,100.0,100.0,95.0,100.0,0,0.0,0,0.0,0,0.0,99.38,0.0,0.796,14.5,100.0
-hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b,Apache-2.0,False,64.28,BF16,32.1B (A3B),NVIDIA RTX PRO 6000 Blackwell Server Edition,160,158,98.75,95.56,99.66,100.0,100.0,95.0,100.0,0,0.0,0,0.0,0,0.0,100.0,100.0,4.249,214.1,100.0
 hf.co/llm-jp/llm-jp-4.1-8b-thinking-gguf:Q4_K_M,Apache-2.0,False,5.5,Q4_K_M,8.6B,NVIDIA A100-SXM4-80GB,160,158,98.75,95.56,99.66,100.0,100.0,100.0,95.0,0,0.0,0,0.0,0,0.0,100.0,100.0,1.849,239.2,100.0
-hf.co/cyberagent/CAT-Paws-8B,Apache-2.0,False,16.38,BF16,8.2B,NVIDIA A100-SXM4-40GB,160,157,98.12,94.63,99.36,100.0,97.5,95.0,100.0,0,0.0,0,0.0,0,0.0,99.38,99.38,10.064,690.2,100.0
+hf.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b,Apache-2.0,False,64.28,BF16,32.1B (A3B),NVIDIA RTX PRO 6000 Blackwell Server Edition,160,158,98.75,95.56,99.66,100.0,100.0,95.0,100.0,0,0.0,0,0.0,0,0.0,100.0,100.0,4.249,214.1,100.0
+gemma4-bf16-exact:12b,Apache-2.0,True,9.03,5tier-BF16-master,11.9B,NVIDIA GeForce RTX 3060,160,157,98.12,94.63,99.36,100.0,100.0,92.5,100.0,0,0.0,0,0.0,0,0.0,100.0,0.0,1.202,15.3,100.0
 hf.co/cyberagent/CAT-Thinking-8B,Apache-2.0,False,16.38,BF16,8.2B,NVIDIA A100-SXM4-40GB,160,157,98.12,94.63,99.36,100.0,100.0,92.5,100.0,0,0.0,0,0.0,0,0.0,100.0,0.62,7.913,541.8,100.0
+hf.co/cyberagent/CAT-Paws-8B,Apache-2.0,False,16.38,BF16,8.2B,NVIDIA A100-SXM4-40GB,160,157,98.12,94.63,99.36,100.0,97.5,95.0,100.0,0,0.0,0,0.0,0,0.0,99.38,99.38,10.064,690.2,100.0
 hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf,Apache-2.0,True,6.72,IQ4_NL,11.9B,NVIDIA L4,160,153,95.62,91.25,97.86,100.0,100.0,82.5,100.0,0,0.0,0,0.0,0,0.0,98.12,0.0,1.021,14.7,100.0
+gemma4-7d-4bit:12b,Apache-2.0,True,6.72,7D-IQ3_S-4bit,11.9B,NVIDIA GeForce RTX 3060,160,153,95.62,91.25,97.86,100.0,100.0,82.5,100.0,0,0.0,0,0.0,0,0.0,97.5,0.62,1.114,14.7,100.0
 gpt-oss:20b,Apache-2.0,False,13.79,MXFP4,20.9B,NVIDIA L4,160,153,95.62,91.25,97.86,100.0,100.0,82.5,100.0,0,0.0,0,0.0,0,0.0,100.0,100.0,1.42,68.2,100.0
-qwen3:32b,Apache-2.0,False,20.2,Q4_K_M,32.8B,NVIDIA A100-SXM4-80GB,160,151,94.38,89.66,97.01,100.0,97.5,80.0,100.0,0,0.0,0,0.0,0,0.0,100.0,0.0,0.885,13.4,100.0
 qwen3:14b,Apache-2.0,False,9.28,Q4_K_M,14.8B,NVIDIA L4,160,151,94.38,89.66,97.01,100.0,100.0,77.5,100.0,0,0.0,0,0.0,0,0.0,100.0,100.0,0.745,9.5,100.0
+qwen3:32b,Apache-2.0,False,20.2,Q4_K_M,32.8B,NVIDIA A100-SXM4-80GB,160,151,94.38,89.66,97.01,100.0,97.5,80.0,100.0,0,0.0,0,0.0,0,0.0,100.0,0.0,0.885,13.4,100.0
 hf.co/tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2-AWQ-INT4,Apache-2.0,False,6.1,AWQ-INT4,8.2B,NVIDIA A100-SXM4-80GB,160,150,93.75,88.88,96.57,95.0,95.0,85.0,100.0,0,0.0,0,0.0,0,0.0,93.75,88.75,4.366,597.2,100.0
 phi4:latest,MIT,False,9.05,Q4_K_M,14.7B,NVIDIA L4,160,149,93.12,88.11,96.12,100.0,97.5,90.0,85.0,0,0.0,0,0.0,0,0.0,99.38,0.0,10.675,266.1,100.0
 mistral-small3.2:24b,Apache-2.0,False,15.18,Q4_K_M,24.0B,NVIDIA L4,160,145,90.62,85.11,94.24,100.0,95.0,67.5,100.0,0,0.0,0,0.0,0,0.0,100.0,0.0,1.349,13.2,100.0
 hf.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4,Apache-2.0,False,13.76,MXFP4,21.5B,NVIDIA A100-SXM4-80GB,160,143,89.38,83.64,93.26,97.5,85.0,87.5,87.5,0,0.0,0,0.0,0,0.0,89.38,50.0,5.435,692.6,100.0
-granite4:32b-a9b-h,Apache-2.0,False,19.48,Q4_K_M,32.2B,NVIDIA A100-SXM4-80GB,160,137,85.62,79.35,90.23,100.0,95.0,52.5,95.0,0,0.0,0,0.0,0,0.0,100.0,98.75,0.597,7.6,100.0
 qwen3:8b,Apache-2.0,False,5.23,Q4_K_M,8.2B,NVIDIA L4,160,137,85.62,79.35,90.23,100.0,97.5,45.0,100.0,0,0.0,0,0.0,0,0.0,100.0,100.0,0.44,9.5,100.0
+granite4:32b-a9b-h,Apache-2.0,False,19.48,Q4_K_M,32.2B,NVIDIA A100-SXM4-80GB,160,137,85.62,79.35,90.23,100.0,95.0,52.5,95.0,0,0.0,0,0.0,0,0.0,100.0,98.75,0.597,7.6,100.0
 hf.co/sbintuitions/sarashina2.2-3b-instruct-v0.1,MIT,False,6.71,BF16,3.4B,NVIDIA A100-SXM4-40GB,160,116,72.5,65.11,78.83,82.5,50.0,65.0,92.5,0,0.0,0,0.0,0,0.0,96.88,96.88,0.197,9.4,100.0
 hf.co/mmnga/llm-jp-3.1-13b-instruct4-gguf:Q4_K_M,Apache-2.0,False,8.35,Q4_K_M,13.7B,NVIDIA L4,160,115,71.88,64.46,78.27,100.0,50.0,55.0,82.5,0,0.0,0,0.0,0,0.0,99.38,5.62,0.799,11.9,100.0
 qwen2.5:7b,Apache-2.0,False,4.68,Q4_K_M,7.6B,NVIDIA L4,160,109,68.12,60.55,74.85,97.5,52.5,25.0,97.5,0,0.0,0,0.0,1,10.0,100.0,96.25,0.359,8.9,100.0
@@ -26,3 +28,4 @@ olmo2:13b,Apache-2.0,False,8.35,Q4_K_M,13.7B,NVIDIA L4,160,89,55.62,47.88,63.1,8
 qwen3:1.7b,Apache-2.0,False,1.36,Q4_K_M,2.0B,NVIDIA L4,160,62,38.75,31.55,46.48,32.5,25.0,25.0,72.5,16,53.33,16,10.0,0,0.0,100.0,100.0,0.156,9.0,100.0
 deepseek-r1:8b-0528-qwen3-q4_K_M,MIT,False,5.23,Q4_K_M,8.2B,NVIDIA L4,160,60,37.5,30.37,45.21,90.0,22.5,30.0,7.5,0,0.0,0,0.0,0,0.0,38.75,38.75,29.945,1328.1,100.0
 qwen2.5-coder:1.5b,Apache-2.0,False,0.99,Q4_K_M,1.5B,NVIDIA L4,160,59,36.88,29.79,44.58,25.0,25.0,20.0,77.5,8,26.67,8,5.0,0,0.0,99.38,0.0,0.144,16.4,100.0
+qwen3-7d-4bit:1.7b,Apache-2.0,True,1.15,7D-IQ3_S-4bit,2.0B,NVIDIA GeForce RTX 3060,160,40,25.0,18.93,32.24,25.0,25.0,22.5,27.5,14,46.67,14,8.75,0,0.0,98.12,98.12,0.191,8.6,100.0

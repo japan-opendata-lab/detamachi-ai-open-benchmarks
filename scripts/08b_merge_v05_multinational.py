@@ -1,20 +1,21 @@
-"""V05（自治体スクリーナー MCP Before/After＋3回反復）多国籍27モデル統合集計スクリプト (v4.3)。
+"""V05（自治体スクリーナー MCP Before/After＋3回反復）多国籍30モデル統合集計スクリプト (v4.4)。
 
 既存の OSI 承認9モデル実測（Colab G4 / RTX PRO 6000 Blackwell: 3,600行 + 反復7モデル 4,200行）、
 追加の多国籍 OSI 承認6モデル実測（Colab A100-SXM4-40GB: 2,400行 + 反復3モデル 1,800行）、
 NII LLM-jp-4.1 3モデル実測（Colab A100-SXM4-80GB / llama.cpp b13404: 1,200行 + 反復3モデル 1,200行）、
 Tokyo Tech Swallow 3モデル実測（Colab A100-SXM4-80GB / vLLM 0.29.0 conc=8: 1,200行 + 反復3モデル 1,200行）、
-ELYZA-Thinking-1.0 3モデル実測（Colab G4 / vLLM 0.30.0 BF16: 1,200行 + ツール対応2モデル反復 800行）、および
-Wave 3 軽量国産3モデル実測（Colab A100-SXM4-40GB / vLLM 0.29.0 BF16: CAT-Thinking-8B / CAT-Paws-8B / sarashina2.2-3b-instruct-v0.1: 1,200行 + CAT 2モデル反復 800行）を
+ELYZA-Thinking-1.0 3モデル実測（Colab G4 / vLLM 0.30.0 BF16: 1,200行 + ツール対応2モデル反復 800行）、
+Wave 3 軽量国産3モデル実測（Colab A100-SXM4-40GB / vLLM 0.29.0 BF16: CAT-Thinking-8B / CAT-Paws-8B / sarashina2.2-3b-instruct-v0.1: 1,200行 + CAT 2モデル反復 800行）、および
+Wave 4 ローカル自社量子化3モデル実測（RTX 3060 12GB / Ollama 0.40.5: gemma4-bf16-exact:12b / gemma4-7d-4bit:12b / qwen3-7d-4bit:1.7b: 1,200行 + 3モデル反復 1,200行）を
 重複ゼロ・ハードウェア環境（hardware_gpu_name）明記のもと厳密統合し、以下を更新出力する：
-  - results/v05_mcp_before_after/eval_records.parquet (10,800行・27モデル)
-  - results/v05_mcp_before_after/summary_by_model_mode.csv (54行)
-  - results/v05_mcp_before_after/before_after_comparison.csv (27行・McNemar検定p値付き)
-  - results/v05_mcp_before_after/summary_by_category.csv (216行)
-  - results/v05_mcp_before_after/repeatability_3runs_records.parquet (12,000行・20モデル×3回)
-  - results/v05_mcp_before_after/repeatability_3runs_summary.csv (20モデル)
+  - results/v05_mcp_before_after/eval_records.parquet (12,000行・30モデル)
+  - results/v05_mcp_before_after/summary_by_model_mode.csv (60行)
+  - results/v05_mcp_before_after/before_after_comparison.csv (30行・McNemar検定p値付き)
+  - results/v05_mcp_before_after/summary_by_category.csv (240行)
+  - results/v05_mcp_before_after/repeatability_3runs_records.parquet (13,800行・23モデル×3回)
+  - results/v05_mcp_before_after/repeatability_3runs_summary.csv (23モデル)
   - results/v05_mcp_before_after/repeatability_3runs_flips.csv (全フリップ明細)
-  - protocol/v05_model_registry.json (27モデル統合レジストリ v1.5.0)
+  - protocol/v05_model_registry.json (30モデル統合レジストリ v1.6.0)
 """
 
 from __future__ import annotations
@@ -45,6 +46,8 @@ ELYZA_RUN1_GZ = CKPT_DIR / "colab_v05_elyza_run1.jsonl.gz"
 ELYZA_REP23_GZ = CKPT_DIR / "colab_v05_elyza_rep2_3.jsonl.gz"
 WAVE3_RUN1_GZ = CKPT_DIR / "colab_v05_wave3_run1.jsonl.gz"
 WAVE3_REP23_GZ = CKPT_DIR / "colab_v05_wave3_rep2_3.jsonl.gz"
+WAVE4_RUN1_GZ = CKPT_DIR / "local_v05_wave4_run1.jsonl.gz"
+WAVE4_REP23_GZ = CKPT_DIR / "local_v05_wave4_rep2_3.jsonl.gz"
 G4_REP23_GZ = CKPT_DIR / "colab_v05_rep_run2_3.jsonl.gz"
 EXT6_ENV_JSON = PROTO_DIR / "v05_ext6_env.json"
 EXT6_META_JSON = CKPT_DIR / "colab_v05_ext6_meta.json"
@@ -56,11 +59,14 @@ ELYZA_ENV_JSON = PROTO_DIR / "v05_elyza_env.json"
 ELYZA_META_JSON = CKPT_DIR / "colab_v05_elyza_meta.json"
 WAVE3_ENV_JSON = PROTO_DIR / "v05_wave3_env.json"
 WAVE3_META_JSON = CKPT_DIR / "colab_v05_wave3_meta.json"
+WAVE4_ENV_JSON = PROTO_DIR / "v05_wave4_env.json"
+WAVE4_META_JSON = CKPT_DIR / "local_v05_wave4_meta.json"
 V05_REG_PATH = PROTO_DIR / "v05_model_registry.json"
 
 GPU_G4 = "NVIDIA RTX PRO 6000 Blackwell Server Edition"
 GPU_A100 = "NVIDIA A100-SXM4-40GB"
 GPU_A100_80 = "NVIDIA A100-SXM4-80GB"
+GPU_RTX3060 = "NVIDIA GeForce RTX 3060"
 APPROVED_SPDX = {"Apache-2.0", "MIT"}
 
 BASE_9_MODELS = [
@@ -123,6 +129,11 @@ WAVE3_3_MODELS = [
 WAVE3_2_REP_MODELS = [
     "hf.co/cyberagent/CAT-Thinking-8B",
     "hf.co/cyberagent/CAT-Paws-8B",
+]
+WAVE4_3_MODELS = [
+    "gemma4-bf16-exact:12b",
+    "gemma4-7d-4bit:12b",
+    "qwen3-7d-4bit:1.7b",
 ]
 
 STR_COLS = (
@@ -230,10 +241,18 @@ def merge_eval_records() -> pd.DataFrame:
     )
     assert len(df_wave3) == 1200, f"Wave 3 3モデル行数が1,200ではありません: {len(df_wave3)}"
 
+    df_wave4 = read_jsonl_gz(WAVE4_RUN1_GZ)
+    df_wave4 = df_wave4[df_wave4["model_name"].isin(WAVE4_3_MODELS)].copy()
+    df_wave4["hardware_gpu_name"] = (
+        df_wave4["hardware_gpu_name"].fillna(GPU_RTX3060).replace("", GPU_RTX3060)
+        if "hardware_gpu_name" in df_wave4.columns else GPU_RTX3060
+    )
+    assert len(df_wave4) == 1200, f"Wave 4 3モデル行数が1,200ではありません: {len(df_wave4)}"
+
     # 既存41列＋新規列を保持した共通スキーマ順を作成
     base_cols = [
         c for c in df_base9.columns
-        if c in df_ext6.columns and c in df_llmjp41.columns and c in df_swallow.columns and c in df_elyza.columns and c in df_wave3.columns
+        if c in df_ext6.columns and c in df_llmjp41.columns and c in df_swallow.columns and c in df_elyza.columns and c in df_wave3.columns and c in df_wave4.columns
     ]
     extra_cols = [
         c for c in ("hardware_gpu_name", "think_mode_requested", "think_mode_effective", "thinking_chars")
@@ -241,13 +260,13 @@ def merge_eval_records() -> pd.DataFrame:
     ]
     cols = base_cols + extra_cols
 
-    df_all = pd.concat([df_base9[cols], df_ext6[cols], df_llmjp41[cols], df_swallow[cols], df_elyza[cols], df_wave3[cols]], ignore_index=True)
+    df_all = pd.concat([df_base9[cols], df_ext6[cols], df_llmjp41[cols], df_swallow[cols], df_elyza[cols], df_wave3[cols], df_wave4[cols]], ignore_index=True)
     df_all = normalize_str_cols(df_all)
 
     # 厳格整合性アサーション
-    expected_models = BASE_9_MODELS + EXT_6_MODELS + LLMJP41_3_MODELS + SWALLOW_3_MODELS + ELYZA_3_MODELS + WAVE3_3_MODELS
-    assert len(df_all) == 10800, f"期待10,800行に対し {len(df_all)} 行"
-    assert df_all["model_name"].nunique() == 27, f"モデル数={df_all['model_name'].nunique()}"
+    expected_models = BASE_9_MODELS + EXT_6_MODELS + LLMJP41_3_MODELS + SWALLOW_3_MODELS + ELYZA_3_MODELS + WAVE3_3_MODELS + WAVE4_3_MODELS
+    assert len(df_all) == 12000, f"期待12,000行に対し {len(df_all)} 行"
+    assert df_all["model_name"].nunique() == 30, f"モデル数={df_all['model_name'].nunique()}"
     assert set(df_all["model_name"].unique()) == set(expected_models)
     assert df_all.duplicated(subset=["model_name", "mode", "task_id"]).sum() == 0, "重複キー検出"
     assert set(df_all["license_spdx"]).issubset(APPROVED_SPDX), f"非OSIライセンス混入: {set(df_all['license_spdx'])}"
@@ -418,7 +437,16 @@ def merge_repeatability_3runs(df_run1_all: pd.DataFrame) -> pd.DataFrame:
         if "hardware_gpu_name" in df_w3_r23.columns else GPU_A100
     )
 
-    frames = [df_g4_r1, df_g4_r23, df_ext_r1, df_ext_r23, df_jp_r1, df_jp_r23, df_sw_r1, df_sw_r23, df_el_r1, df_el_r23, df_w3_r1, df_w3_r23]
+    df_w4_r1 = df_run1_all[(df_run1_all["mode"] == "after") & (df_run1_all["model_name"].isin(WAVE4_3_MODELS))].copy()
+    df_w4_r1["run_id"] = 1
+    df_w4_r23 = read_jsonl_gz(WAVE4_REP23_GZ)
+    df_w4_r23 = df_w4_r23[(df_w4_r23["mode"] == "after") & (df_w4_r23["model_name"].isin(WAVE4_3_MODELS))].copy()
+    df_w4_r23["hardware_gpu_name"] = (
+        df_w4_r23["hardware_gpu_name"].fillna(GPU_RTX3060).replace("", GPU_RTX3060)
+        if "hardware_gpu_name" in df_w4_r23.columns else GPU_RTX3060
+    )
+
+    frames = [df_g4_r1, df_g4_r23, df_ext_r1, df_ext_r23, df_jp_r1, df_jp_r23, df_sw_r1, df_sw_r23, df_el_r1, df_el_r23, df_w3_r1, df_w3_r23, df_w4_r1, df_w4_r23]
     common_cols = list(df_g4_r1.columns)
     for f in frames[1:]:
         common_cols = [c for c in common_cols if c in f.columns]
@@ -429,9 +457,9 @@ def merge_repeatability_3runs(df_run1_all: pd.DataFrame) -> pd.DataFrame:
     df_rep = normalize_str_cols(df_rep)
     df_rep["run_id"] = df_rep["run_id"].astype(int)
 
-    all_rep_models = ORIG_7_REP_MODELS + EXT_3_REP_MODELS + LLMJP41_3_MODELS + SWALLOW_3_MODELS + ELYZA_2_REP_MODELS + WAVE3_2_REP_MODELS
-    assert len(df_rep) == 12000, f"反復期待12,000行に対し {len(df_rep)} 行"
-    assert df_rep["model_name"].nunique() == 20
+    all_rep_models = ORIG_7_REP_MODELS + EXT_3_REP_MODELS + LLMJP41_3_MODELS + SWALLOW_3_MODELS + ELYZA_2_REP_MODELS + WAVE3_2_REP_MODELS + WAVE4_3_MODELS
+    assert len(df_rep) == 13800, f"反復期待13,800行に対し {len(df_rep)} 行"
+    assert df_rep["model_name"].nunique() == 23
     assert set(df_rep["run_id"]) == {1, 2, 3}
     assert df_rep.duplicated(subset=["run_id", "model_name", "task_id"]).sum() == 0
 
@@ -579,7 +607,16 @@ def update_v05_model_registry(df_all: pd.DataFrame) -> None:
                 entry["inference_backend"] = entry.get("inference_backend") or "vllm"
                 by_name[name] = entry
 
-    expected_models = BASE_9_MODELS + EXT_6_MODELS + LLMJP41_3_MODELS + SWALLOW_3_MODELS + ELYZA_3_MODELS + WAVE3_3_MODELS
+    if WAVE4_META_JSON.exists():
+        for meta in json.loads(WAVE4_META_JSON.read_text(encoding="utf-8")):
+            name = meta["ollama_name"]
+            if name in WAVE4_3_MODELS:
+                entry = dict(meta)
+                entry["hardware_gpu_name"] = entry.get("hardware_gpu_name") or GPU_RTX3060
+                entry["inference_backend"] = entry.get("inference_backend") or "ollama"
+                by_name[name] = entry
+
+    expected_models = BASE_9_MODELS + EXT_6_MODELS + LLMJP41_3_MODELS + SWALLOW_3_MODELS + ELYZA_3_MODELS + WAVE3_3_MODELS + WAVE4_3_MODELS
     assert set(by_name.keys()) == set(expected_models), f"モデルメタ不足: {set(expected_models) - set(by_name.keys())}"
     base9_env = (old_reg.get("hardware_environments") or {}).get("base_9_models") or old_reg.get("hardware", {})
     ext_env = json.loads(EXT6_ENV_JSON.read_text(encoding="utf-8")) if EXT6_ENV_JSON.exists() else {}
@@ -587,20 +624,22 @@ def update_v05_model_registry(df_all: pd.DataFrame) -> None:
     swallow_env = json.loads(SWALLOW_ENV_JSON.read_text(encoding="utf-8")) if SWALLOW_ENV_JSON.exists() else {}
     elyza_env = json.loads(ELYZA_ENV_JSON.read_text(encoding="utf-8")) if ELYZA_ENV_JSON.exists() else {}
     wave3_env = json.loads(WAVE3_ENV_JSON.read_text(encoding="utf-8")) if WAVE3_ENV_JSON.exists() else {}
+    wave4_env = json.loads(WAVE4_ENV_JSON.read_text(encoding="utf-8")) if WAVE4_ENV_JSON.exists() else {}
 
     merged_models = [by_name[m] for m in expected_models]
     merged_models.sort(key=lambda m: (m["model_size_bytes"], m["ollama_name"]))
 
     new_reg = {
-        "schema_version": "1.5.0",
+        "schema_version": "1.6.0",
         "benchmark_id": "V05",
         "environment": (
-            "Google Colab dedicated GPU runtimes "
+            "Google Colab dedicated GPU runtimes + Local RTX 3060 12GB "
             "(9 base models on G4 + 6 multinational models on A100-SXM4-40GB + "
             "3 NII LLM-jp-4.1 models on A100-SXM4-80GB via llama.cpp b13404 + "
             "3 Tokyo Tech Swallow models on A100-SXM4-80GB via vLLM 0.29.0 conc=8 + "
             "3 ELYZA-Thinking-1.0 models on G4 via vLLM 0.30.0 BF16 + "
-            "3 Wave 3 lightweight domestic models [CAT-Thinking-8B / CAT-Paws-8B / sarashina2.2-3b-instruct-v0.1] on A100-SXM4-40GB via vLLM 0.29.0 BF16)"
+            "3 Wave 3 lightweight domestic models [CAT-Thinking-8B / CAT-Paws-8B / sarashina2.2-3b-instruct-v0.1] on A100-SXM4-40GB via vLLM 0.29.0 BF16 + "
+            "3 Wave 4 local self-quantized models [gemma4-bf16-exact:12b / gemma4-7d-4bit:12b / qwen3-7d-4bit:1.7b] on local RTX 3060 12GB via Ollama 0.40.5)"
         ),
         "hardware_environments": {
             "base_9_models": base9_env,
@@ -609,8 +648,9 @@ def update_v05_model_registry(df_all: pd.DataFrame) -> None:
             "swallow_3_models": swallow_env,
             "elyza_3_models": elyza_env,
             "wave3_3_models": wave3_env,
+            "wave4_3_models": wave4_env,
         },
-        "ollama_version": "0.40.22",
+        "ollama_version": f"0.40.22 (Colab) / {wave4_env.get('inference_engine', 'ollama 0.40.5')} (Local RTX 3060 Wave 4)",
         "llama_cpp_version": llmjp41_env.get("llama_cpp_release", "b13404"),
         "vllm_version": f"{swallow_env.get('inference_engine', 'vllm 0.29.0')} (Swallow/Wave3) / {elyza_env.get('inference_engine', 'vllm 0.30.0')} (ELYZA)",
         "mcp_server": old_reg.get("mcp_server", "japan-opendata-lab/municipality-screener (municipality-screener-mcp via stdio)"),
@@ -631,9 +671,9 @@ def main() -> None:
 
     comp = pd.read_csv(RES_V05 / "before_after_comparison.csv", encoding="utf-8-sig")
     print(f"[OK] Integrated V05: {len(df_all)} rows across {df_all['model_name'].nunique()} models")
-    print("=== V05 24-Model Before/After Ranking ===")
+    print("=== V05 30-Model Before/After Ranking ===")
     print(comp[["model_name", "hardware_gpu_name", "license_spdx", "before_acc_pct", "after_acc_pct", "delta_pp", "after_tool_invoked_pct", "after_schema_errors"]].to_string(index=False))
-    print("\n=== V05 18-Model 3-Run Repeatability Summary ===")
+    print("\n=== V05 23-Model 3-Run Repeatability Summary ===")
     print(df_rep_sum[["model_name", "hardware_gpu_name", "run1_acc_pct", "run2_acc_pct", "run3_acc_pct", "mean_acc_pct", "exact_3of3_pred_match_pct", "flip_tasks_count"]].to_string(index=False))
 
 

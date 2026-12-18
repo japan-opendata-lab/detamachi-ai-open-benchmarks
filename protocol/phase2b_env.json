@@ -11,7 +11,7 @@
   "mcp_bin": "/usr/local/bin/municipality-screener-mcp",
   "mcp_pkg_version": "installed",
   "setup_at_utc": "2026-12-15T01:31:44.039261+00:00",
-  "analyzed_at_utc": "2026-12-18T16:27:20.459477+00:00",
+  "analyzed_at_utc": "2026-12-18T22:42:26.227039+00:00",
   "pending_or_skipped": {
     "deferred_models": []
   },
@@ -130,5 +130,34 @@
       "hf.co/sbintuitions/sarashina2.2-3b-instruct-v0.1"
     ],
     "total_wall_log": "m1: STARTED 2026-12-18T14:47:25.589883+00:00 -> FINISHED 2026-12-18T15:27:54.478713+00:00 rc=0 | m2: STARTED 2026-12-18T15:27:54.483458+00:00 -> FINISHED 2026-12-18T16:19:37.211207+00:00 rc=0 | m3: STARTED 2026-12-18T16:19:37.216641+00:00 -> FINISHED 2026-12-18T16:21:21.607587+00:00 rc=0"
+  },
+  "wave4_local_env": {
+    "phase": "wave4_v44_local_self_quant",
+    "executed_at_utc": "2026-12-18T22:42:03.337464+00:00",
+    "hardware_gpu": "NVIDIA GeForce RTX 3060, 12288 MiB",
+    "inference_backend": "ollama",
+    "inference_engine": "ollama 0.40.5",
+    "inference_flags": [
+      "temperature=0.0",
+      "seed=42",
+      "think=false",
+      "num_predict=512",
+      "concurrency=1 (sequential)",
+      "min_gpu_offload_pct=100.0",
+      "num_ctx=16384 (V05/V06), 8192 (V08), min(24576, native_ctx) (V09)",
+      "keep_model=true (never ollama rm local models)"
+    ],
+    "precision_and_coi_disclosure": "Evaluated locally on NVIDIA GeForce RTX 3060 12GB (Ollama 0.40.5, batch=1, 100.0% GPU offload, zero Colab GPU credits) using Japan Open Data Lab's self-quantized Apache-2.0 derivative models. All 3 models currently have distribution_status='local_ollama_only' (not yet published on Hugging Face Hub); local Ollama Modelfiles for the two gemma4 derivatives omitted explicit LICENSE blocks (upstream base models google/gemma-4-12B and Qwen/Qwen3-1.7B were live-verified as Apache-2.0 via Hugging Face API), and custom 5tier/7D quantization schemes are recorded explicitly alongside Ollama's raw GGUF header quantization tag.",
+    "excluded_local_models": [
+      "gemma4-bf16-rmt-ot:12b [missing blob on disk -> Ollama /api/show HTTP 500 Internal Server Error, cannot load]",
+      "gemma3-7d-4bit:12b [Gemma Terms of Use, non-OSI license policy exclusion]",
+      "gemma3-7d-3bit:12b [Gemma Terms of Use, non-OSI license policy exclusion]"
+    ],
+    "models": [
+      "qwen3-7d-4bit:1.7b",
+      "gemma4-7d-4bit:12b",
+      "gemma4-bf16-exact:12b"
+    ],
+    "total_wall_log": "qwen3-7d-4bit:1.7b: STARTED 2026-12-18T18:20:52.440975+00:00 -> FINISHED 2026-12-18T18:46:59.028866+00:00 (1566.6s) | gemma4-7d-4bit:12b: STARTED 2026-12-18T18:46:59.045504+00:00 -> FINISHED 2026-12-18T20:45:34.168829+00:00 (7115.0s) | gemma4-bf16-exact:12b: STARTED 2026-12-18T20:45:34.170744+00:00 -> FINISHED 2026-12-18T22:42:02.899303+00:00 (6988.6s)"
   }
 }

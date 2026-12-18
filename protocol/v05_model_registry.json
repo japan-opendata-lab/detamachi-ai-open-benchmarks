@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.5.0",
+  "schema_version": "1.6.0",
   "benchmark_id": "V05",
-  "environment": "Google Colab dedicated GPU runtimes (9 base models on G4 + 6 multinational models on A100-SXM4-40GB + 3 NII LLM-jp-4.1 models on A100-SXM4-80GB via llama.cpp b13404 + 3 Tokyo Tech Swallow models on A100-SXM4-80GB via vLLM 0.29.0 conc=8 + 3 ELYZA-Thinking-1.0 models on G4 via vLLM 0.30.0 BF16 + 3 Wave 3 lightweight domestic models [CAT-Thinking-8B / CAT-Paws-8B / sarashina2.2-3b-instruct-v0.1] on A100-SXM4-40GB via vLLM 0.29.0 BF16)",
+  "environment": "Google Colab dedicated GPU runtimes + Local RTX 3060 12GB (9 base models on G4 + 6 multinational models on A100-SXM4-40GB + 3 NII LLM-jp-4.1 models on A100-SXM4-80GB via llama.cpp b13404 + 3 Tokyo Tech Swallow models on A100-SXM4-80GB via vLLM 0.29.0 conc=8 + 3 ELYZA-Thinking-1.0 models on G4 via vLLM 0.30.0 BF16 + 3 Wave 3 lightweight domestic models [CAT-Thinking-8B / CAT-Paws-8B / sarashina2.2-3b-instruct-v0.1] on A100-SXM4-40GB via vLLM 0.29.0 BF16 + 3 Wave 4 local self-quantized models [gemma4-bf16-exact:12b / gemma4-7d-4bit:12b / qwen3-7d-4bit:1.7b] on local RTX 3060 12GB via Ollama 0.40.5)",
   "hardware_environments": {
     "base_9_models": {
       "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -119,15 +119,44 @@
         "hf.co/sbintuitions/sarashina2.2-3b-instruct-v0.1"
       ],
       "total_wall_log": "m1: STARTED 2026-12-18T14:47:25.589883+00:00 -> FINISHED 2026-12-18T15:27:54.478713+00:00 rc=0 | m2: STARTED 2026-12-18T15:27:54.483458+00:00 -> FINISHED 2026-12-18T16:19:37.211207+00:00 rc=0 | m3: STARTED 2026-12-18T16:19:37.216641+00:00 -> FINISHED 2026-12-18T16:21:21.607587+00:00 rc=0"
+    },
+    "wave4_3_models": {
+      "phase": "wave4_v44_local_self_quant",
+      "executed_at_utc": "2026-12-18T22:42:03.337464+00:00",
+      "hardware_gpu": "NVIDIA GeForce RTX 3060, 12288 MiB",
+      "inference_backend": "ollama",
+      "inference_engine": "ollama 0.40.5",
+      "inference_flags": [
+        "temperature=0.0",
+        "seed=42",
+        "think=false",
+        "num_predict=512",
+        "concurrency=1 (sequential)",
+        "min_gpu_offload_pct=100.0",
+        "num_ctx=16384 (V05/V06), 8192 (V08), min(24576, native_ctx) (V09)",
+        "keep_model=true (never ollama rm local models)"
+      ],
+      "precision_and_coi_disclosure": "Evaluated locally on NVIDIA GeForce RTX 3060 12GB (Ollama 0.40.5, batch=1, 100.0% GPU offload, zero Colab GPU credits) using Japan Open Data Lab's self-quantized Apache-2.0 derivative models. All 3 models currently have distribution_status='local_ollama_only' (not yet published on Hugging Face Hub); local Ollama Modelfiles for the two gemma4 derivatives omitted explicit LICENSE blocks (upstream base models google/gemma-4-12B and Qwen/Qwen3-1.7B were live-verified as Apache-2.0 via Hugging Face API), and custom 5tier/7D quantization schemes are recorded explicitly alongside Ollama's raw GGUF header quantization tag.",
+      "excluded_local_models": [
+        "gemma4-bf16-rmt-ot:12b [missing blob on disk -> Ollama /api/show HTTP 500 Internal Server Error, cannot load]",
+        "gemma3-7d-4bit:12b [Gemma Terms of Use, non-OSI license policy exclusion]",
+        "gemma3-7d-3bit:12b [Gemma Terms of Use, non-OSI license policy exclusion]"
+      ],
+      "models": [
+        "qwen3-7d-4bit:1.7b",
+        "gemma4-7d-4bit:12b",
+        "gemma4-bf16-exact:12b"
+      ],
+      "total_wall_log": "qwen3-7d-4bit:1.7b: STARTED 2026-12-18T18:20:52.440975+00:00 -> FINISHED 2026-12-18T18:46:59.028866+00:00 (1566.6s) | gemma4-7d-4bit:12b: STARTED 2026-12-18T18:46:59.045504+00:00 -> FINISHED 2026-12-18T20:45:34.168829+00:00 (7115.0s) | gemma4-bf16-exact:12b: STARTED 2026-12-18T20:45:34.170744+00:00 -> FINISHED 2026-12-18T22:42:02.899303+00:00 (6988.6s)"
     }
   },
-  "ollama_version": "0.40.22",
+  "ollama_version": "0.40.22 (Colab) / ollama 0.40.5 (Local RTX 3060 Wave 4)",
   "llama_cpp_version": "b13404",
   "vllm_version": "vllm 0.29.0 (Swallow/Wave3) / vllm 0.30.0 (ELYZA)",
   "mcp_server": "japan-opendata-lab/municipality-screener (municipality-screener-mcp via stdio)",
-  "finalized_at_utc": "2026-12-18T16:27:18.828777+00:00",
-  "eligible_count": 27,
-  "total_eval_rows": 10800,
+  "finalized_at_utc": "2026-12-18T22:42:24.675177+00:00",
+  "eligible_count": 30,
+  "total_eval_rows": 12000,
   "eligible_models": [
     {
       "ollama_name": "qwen2.5-coder:1.5b",
@@ -150,6 +179,34 @@
       "verified_at_utc": "2026-12-12T16:04:14.031387+00:00",
       "pull_wall_sec": 3.1,
       "hardware_gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+    },
+    {
+      "ollama_name": "qwen3-7d-4bit:1.7b",
+      "license_spdx": "Apache-2.0",
+      "modelfile_license_omitted": false,
+      "model_size_bytes": 1149244307,
+      "model_size_gb": 1.15,
+      "model_digest_sha256": "sha256:04de56e4f4216ec32245ba5f19eaee0b8a17d57cacbe9242bceee0c7e2be388b",
+      "parent_gguf_basename": "qwen3_1.7b_fp16direct_true7d_iq3_s_4bit.gguf",
+      "parameter_size": "2.0B",
+      "quantization_level": "7D-IQ3_S-4bit",
+      "ollama_reported_quantization_level": "IQ4_NL",
+      "family": "qwen3",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 40960,
+      "license_excerpt": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 1. Definitions. \"License\" shall mean the terms",
+      "is_self_quantized": true,
+      "distribution_status": "local_ollama_only",
+      "base_model": "Qwen/Qwen3-1.7B",
+      "hardware_gpu_name": "NVIDIA GeForce RTX 3060",
+      "inference_backend": "ollama",
+      "ollama_version": "0.40.5",
+      "conflict_of_interest_disclosure": "Self-quantized local Ollama model by Japan Open Data Lab (7D-IQ3_S-4bit mixed quantization from Apache-2.0 Qwen/Qwen3-1.7B); currently local_ollama_only (not published on Hugging Face), evaluated with identical tasks/scorers and full disclosure of both wins and failures.",
+      "verified_at_utc": "2026-12-18T18:20:51.599925+00:00"
     },
     {
       "ollama_name": "qwen3:1.7b",
@@ -330,6 +387,34 @@
       "inference_backend": "vllm"
     },
     {
+      "ollama_name": "gemma4-7d-4bit:12b",
+      "license_spdx": "Apache-2.0",
+      "modelfile_license_omitted": true,
+      "model_size_bytes": 6716355697,
+      "model_size_gb": 6.72,
+      "model_digest_sha256": "sha256:64290e7c5185bf5ce86bf5744721f48f7482c2c1e4da49c79067f3df1fcbb58a",
+      "parent_gguf_basename": "gemma4_12b_fp16direct_true7d_iq3_s_4bit.gguf",
+      "parameter_size": "11.9B",
+      "quantization_level": "7D-IQ3_S-4bit",
+      "ollama_reported_quantization_level": "BF16",
+      "family": "gemma4",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 262144,
+      "license_excerpt": "Modelfile LICENSE omitted; HF API verified upstream base license: ['apache-2.0', 'apache-2.0'] (base_repo=google/gemma-4-12B)",
+      "is_self_quantized": true,
+      "distribution_status": "local_ollama_only",
+      "base_model": "google/gemma-4-12B",
+      "hardware_gpu_name": "NVIDIA GeForce RTX 3060",
+      "inference_backend": "ollama",
+      "ollama_version": "0.40.5",
+      "conflict_of_interest_disclosure": "Self-quantized local Ollama model by Japan Open Data Lab (7D-IQ3_S-4bit mixed quantization from Apache-2.0 google/gemma-4-12B; Modelfile omitted LICENSE block, verified Apache-2.0 via HF upstream); currently local_ollama_only (not published on Hugging Face), evaluated with full win/failure disclosure.",
+      "verified_at_utc": "2026-12-18T18:20:52.006997+00:00"
+    },
+    {
       "ollama_name": "hf.co/japan-opendata/gemma-4-12b-it-iq4_nl-gguf",
       "license_spdx": "Apache-2.0",
       "model_size_bytes": 6716356254,
@@ -413,6 +498,34 @@
       "verified_at_utc": "2026-12-13T03:22:27.709880+00:00",
       "pull_wall_sec": 0.0,
       "hardware_gpu_name": "NVIDIA A100-SXM4-40GB"
+    },
+    {
+      "ollama_name": "gemma4-bf16-exact:12b",
+      "license_spdx": "Apache-2.0",
+      "modelfile_license_omitted": true,
+      "model_size_bytes": 9027468945,
+      "model_size_gb": 9.03,
+      "model_digest_sha256": "sha256:1edcc10b1828db7b497c20021303de096811a3610d76b1077abd1f17efdbfd11",
+      "parent_gguf_basename": "gemma4_12b_bf16master_5tier_gram_complete.gguf",
+      "parameter_size": "11.9B",
+      "quantization_level": "5tier-BF16-master",
+      "ollama_reported_quantization_level": "BF16",
+      "family": "gemma4",
+      "declared_capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "native_context_length": 262144,
+      "license_excerpt": "Modelfile LICENSE omitted; HF API verified upstream base license: ['apache-2.0', 'apache-2.0'] (base_repo=google/gemma-4-12B)",
+      "is_self_quantized": true,
+      "distribution_status": "local_ollama_only",
+      "base_model": "google/gemma-4-12B",
+      "hardware_gpu_name": "NVIDIA GeForce RTX 3060",
+      "inference_backend": "ollama",
+      "ollama_version": "0.40.5",
+      "conflict_of_interest_disclosure": "Self-quantized local Ollama model by Japan Open Data Lab (5tier-BF16-master mixed quantization from Apache-2.0 google/gemma-4-12B; current internal default in local_llm.py; Modelfile omitted LICENSE block, verified Apache-2.0 via HF upstream); currently local_ollama_only, evaluated with full win/failure disclosure.",
+      "verified_at_utc": "2026-12-18T18:20:52.425792+00:00"
     },
     {
       "ollama_name": "phi4:latest",
